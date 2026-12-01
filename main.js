@@ -889,7 +889,7 @@
   // assets-src/render_thumbs.py) slides in from the right, spins, gives a thumbs up with a word, and
   // leaves. After the contact form is sent, and for whoever finds it: the Konami code, typing "hei",
   // or five quick taps on the hero signature. Loads nothing until then.
-  const sheet = new URL('thumbs-up.webp', document.querySelector('script[src$="main.js"]').src).href;
+  const sheet = new URL('thumbs-up.webp', document.querySelector('script[src*="main.js"]').src).href;
   let thumbsBusy = false;
   const thumbsUp = async (key, english) => {
     if (thumbsBusy) return;

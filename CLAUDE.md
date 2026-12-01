@@ -14,7 +14,7 @@ Everleaf has its own domain (everleafapp.com).
 Local preview: `python3 -m http.server 8000`
 
 **Cache busting:** GitHub Pages lets browsers keep files for 10 minutes, so every page links its CSS and JS with a
-version (`style.css?v=6`, `main.js?v=6`, …, the same number everywhere). Bump it on all five pages (`index.html`,
+version (`style.css?v=7`, `main.js?v=7`, …, the same number everywhere). Bump it on all five pages (`index.html`,
 `404.html`, `notes/`, `work/`, `privacy/`) whenever a CSS or JS file changes, so new markup never meets old scripts.
 
 ## Files
