@@ -1383,6 +1383,13 @@ html:not(.js) .plate .clip { display: none; }
   text-wrap: pretty; hyphens: auto; hyphenate-limit-chars: 7 3 3; hanging-punctuation: first allow-end; font-kerning: normal; font-variant-numeric: oldstyle-nums proportional-nums;
   -webkit-font-smoothing: antialiased; }
 .entry:not(.entry--note) .entry-body p + p { margin-top: 0.85em; }
+/* Drop cap: the first letter of a longer post as a rose Instrument Serif initial, three lines deep. */
+.has-initial .entry-body > p:first-child::first-letter { font-family: var(--ff-serif); font-weight: 400; color: var(--accent);
+  float: left; font-size: 4.6em; line-height: 0.82; margin: 0.06em 0.09em -0.05em -0.02em; }
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .has-initial .entry-body > p:first-child::first-letter { float: none; font-size: inherit; line-height: inherit; margin: 0 0.1em 0 0;
+    -webkit-initial-letter: 3; initial-letter: 3; }
+}
 .entry-body strong { font-weight: 600; }
 .entry-body a { text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .entry-body h3 { font-family: var(--ff-serif); font-weight: 400; font-size: 1.55em; line-height: 1.1; margin: 1.6em 0 0.35em; text-wrap: balance; hyphens: manual; }

@@ -77,7 +77,7 @@ Local preview: `python3 -m http.server 8000`
 - Type: Instrument Serif (display, headings, link text), Instrument Sans (body), IBM Plex Mono (`.mono`
   for small labels). Body copy 1rem+, labels ≥ ~0.72rem. Longer field notes are set in Newsreader (`--ff-text`, pinned to
   opsz 16 with fontTools so the two files are ~84 KB) at a ~35rem measure, hyphenated in the post's language, with `h3`
-  subheads, pull quotes (`blockquote`, a rose « or “ hung at the left, `cite` in mono) and a pen-wave `hr`.
+  subheads, pull quotes (`blockquote`, a rose « or “ hung at the left, `cite` in mono) and a pen-wave `hr`; a post over ~280 characters that opens with a paragraph gets a rose Instrument Serif drop cap (`.has-initial`, `initial-letter: 3`, float fallback).
 - Paper texture is `body::before` (feTurbulence + feDiffuseLighting data URI); a faint light drifts
   with scroll on `body::after`.
 - Everything decorative should look hand-drawn: pen strokes with the `#sketch-rough` wobble filter,

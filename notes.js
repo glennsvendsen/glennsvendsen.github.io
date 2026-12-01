@@ -216,6 +216,8 @@
       `<button type="button" class="entry-share">${esc(tr('n.share', 'Share'))}</button></p>` +
       (p.title ? `<h2 class="entry-title">${esc(p.title)}</h2>` : '') +
       (p.html ? `<div class="entry-body">${p.html}</div>` : '');   // html is built from escaped text by the Worker
+    // A drop cap opens a longer post (a few short lines don't need one).
+    if (kind === 'post' && /^<p>/.test(p.html || '') && textOf(p.html).length > 280) a.classList.add('has-initial');
     if (p.images.length) a.append(proof(p.images));
     a.querySelector('.entry-share').onclick = async (e) => {
       const url = `${API}/p/${encodeURIComponent(p.slug)}`;
