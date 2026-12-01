@@ -298,6 +298,13 @@
     const k = Math.round(w.windFrom / 45) % 8;
     return `${name} ${tr('wind.from', 'from the')} ${tr(`wind.d${k}`, DIR_EN[k])}`;
   };
+  // The wind in short for the hero line: "4 m/s from SW" ("4 m/s fra SV"). The How card keeps the full words.
+  const DIR_SHORT = { en: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], no: ['N', 'NØ', 'Ø', 'SØ', 'S', 'SV', 'V', 'NV'] };
+  const windShort = (w) => {
+    const ms = `${Math.round(w.wind)} <span class="unit">m/s</span>`;   // the unit stays lowercase in the uppercase line
+    if (w.windFrom === null) return ms;
+    return `${ms} ${tr('wind.from.short', 'from')} ${DIR_SHORT[lang === 'no' ? 'no' : 'en'][Math.round(w.windFrom / 45) % 8]}`;
+  };
   // The weather in one word, as the hero line and the How card name it.
   const wxWord = (w) => (!w ? '' : {
     clear: tr('wx.clear', 'clear'),
@@ -493,14 +500,14 @@
       const clearNight = note === tr('sky.clear', 'clear winter night');
       if (word && !(clearNight && weather.wx === 'clear')) parts.push(word);
       if (weather.ice === 2) parts.push(tr('wx.ice', 'ice on the fjord'));
-      if (weather.wind !== null && beaufort(weather.wind) >= 3) parts.push(windWords(weather));
+      if (weather.wind !== null && beaufort(weather.wind) >= 3) parts.push(windShort(weather));
       // The sky's note only when it adds something: not plain "night", not golden hour under a grey sky.
       if (!word || (sky === 'night' && note !== tr('sky.night', 'night')) || (sky === 'dusk' && glowWeather)) parts.push(note);
       note = parts.join(' · ');
       if (placeEl) placeEl.textContent = warpHour !== null ? tr('hero.today', 'Oslo today') : tr('hero.now', 'Oslo now');
       clock.querySelector('.clock-sky').title = tr('hero.live', "Oslo's real weather right now (Open-Meteo), the same that drives the sky over the city");
     } else if (placeEl) placeEl.textContent = tr('hero.place', 'Oslo, Norway');
-    clock.querySelector('.clock-sky').textContent = `· ${note}`;
+    clock.querySelector('.clock-sky').innerHTML = `· ${note}`;   // only our own strings and numbers
     clock.hidden = false;
     // "How this page works": what is driving the sky right now.
     if (liveSun) {

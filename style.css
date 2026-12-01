@@ -271,6 +271,7 @@ p { text-wrap: pretty; }
 .js .hero.is-in .hero-meta { opacity: 1; translate: 0 0; transition-delay: 0.1s; }
 .hero-meta { margin-top: 1.4rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; text-transform: uppercase; }
 .hero-clock { display: inline-flex; gap: 0.6rem; }
+.hero-clock .unit { text-transform: none; }
 /* The clock opens the time slider: a dotted underline says it can be tapped. */
 .clock-btn { font: inherit; color: inherit; text-transform: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation;
   text-decoration: underline dotted color-mix(in oklch, currentColor 55%, transparent); text-underline-offset: 4px; }

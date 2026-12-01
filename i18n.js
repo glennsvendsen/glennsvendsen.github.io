@@ -211,6 +211,7 @@ window.I18N = {
     'tw.label': 'Spol gjennom døgnet',
     'tw.now': 'Nå',
     'wind.from': 'fra',
+    'wind.from.short': 'fra',
     'wind.b0': 'stille', 'wind.b1': 'flau vind', 'wind.b2': 'svak vind', 'wind.b3': 'lett bris', 'wind.b4': 'laber bris',
     'wind.b5': 'frisk bris', 'wind.b6': 'liten kuling', 'wind.b7': 'stiv kuling', 'wind.b8': 'sterk kuling', 'wind.b9': 'liten storm',
     'wind.b10': 'full storm', 'wind.b11': 'sterk storm', 'wind.b12': 'orkan',
