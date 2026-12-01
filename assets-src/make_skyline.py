@@ -605,10 +605,21 @@ may17 = ''.join(mini_flag(x + dx, y) for x, y, dx in [
 tx_ = 577 + CITY_DX
 tree = (f'M{tx_} 170 L{tx_ + 5} 178 L{tx_ + 3} 178 L{tx_ + 8} 186 L{tx_ + 5} 186 L{tx_ + 10} 194 L{tx_ + 1.2} 194 '
         f'L{tx_ + 1.2} 197 L{tx_ - 1.2} 197 L{tx_ - 1.2} 194 L{tx_ - 10} 194 L{tx_ - 5} 186 L{tx_ - 8} 186 L{tx_ - 3} 178 L{tx_ - 5} 178 Z')
-tree_lights = ' '.join(circle(tx_ + ox, y, 0.7) for ox, y in [(-2, 177), (2.5, 181), (-4, 184), (1, 186), (5, 189), (-6, 191), (-1, 191), (3, 193)])
+bulb_at = [(-2, 177), (2.5, 181), (-4, 184), (1, 186), (5, 189), (-6, 191), (-1, 191), (3, 193)]
+# Each bulb is its own path (b1–b8), so they twinkle out of step (style.css).
+tree_lights = ''.join(f'<path class="bulb b{i + 1}" d="{circle(tx_ + ox, y, 0.7)}"/>' for i, (ox, y) in enumerate(bulb_at))
 star = f'M{tx_} 165.5 L{tx_ + 1.1} 168.4 L{tx_ + 3.2} 168.6 L{tx_ + 1.5} 170.2 L{tx_ + 2} 172.6 L{tx_} 171.3 L{tx_ - 2} 172.6 L{tx_ - 1.5} 170.2 L{tx_ - 3.2} 168.6 L{tx_ - 1.1} 168.4 Z'
-jul = (f'<path class="tree" d="{tree}"/><path class="thin" d="M{tx_ - 7} 189 C{tx_ - 2} 191, {tx_ + 3} 188, {tx_ + 7} 189 '
-       f'M{tx_ - 5} 182 C{tx_ - 1} 184, {tx_ + 2} 181, {tx_ + 5} 182"/><path class="bulbs" d="{tree_lights}"/><path class="star" d="{star}"/>')
+# A thin four-point glint on the star (flares and turns slowly) and a warm haze behind the tree
+# (#glow-tree, coloured with --glow in CSS), stronger after dark.
+star_rays = f'M{tx_} 162 L{tx_} 176 M{tx_ - 7} 169 L{tx_ + 7} 169 M{tx_ - 3} 166 L{tx_ + 3} 172 M{tx_ + 3} 166 L{tx_ - 3} 172'
+jul = (f'<ellipse class="tree-glow" cx="{tx_}" cy="183" rx="17" ry="19" fill="url(#glow-tree)"/>'
+       f'<ellipse class="tree-pool" cx="{tx_}" cy="196.5" rx="13" ry="2" fill="url(#glow-tree)"/>'
+       f'<path class="tree" d="{tree}"/><path class="thin" d="M{tx_ - 7} 189 C{tx_ - 2} 191, {tx_ + 3} 188, {tx_ + 7} 189 '
+       f'M{tx_ - 5} 182 C{tx_ - 1} 184, {tx_ + 2} 181, {tx_ + 5} 182"/><g class="bulbs">{tree_lights}</g>'
+       f'<path class="star-rays" d="{star_rays}"/><path class="star" d="{star}"/>')
+# The tree stands at the water: its lights leave short warm streaks in the fjord, mirrored like the windows.
+jul_reflect = ''.join(f'<path class="bulb b{i + 1}" d="M{tx_ + ox} {WATER + (WATER - y) * 0.8:.1f} v4"/>' for i, (ox, y) in enumerate(bulb_at)) \
+    + f'<path class="star-r" d="M{tx_} {WATER + (WATER - 169) * 0.8:.1f} v5"/>'
 # New Year's Eve: fireworks over the fjord
 def burst(cx, cy, rr, n, cls):
     rays = ' '.join(f'M{cx + math.cos(a) * rr * 0.35:.1f} {cy + math.sin(a) * rr * 0.35:.1f} L{cx + math.cos(a) * rr:.1f} {cy + math.sin(a) * rr:.1f}'
@@ -793,6 +804,12 @@ markup = f'''<!-- LAND -->
           <mask id="mirror-stripes" maskUnits="userSpaceOnUse" x="0" y="{WATER}" width="{W}" height="{H - WATER + 10}">
             <path d="{mirror_stripes}" fill="none" stroke="url(#mirror-fade)" stroke-width="2.1"/>
           </mask>
+          <!-- the Christmas tree's warm haze (stop colours from --glow in style.css) -->
+          <radialGradient id="glow-tree">
+            <stop offset="0" class="tree-stop" stop-opacity="1"/>
+            <stop offset="0.4" class="tree-stop" stop-opacity="0.5"/>
+            <stop offset="1" class="tree-stop" stop-opacity="0"/>
+          </radialGradient>
         </defs>
         <g class="layer layer--sky sky">
           <g class="stars">
@@ -852,6 +869,8 @@ markup = f'''<!-- LAND -->
         </g>
         <g class="layer layer--mid lights lights-reflect"><g mask="url(#mirror-stripes)">{lights_reflect}
         </g></g>
+        <g class="layer layer--mid day day-jul jul-reflect"><g mask="url(#mirror-stripes)">{jul_reflect}</g>
+        </g>
         <g class="layer layer--near cover">{near_ice}
         </g>
         <g class="layer layer--near life life--ferry">{sailboat}{ferry}

@@ -5,6 +5,9 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const scrollTimelines = CSS.supports('animation-timeline: view()');
 
+  // The footer's © year follows the clock (the HTML says 2026 for readers without JS).
+  document.querySelectorAll('.year').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+
   /* Custom events. Visit stats are Cloudflare Web Analytics (page views only), so this is a no-op unless an
      event-capable analytics script (window.umami) is added again. data-umami-event-* attributes are kept for that. */
   const track = (name, data) => {

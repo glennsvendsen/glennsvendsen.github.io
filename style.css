@@ -410,8 +410,26 @@ p { text-wrap: pretty; }
 .day-17mai .pole { stroke: var(--ink); stroke-width: 0.6; stroke-opacity: 0.8; }
 .day-jul .tree { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; }
 .day-jul .thin { stroke: var(--ink); stroke-width: 0.6; stroke-opacity: 0.6; }
-.day-jul :is(.bulbs, .star) { fill: var(--glow); stroke: none; }
-.day-jul .star { stroke: var(--ink); stroke-width: 0.4; }
+.day-jul :is(.bulb, .star) { fill: var(--glow); stroke: none; }
+.day-jul .star { stroke: var(--ink); stroke-width: 0.4; filter: drop-shadow(0 0 1.2px var(--glow)); }
+/* The tree glows: a warm haze behind it and a pool of light at its foot (#glow-tree, both faint by day and
+   stronger once the city's lights are on, any data-lights so it stays lit late), bulbs with a halo that
+   twinkle out of step, a slow glint on the star, and short warm streaks in the fjord below. */
+.tree-stop { stop-color: var(--glow); }
+.land { --tree-glow: 0.22; --tree-rays: 0.35; }
+.land[data-lights='dusk'] { --tree-glow: 0.45; --tree-rays: 0.55; }
+.land[data-lights]:not([data-lights='dusk']) { --tree-glow: 0.7; --tree-rays: 0.8; }
+.is-dark .land { --tree-glow: 0.4; }
+.is-dark .land[data-lights] { --tree-glow: 0.85; --tree-rays: 0.9; }
+.day-jul :is(.tree-glow, .tree-pool) { opacity: var(--tree-glow); stroke: none; transition: opacity 1.4s ease; }
+.day-jul .tree-pool { opacity: calc(var(--tree-glow) * 0.8); }
+.day-jul .bulbs { filter: drop-shadow(0 0 1.2px var(--glow)) drop-shadow(0 0 3px color-mix(in oklch, var(--glow) 60%, transparent)); }
+.day-jul .star-rays { fill: none; stroke: var(--glow); stroke-width: 0.35; stroke-linecap: round; opacity: var(--tree-rays);
+  transform-box: fill-box; transform-origin: 50% 50%; filter: drop-shadow(0 0 1px var(--glow)); }
+.day-jul.jul-reflect path { fill: none; stroke: var(--glow); stroke-width: 1.6; stroke-linecap: butt; }
+.jul-reflect > g { opacity: 0; transition: opacity 1.4s ease; }
+.land[data-lights]:not([data-lights='dusk']) .jul-reflect > g { opacity: calc(var(--lit) * 0.75); }
+.land[data-ice='2'] .jul-reflect { display: none; }
 .day-nyttar .burst path { stroke: var(--accent); stroke-width: 1.2; }
 .day-nyttar .b2 path, .day-nyttar .b4 path { stroke: var(--glow); }
 .jumper-layer { display: none; }
@@ -419,13 +437,23 @@ p { text-wrap: pretty; }
 .jumper path { stroke: var(--ink); stroke-width: 0.9; }
 .jumper { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .day-jul .bulbs { animation: twinkle 1.6s steps(2) infinite; filter: drop-shadow(0 0 1.5px var(--glow)); }
+  .day-jul .bulb { animation: tree-twinkle 1.7s ease-in-out infinite; }
+  .day-jul .b2 { animation-duration: 2.3s; animation-delay: -0.4s; } .day-jul .b3 { animation-duration: 1.4s; animation-delay: -1.1s; }
+  .day-jul .b4 { animation-duration: 2s; animation-delay: -0.7s; } .day-jul .b5 { animation-duration: 1.6s; animation-delay: -1.5s; }
+  .day-jul .b6 { animation-duration: 2.4s; animation-delay: -0.2s; } .day-jul .b7 { animation-duration: 1.3s; animation-delay: -0.9s; }
+  .day-jul .b8 { animation-duration: 1.9s; animation-delay: -1.3s; }
+  .day-jul .star-rays { animation: star-glint 5.5s ease-in-out infinite; }
+  .day-jul .tree-glow { animation: tree-breathe 4.2s ease-in-out infinite; }
   .day-nyttar .burst { animation: burst 3.4s ease-out infinite; }
   .day-nyttar .b2 { animation-delay: -1.1s; } .day-nyttar .b3 { animation-delay: -2.3s; }
   .day-nyttar .b4 { animation-delay: -0.6s; animation-duration: 2.9s; } .day-nyttar .b5 { animation-delay: -1.8s; animation-duration: 3.8s; }
   .jumper { animation: jump 17s linear infinite 4s; }
-  .land.is-paused :is(.burst, .jumper, .bulbs) { animation-play-state: paused; }
+  .land.is-paused :is(.burst, .jumper, .bulb, .star-rays, .tree-glow) { animation-play-state: paused; }
 }
+@keyframes tree-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes star-glint { 0%, 100% { scale: 0.55; rotate: 0deg; opacity: calc(var(--tree-rays) * 0.4); }
+  45% { scale: 1.15; rotate: 8deg; opacity: var(--tree-rays); } 60% { scale: 0.9; opacity: calc(var(--tree-rays) * 0.7); } }
+@keyframes tree-breathe { 0%, 100% { opacity: var(--tree-glow); } 50% { opacity: calc(var(--tree-glow) * 0.8); } }
 @keyframes burst { 0% { scale: 0.15; opacity: 0; } 8% { opacity: 1; } 45% { scale: 1; opacity: 0.85; } 75%, 100% { scale: 1.08; opacity: 0; } }
 @keyframes jump {
   0% { opacity: 0; translate: 0 0; } 0.5% { opacity: 1; }
@@ -655,7 +683,7 @@ p { text-wrap: pretty; }
 /* One soft double flash every 11 s (well under the 3-flashes-a-second limit). */
 @keyframes bolt { 0%, 92% { opacity: 0; } 93% { opacity: 1; } 94% { opacity: 0; } 95.5% { opacity: 0.8; } 97%, 100% { opacity: 0; } }
 /* Off-screen, everything on the skyline holds still. */
-.land.is-paused :is(.wx-front *, .cloud-drift, .puff, .wx-ripple ellipse, .ferry, .gulls, .sailboat, .tram, .flag, .ab, .stars path, .smoke, .beacon, .beacon-halo, .lamp, .lamp-halo, .wx-caps path, .lights-reflect path) { animation-play-state: paused; }
+.land.is-paused :is(.wx-front *, .cloud-drift, .puff, .wx-ripple ellipse, .ferry, .gulls, .sailboat, .tram, .flag, .ab, .stars path, .smoke, .beacon, .beacon-halo, .lamp, .lamp-halo, .wx-caps path, .lights-reflect path, .sun .thin) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .wx-rain, .wx-snow, .bolt, .wx-ripple { display: none; }
   .land[data-cold] .chimney .puff:first-child { animation: none; stroke-opacity: 0.4; translate: 2px -4px; }
