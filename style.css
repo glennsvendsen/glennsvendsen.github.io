@@ -1406,6 +1406,9 @@ html:not(.js) .plate .clip { display: none; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12'%3E%3Cpath d='M2 7c5-5 9-5 14 0s9 5 14 0 9-5 14 0 9 5 14 0' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 .entry-body hr + p { margin-top: 0; }
 .entry--note .entry-body blockquote { font-size: 1.15em; }
+/* The card stays cream in the dark theme, so its marks follow the card's ink, not the page's. */
+.entry--note .entry-body hr { background: currentColor; }
+.entry--note .entry-body blockquote cite { color: oklch(0.5 0.012 60); }
 /* Short notes are taped index cards, like the quotes on /work/. */
 .entry--note { position: relative; max-width: 34rem; padding: 1.8rem 1.7rem 1.5rem; background: oklch(0.975 0.01 85); color: oklch(0.28 0.012 60); border-radius: 3px;
   box-shadow: 0 1px 2px var(--shadow), 0 20px 34px -22px var(--shadow); rotate: -0.8deg;
