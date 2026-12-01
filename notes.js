@@ -19,17 +19,9 @@
       return await res.json();
     } finally { clearTimeout(t); }
   };
-  // The first page is kept for the visit (5 minutes), like the weather.
-  const firstPage = async () => {
-    try {
-      const c = JSON.parse(sessionStorage.getItem('notes') || 'null');
-      if (c && Date.now() - c.t < 5 * 60e3) return c.data;
-    } catch (e) { /* ignore */ }
-    const data = await get('/posts?limit=20');
-    // An empty list is not kept, so the first post shows up straight away.
-    if (data.posts && data.posts.length) try { sessionStorage.setItem('notes', JSON.stringify({ t: Date.now(), data })); } catch (e) { /* ignore */ }
-    return data;
-  };
+  // Asked fresh on every page load, so an edit shows up on the next reload (the Worker's edge cache keeps it cheap).
+  const firstPage = () => get('/posts?limit=20');
+  try { sessionStorage.removeItem('notes'); } catch (e) { /* ignore */ }   // the old 5-minute copy
 
   /* ── small helpers ────────────────────────── */
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -82,7 +74,7 @@
 
   if (!book) return;
 
-  /* ── the darkroom: prints on a line ────────── */
+  /* ── the lightbox ──────────────────────────── */
   let lightbox = null;
   const openLightbox = (images, start) => {
     if (!lightbox) {
@@ -118,66 +110,95 @@
     lightbox.showModal();
   };
 
-  const PEG = '<svg class="peg" viewBox="0 0 14 30" aria-hidden="true"><path d="M4 1.5C3.6 9 3.8 19 4.6 28.5M10 1.5C10.4 9 10.2 19 9.4 28.5M3.4 2C6 0.8 8.4 0.8 10.6 2M3.6 12.5C6 13.4 8 13.4 10.4 12.5"/><circle class="peg-spring" cx="7" cy="12.9" r="1.6"/></svg>';
+  /* ── the contact sheet: one big print, the roll of film below ── */
+  // Photo corners hold the print down; a rose grease-pencil loop marks the chosen frame on the film.
+  const CORNERS = '<span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>';
+  const MARK = '<svg class="proof-mark" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" ' +
+    'd="M14 40C4 22 34 4 64 6C92 8 102 30 88 46C74 60 30 60 12 46C4 38 10 22 28 13"/></svg>';
+  const pad2 = (n) => String(n).padStart(2, '0');
 
-  // vector-effect keeps the stroke 1.3px however wide the segment is stretched.
-  const ROPE = '<svg class="dr-rope" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 1.5C30 9 70 9 100 1.5"/></svg>';
-  const ROPE_IN = '<svg class="dr-rope dr-rope--in" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 6C40 8 75 6 100 1.5"/></svg>';
-
-  const darkroom = (images) => {
-    const wrap = el('div', 'darkroom');
-    const track = el('ul', 'dr-track');
-    track.tabIndex = 0;
-    track.setAttribute('aria-label', tr('n.photosLabel', 'Photos'));
+  const proof = (images) => {
+    const wrap = el('figure', `proof${images.length < 2 ? ' proof--single' : ''}`);
+    wrap.style.setProperty('--tall', Math.max(...images.map((im) => (im.h || 3) / (im.w || 4))).toFixed(3));
+    const stage = el('ul', 'proof-stage');
+    stage.setAttribute('aria-label', tr('n.photosLabel', 'Photos'));
     images.forEach((im, i) => {
-      const li = el('li', 'dr-print');
-      li.style.setProperty('--k', [1, -0.7, 0.85, -1.1, 0.6][i % 5]);
-      li.innerHTML = `${i === 0 ? ROPE_IN : ''}${ROPE}${PEG}<button type="button" class="dr-paper" aria-label="${esc(tr('n.open', 'Open photo') + (im.alt ? `: ${im.alt}` : ''))}">` +
-        `<img src="${imgSrc(im.key)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy" decoding="async"></button>` +
-        (im.alt ? `<p class="dr-note">${esc(im.alt)}</p>` : '');
+      const li = el('li', 'proof-frame');
+      li.innerHTML = `<button type="button" class="proof-print" aria-label="${esc(tr('n.open', 'Open photo') + (im.alt ? `: ${im.alt}` : ''))}">` +
+        `<img src="${imgSrc(im.key)}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="${i ? 'lazy' : 'eager'}" decoding="async">${CORNERS}</button>`;
       li.querySelector('button').onclick = () => openLightbox(images, i);
-      track.append(li);
+      stage.append(li);
     });
-    wrap.append(track);
-    if (images.length < 2) { track.firstChild.classList.add('is-developed'); return wrap; }
+    const note = el('figcaption', 'proof-note');
+    wrap.append(stage);
 
-    const nav = el('div', 'dr-nav');
-    nav.innerHTML = `<button type="button" class="dr-btn" data-d="-1" aria-label="${esc(tr('n.prev', 'Previous photo'))}">←</button>` +
-      `<button type="button" class="dr-btn" data-d="1" aria-label="${esc(tr('n.next', 'Next photo'))}">→</button>`;
-    wrap.append(nav);
-    const stepBy = (d) => {
-      const first = track.children[0], second = track.children[1];
-      const w = second.offsetLeft - first.offsetLeft;
-      track.scrollBy({ left: d * w, behavior: site.reduceMotion ? 'auto' : 'smooth' });
+    const frames = [...stage.children];
+    const develop = (li) => li.classList.add('is-developed');
+    if (images.length < 2) {
+      note.textContent = images[0].alt || '';
+      if (note.textContent) wrap.append(note);
+      if (site.reduceMotion) develop(frames[0]);
+      else new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { develop(frames[0]); o.disconnect(); } }, { threshold: 0.5 }).observe(frames[0]);
+      return wrap;
+    }
+
+    // The film: every frame as a small positive on a dark strip with sprocket holes and edge numbers.
+    stage.tabIndex = 0;
+    const film = el('div', 'proof-film');
+    film.innerHTML = `<button type="button" class="proof-btn" data-d="-1" aria-label="${esc(tr('n.prev', 'Previous photo'))}">←</button>` +
+      `<div class="proof-roll"><ol class="proof-strip">${images.map((im, i) =>
+        `<li><button type="button" class="proof-thumb" data-i="${i}" aria-label="${i + 1} / ${images.length}${im.alt ? `: ${esc(im.alt)}` : ''}">` +
+        `<img src="${imgSrc(im.key)}" alt="" width="${im.w}" height="${im.h}" loading="lazy" decoding="async"></button>` +
+        `<span class="proof-no mono" aria-hidden="true">▸${i + 1}A</span></li>`).join('')}</ol>${MARK}</div>` +
+      `<button type="button" class="proof-btn" data-d="1" aria-label="${esc(tr('n.next', 'Next photo'))}">→</button>` +
+      `<span class="proof-count mono" aria-live="polite"></span>`;
+    wrap.append(film, note);
+    const roll = film.querySelector('.proof-roll');
+    const thumbs = [...film.querySelectorAll('.proof-thumb')];
+    const mark = film.querySelector('.proof-mark');
+    const count = film.querySelector('.proof-count');
+
+    let cur = -1;
+    const select = (i) => {
+      if (i === cur) return;
+      cur = i;
+      thumbs.forEach((t, k) => t.toggleAttribute('aria-current', k === i));
+      count.innerHTML = `${pad2(i + 1)}<span> / ${pad2(images.length)}</span>`;
+      note.textContent = images[i].alt || '';
+      develop(frames[i]);
+      // The loop is drawn again around the new frame.
+      place();
+      mark.classList.remove('is-drawn'); void mark.offsetWidth; mark.classList.add('is-drawn');
     };
-    nav.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) stepBy(Number(b.dataset.d)); });
-    track.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); stepBy(e.key === 'ArrowLeft' ? -1 : 1); }
+    // The loop sits a little outside the thumbnail, and the roll keeps the chosen frame in the middle.
+    const place = () => {
+      const t = thumbs[cur];
+      mark.style.left = `${t.offsetLeft - t.offsetWidth * 0.22}px`;
+      mark.style.top = `${t.offsetTop - t.offsetHeight * 0.24}px`;
+      mark.style.width = `${t.offsetWidth * 1.44}px`;
+      mark.style.height = `${t.offsetHeight * 1.48}px`;
+      roll.scrollTo({ left: t.offsetLeft - (roll.clientWidth - t.offsetWidth) / 2, behavior: site.reduceMotion ? 'auto' : 'smooth' });
+    };
+    const go = (i) => {
+      i = Math.max(0, Math.min(images.length - 1, i));
+      stage.scrollTo({ left: frames[i].offsetLeft - frames[0].offsetLeft, behavior: site.reduceMotion ? 'auto' : 'smooth' });
+      select(i);
+    };
+    film.addEventListener('click', (e) => {
+      const t = e.target.closest('.proof-thumb'); if (t) return go(Number(t.dataset.i));
+      const b = e.target.closest('[data-d]'); if (b) go(cur + Number(b.dataset.d));
     });
-
-    if (site.reduceMotion) { [...track.children].forEach((li) => li.classList.add('is-developed')); return wrap; }
-
-    // The print in the middle develops; the others stay pale.
-    const io = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle('is-developed', en.isIntersecting)),
-      { root: track, rootMargin: '0px -30% 0px -30%', threshold: 0 });
-    [...track.children].forEach((li) => io.observe(li));
-
-    // The prints swing with the scroll, harder the faster it goes, and settle (a small damped spring).
-    let angle = 0, vel = 0, lastX = track.scrollLeft, lastT = performance.now(), raf = 0;
-    const tick = () => {
-      vel += (-0.06 * angle - 0.12 * vel);
-      angle += vel;
-      track.style.setProperty('--swing', `${angle.toFixed(2)}deg`);
-      if (Math.abs(angle) < 0.02 && Math.abs(vel) < 0.02) { angle = vel = 0; track.style.setProperty('--swing', '0deg'); raf = 0; return; }
-      raf = requestAnimationFrame(tick);
-    };
-    track.addEventListener('scroll', () => {
-      const now = performance.now();
-      const v = (track.scrollLeft - lastX) / Math.max(now - lastT, 8);
-      lastX = track.scrollLeft; lastT = now;
-      vel = Math.max(-1.2, Math.min(1.2, vel - v * 0.5));
-      if (!raf) raf = requestAnimationFrame(tick);
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(cur + (e.key === 'ArrowLeft' ? -1 : 1)); }
+    });
+    // Swiping the big print: whichever frame is mostly in view becomes the chosen one.
+    let st = 0;
+    stage.addEventListener('scroll', () => {
+      clearTimeout(st);
+      st = setTimeout(() => select(Math.round(stage.scrollLeft / Math.max(stage.clientWidth, 1))), 90);
     }, { passive: true });
+    select(0);
+    new ResizeObserver(place).observe(roll);   // again once it is in the page and has a size
     return wrap;
   };
 
@@ -195,7 +216,7 @@
       `<button type="button" class="entry-share">${esc(tr('n.share', 'Share'))}</button></p>` +
       (p.title ? `<h2 class="entry-title">${esc(p.title)}</h2>` : '') +
       (p.html ? `<div class="entry-body">${p.html}</div>` : '');   // html is built from escaped text by the Worker
-    if (p.images.length) a.append(darkroom(p.images));
+    if (p.images.length) a.append(proof(p.images));
     a.querySelector('.entry-share').onclick = async (e) => {
       const url = `${API}/p/${encodeURIComponent(p.slug)}`;
       try {

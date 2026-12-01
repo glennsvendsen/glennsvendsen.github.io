@@ -75,7 +75,7 @@
     <input type="text" id="title" autocomplete="off">
     <label for="body">Tekst</label>
     <textarea id="body"></textarea>
-    <p class="help">Tom linje = nytt avsnitt · **fet** · *kursiv* · [tekst](https://lenke)</p>
+    <p class="help">Tom linje = nytt avsnitt · **fet** · *kursiv* · [tekst](https://lenke) · ## Mellomtittel · &gt; Sitat (siste linje «— Navn») · *** = skille. Anførselstegn og tankestreker ordnes av seg selv.</p>
     <div class="row">
       <div><label for="lang">Språk</label><select id="lang"><option value="no">Norsk</option><option value="en">English</option><option value="both">Begge</option></select></div>
       <div><label for="kind">Type</label><select id="kind"><option value="note">Kort notat</option><option value="post">Lengre innlegg</option><option value="photos">Bildeserie</option></select></div>
@@ -260,7 +260,7 @@
   $('#previewBtn').onclick = async () => {
     const box = $('#preview');
     try {
-      const { html } = await api('POST', '/admin/render', { body: $('#body').value });
+      const { html } = await api('POST', '/admin/render', { body: $('#body').value, lang: $('#lang').value });
       const t = $('#title').value ? `<h2 style="font-style: italic; font-weight: 400">${$('#title').value.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])}</h2>` : '';
       box.innerHTML = t + (html || '<p class="help">(ingen tekst)</p>');
       box.hidden = false; box.scrollIntoView({ behavior: 'smooth' });

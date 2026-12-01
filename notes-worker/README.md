@@ -13,9 +13,11 @@ Posts and photos for www.glennsvendsen.com: the "Lately" list in the hero and `/
 | `GET /p/:slug` | share page with Open Graph tags, redirects to `/notes/#slug` |
 | `/admin` | the writing tool (mobile first); its API needs the admin key |
 
-Posts are plain text: blank line = new paragraph, `**bold**`, `*italic*`, `[text](https://…)`, bare https links. The
-Worker escapes everything first (`render()`), so a post can never carry HTML or scripts. Reads are cached at the edge
-for 60 s; a new post is on the site within a minute (the site also keeps the list for 5 minutes per visit).
+Posts are plain text: blank line = new block, `**bold**`, `*italic*`, `[text](https://…)`, bare https links, `## Heading`,
+`> quote` (every line; a last line `— Name` is its source) and `***` (or `---`) for a section break. Straight quotes,
+apostrophes, ` -- ` and `...` become typographer's punctuation (`typo()`: « » for Norwegian posts, “ ” otherwise; links
+are left alone). The Worker escapes everything first (`render()`), so a post can never carry HTML or scripts. Reads are
+cached at the edge for 60 s, and saving or deleting a post clears that cache (`purge()`), so an edit shows on the next reload.
 Images are shrunk in the browser before upload (max 1600 px, WebP, JPEG as fallback); re-encoding drops EXIF and GPS.
 
 ## One-time setup

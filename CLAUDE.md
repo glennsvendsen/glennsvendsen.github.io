@@ -33,10 +33,11 @@ Local preview: `python3 -m http.server 8000`
 - `notes/` + `notes.js` — Field notes (Feltnotater; still at `/notes/`, and "notes" in code): posts and photos Glenn writes from his phone, fetched from the notes Worker
   (`notes.glennsvendsen.com`; `localhost:8788` on localhost). `notes.js` fills the hero's "Lately" list (`.lately`, the 3
   newest, written in after the signature; one line under the hero text below 900px) and the notebook on `/notes/`
-  (`#notebook`; one post at `/notes/#slug`). Short notes are taped cards (`.entry--note`); photos hang in the darkroom
-  (`.darkroom` / `.dr-print`: a scroll-snap line, the middle print develops, prints swing with scroll speed, `.lightbox`
-  dialog). Language comes from `window.site` (set in main.js). Keys `lately.*`, `n.*`, `p.notes.*`. Fetched once per
-  visit (`notes` in sessionStorage, 5 min, 4 s timeout); if the Worker is down or empty nothing shows.
+  (`#notebook`; one post at `/notes/#slug`). Short notes are taped cards (`.entry--note`); photos are a contact sheet
+  (`.proof`: one big print held by photo corners, a scroll-snap stage you swipe; under it the roll of film `.proof-roll` with
+  every frame, sprocket holes and edge numbers, the chosen frame looped in rose grease pencil `.proof-mark`; a single photo
+  is just the mounted print, `.proof--single`; prints develop when chosen; tap opens the `.lightbox` dialog). Language comes from `window.site` (set in main.js). Keys `lately.*`, `n.*`, `p.notes.*`. Fetched on every
+  page load (no browser copy, so an edit shows on the next reload; the Worker's 60 s edge cache is purged on save; 4 s timeout); if the Worker is down or empty nothing shows.
 - `notes-worker/` — the notes Worker (D1 posts and image blobs, no R2, `/posts`, `/img`, `/feed.xml`, `/p/:slug` share pages and the
   `/admin` writing tool, unlocked by a long random key, the Worker secret `ADMIN_TOKEN`). Deployed with wrangler, not by Pages.
   See `notes-worker/README.md`. Post text is escaped and turned into a little HTML by the Worker (`render()`).
@@ -74,7 +75,9 @@ Local preview: `python3 -m http.server 8000`
   `html[data-light]` = day | dusk | blue | night. On the home page `updateSky` sets it from the sky (so the slider moves it);
   other pages use `lightOf(osloSunAlt())`.
 - Type: Instrument Serif (display, headings, link text), Instrument Sans (body), IBM Plex Mono (`.mono`
-  for small labels). Body copy 1rem+, labels ≥ ~0.72rem.
+  for small labels). Body copy 1rem+, labels ≥ ~0.72rem. Longer field notes are set in Newsreader (`--ff-text`, pinned to
+  opsz 16 with fontTools so the two files are ~84 KB) at a ~35rem measure, hyphenated in the post's language, with `h3`
+  subheads, pull quotes (`blockquote`, a rose « or “ hung at the left, `cite` in mono) and a pen-wave `hr`.
 - Paper texture is `body::before` (feTurbulence + feDiffuseLighting data URI); a faint light drifts
   with scroll on `body::after`.
 - Everything decorative should look hand-drawn: pen strokes with the `#sketch-rough` wobble filter,

@@ -57,8 +57,9 @@ function cors(req, res) {
   return res;
 }
 
-// Edge cache (60 s, then served stale while it refreshes): a new post is out within a minute.
-async function cached(req, ctx, build, cacheControl = 'public, max-age=60, stale-while-revalidate=600') {
+// Edge cache (60 s): a new post is out within a minute, and saving or deleting a post clears it at once (purge()).
+// The cache is per data centre, so purge() reaches the one the phone saved through; others catch up within the minute.
+async function cached(req, ctx, build, cacheControl = 'public, max-age=60') {
   const cache = caches.default;
   const key = new Request(new URL(req.url).toString());
   let res = await cache.match(key);
@@ -72,18 +73,59 @@ async function cached(req, ctx, build, cacheControl = 'public, max-age=60, stale
   return res;
 }
 
+// What a post shows up in: the lists the site asks for, the post itself, its share page and the feed.
+async function purge(url, slugs) {
+  const o = url.origin;
+  const urls = [`${o}/posts`, `${o}/posts?limit=20`, `${o}/feed.xml`];
+  for (const s of new Set(slugs.filter(Boolean))) urls.push(`${o}/posts/${encodeURIComponent(s)}`, `${o}/p/${encodeURIComponent(s)}`);
+  await Promise.all(urls.map((u) => caches.default.delete(new Request(u))));
+}
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-/* Plain text → a little HTML: paragraphs, line breaks, [links](https://…), bare https links, **bold**, *italic*.
+/* Typographer's punctuation, so it can be typed plainly on a phone: quotes (« » in Norwegian, “ ” in English),
+   apostrophes, dashes and the ellipsis. Links are set aside first, so a URL is never touched. */
+export function typo(src, lang = 'no') {
+  const keep = [];
+  const hold = (m) => `\u0000${keep.push(m) - 1}\u0000`;
+  let t = String(src)
+    .replace(/\]\((https?:\/\/[^\s)]+)\)/g, (_, u) => `](${hold(u)})`)
+    .replace(/https?:\/\/[^\s<)\]]+/g, hold);
+  const [qo, qc] = lang === 'no' ? ['«', '»'] : ['“', '”'];
+  t = t.replace(/\.\.\./g, '…')
+    .replace(/(^|\s)---?(?=\s|$)/gm, '$1–')        // a spaced dash between words
+    .replace(/(\w)---(\w)/g, '$1—$2')
+    .replace(/(\S) - (?=\S)/g, '$1 – ')
+    .replace(/(^|[\s([{—–-])"/gm, `$1${qo}`).replace(/"/g, qc)
+    .replace(/(^|[\s([{—–-])'/gm, '$1‘').replace(/'/g, '’');
+  return t.replace(/\u0000(\d+)\u0000/g, (_, i) => keep[i]);
+}
+
+// Inline marks on escaped text: [links](https://…), bare https links, **bold**, *italic*.
+const inline = (p) => {
+  let h = esc(p);
+  h = h.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, t, u) => `<a href="${u}" rel="noopener">${t}</a>`);
+  h = h.replace(/(^|[\s(«“])(https?:\/\/[^\s<)]+[^\s<).,!?;:»”])/g, (_, pre, u) => `${pre}<a href="${u}" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, '')}</a>`);
+  h = h.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  h = h.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<em>$2</em>');
+  return h.replace(/\n/g, '<br>');
+};
+
+/* Plain text → a little HTML. A blank line starts a new block:
+     ## A heading      > A quote (every line starts with >; a last line "— Name" is its source)
+     ***  (or ---)     a section break
    Everything is escaped first, so a post can never carry markup or scripts of its own. */
-export function render(src) {
+export function render(src, lang = 'no') {
   return String(src || '').replace(/\r/g, '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => {
-    let h = esc(p);
-    h = h.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, t, u) => `<a href="${u}" rel="noopener">${t}</a>`);
-    h = h.replace(/(^|[\s(])(https?:\/\/[^\s<)]+[^\s<).,!?;:])/g, (_, pre, u) => `${pre}<a href="${u}" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, '')}</a>`);
-    h = h.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-    h = h.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<em>$2</em>');
-    return `<p>${h.replace(/\n/g, '<br>')}</p>`;
+    if (/^(\*\s*){3,}$|^-{3,}$/.test(p)) return '<hr>';
+    if (/^##\s+/.test(p)) return `<h3>${inline(typo(p.replace(/^##\s+/, '').replace(/\n/g, ' '), lang))}</h3>`;
+    const lines = p.split('\n');
+    if (lines.every((l) => /^>/.test(l))) {
+      const q = lines.map((l) => l.replace(/^>\s?/, ''));
+      const by = q.length > 1 && /^(—|–|--?)\s*\S/.test(q[q.length - 1]) ? q.pop().replace(/^(—|–|--?)\s*/, '') : '';
+      return `<blockquote><p>${inline(typo(q.join('\n'), lang))}</p>${by ? `<cite>${inline(typo(by, lang))}</cite>` : ''}</blockquote>`;
+    }
+    return `<p>${inline(typo(p, lang))}</p>`;
   }).join('\n');
 }
 
@@ -96,7 +138,7 @@ const parseImages = (s) => { try { const a = JSON.parse(s || '[]'); return Array
 
 // What the site gets: never drafts, never the database id.
 const publicPost = (row) => ({
-  slug: row.slug, title: row.title, html: render(row.body), lang: row.lang, kind: row.kind,
+  slug: row.slug, title: typo(row.title || '', row.lang), html: render(row.body, row.lang), lang: row.lang, kind: row.kind,
   images: parseImages(row.images), date: row.published_at,
 });
 
@@ -136,7 +178,7 @@ async function feed(env, url) {
     const imgs = parseImages(row.images).map((i) => `<p><img src="${imgUrl(url, i.key)}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}"></p>`).join('');
     return `<item><title>${esc(postTitle(row))}</title><link>${SITE}/notes/#${row.slug}</link>` +
       `<guid isPermaLink="false">${esc(row.slug)}</guid><pubDate>${new Date(row.published_at).toUTCString()}</pubDate>` +
-      `<description><![CDATA[${render(row.body)}${imgs}]]></description></item>`;
+      `<description><![CDATA[${render(row.body, row.lang)}${imgs}]]></description></item>`;
   }).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
@@ -237,20 +279,21 @@ async function admin(req, env, url, path) {
     const { results } = await env.DB.prepare('SELECT * FROM posts ORDER BY created_at DESC LIMIT 200').all();
     return json({ posts: results.map((r) => ({ ...r, images: parseImages(r.images) })) });
   }
-  if (path === '/admin/posts' && m === 'POST') return savePost(env, null, await req.json());
+  if (path === '/admin/posts' && m === 'POST') return savePost(env, url, null, await req.json());
   const idMatch = path.match(/^\/admin\/posts\/(\d+)$/);
-  if (idMatch && m === 'PUT') return savePost(env, Number(idMatch[1]), await req.json());
+  if (idMatch && m === 'PUT') return savePost(env, url, Number(idMatch[1]), await req.json());
   if (idMatch && m === 'DELETE') {
-    const row = await env.DB.prepare('SELECT images FROM posts WHERE id = ?').bind(Number(idMatch[1])).first();
+    const row = await env.DB.prepare('SELECT slug, images FROM posts WHERE id = ?').bind(Number(idMatch[1])).first();
     if (!row) return json({ error: 'not found' }, 404);
     const keys = parseImages(row.images).map((i) => i.key);
     const cache = caches.default;
     await Promise.all(keys.map((k) => cache.delete(new Request(imgUrl(url, k)))));
     if (keys.length) await env.DB.batch(keys.map((k) => env.DB.prepare('DELETE FROM images WHERE key = ?').bind(k)));
     await env.DB.prepare('DELETE FROM posts WHERE id = ?').bind(Number(idMatch[1])).run();
+    await purge(url, [row.slug]);
     return json({ ok: true });
   }
-  if (path === '/admin/render' && m === 'POST') return json({ html: render((await req.json()).body) });
+  if (path === '/admin/render' && m === 'POST') { const b = await req.json(); return json({ html: render(b.body, b.lang) }); }
   if (path === '/admin/upload' && m === 'POST') return upload(req, env);
   if (path === '/admin/upload' && m === 'DELETE') {
     const key = url.searchParams.get('key') || '';
@@ -276,7 +319,7 @@ async function uniqueSlug(env, base, id) {
   }
 }
 
-async function savePost(env, id, input) {
+async function savePost(env, url, id, input) {
   const now = new Date().toISOString();
   const pick = (v, ok, d) => (ok.includes(v) ? v : d);
   const title = String(input.title || '').trim().slice(0, 200);
@@ -292,6 +335,7 @@ async function savePost(env, id, input) {
   };
   if (!title && !body.trim() && !images.length) return json({ error: 'empty' }, 400);
 
+  let oldSlug = null;
   if (id == null) {
     const base = slugify(title || plain(body, 40)) || `note-${now.slice(0, 10)}`;
     const slug = await uniqueSlug(env, base, null);
@@ -303,6 +347,7 @@ async function savePost(env, id, input) {
   } else {
     const old = await env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first();
     if (!old) return json({ error: 'not found' }, 404);
+    oldSlug = old.slug;
     // The link stays stable once published; drafts follow their title.
     const slug = old.published_at ? old.slug : await uniqueSlug(env, slugify(title || plain(body, 40)) || old.slug, id);
     const pub = post.status === 'published' ? (old.published_at || now) : old.published_at;
@@ -311,6 +356,7 @@ async function savePost(env, id, input) {
     ).bind(slug, post.title, post.body, post.lang, post.kind, post.images, post.status, now, pub, id).run();
   }
   const row = await env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first();
+  await purge(url, [oldSlug, row.slug]);
   return json({ post: { ...row, images: parseImages(row.images) } });
 }
 
