@@ -14,6 +14,7 @@ window.I18N = {
     'nav.work': 'Arbeid',
     'nav.hello': 'Si hei',
     'nav.notes': 'Feltnotater',
+    'nav.menu': 'Meny',
 
     'lately.title': 'Nylig',
     'n.kicker': 'Feltnotater',

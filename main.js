@@ -57,6 +57,35 @@
   };
   // For notes.js (loaded after this file): the current language, translations and a change hook.
   window.site = { lang: () => lang, tr: (key, english) => tr(key, english), onLang: (fn) => langListeners.push(fn), reduceMotion };
+  // Phones: the nav links don't fit beside the wordmark, so a "Menu" button opens them on a taped index card
+  // (a native popover: Escape, tapping outside and focus all work). Built from each page's own links, before the
+  // first translation, so the copies translate with everything else.
+  const nav = document.querySelector('.top-links');
+  const navLinks = nav ? [...nav.querySelectorAll(':scope > a')] : [];
+  if (navLinks.length && HTMLElement.prototype.hasOwnProperty('popover')) {
+    const card = document.createElement('div');
+    card.id = 'menu'; card.className = 'menu'; card.popover = 'auto';
+    card.innerHTML = '<nav class="menu-card" aria-label="Menu" data-i18n-attr="aria-label:nav.menu"><ol class="menu-list"></ol></nav>';
+    const list = card.querySelector('.menu-list');
+    navLinks.forEach((a, i) => {
+      const li = document.createElement('li');
+      const copy = a.cloneNode(true);
+      copy.className = 'menu-link'; copy.removeAttribute('data-umami-event');
+      copy.insertAdjacentHTML('afterbegin', `<span class="menu-no mono" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`);
+      // The number sits outside the translated text.
+      const label = document.createElement('span'); label.dataset.i18n = copy.dataset.i18n; label.textContent = a.textContent;
+      copy.removeAttribute('data-i18n'); copy.lastChild.replaceWith(label);
+      copy.addEventListener('click', () => card.hidePopover());   // same-page links: the card shouldn't stay open
+      li.append(copy); list.append(li);
+    });
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'menu-btn'; btn.setAttribute('popovertarget', 'menu');
+    btn.innerHTML = '<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1.5 1.8c4-.5 10-.4 15 .1M1.2 6.1c5 .3 9.5-.2 15.2 0M1.6 10.3c4.4-.3 9.8.2 14.6-.2"/></svg><span data-i18n="nav.menu">Menu</span>';
+    btn.setAttribute('aria-expanded', 'false');
+    card.addEventListener('toggle', (e) => btn.setAttribute('aria-expanded', String(e.newState === 'open')));
+    nav.prepend(btn);
+    document.body.append(card);
+  }
   const langSwitch = document.querySelector('.lang-switch');
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) { /* private mode */ }

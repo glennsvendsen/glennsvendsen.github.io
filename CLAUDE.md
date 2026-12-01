@@ -13,6 +13,10 @@ Everleaf has its own domain (everleafapp.com).
 
 Local preview: `python3 -m http.server 8000`
 
+**Cache busting:** GitHub Pages lets browsers keep files for 10 minutes, so every page links its CSS and JS with a
+version (`style.css?v=6`, `main.js?v=6`, …, the same number everywhere). Bump it on all five pages (`index.html`,
+`404.html`, `notes/`, `work/`, `privacy/`) whenever a CSS or JS file changes, so new markup never meets old scripts.
+
 ## Files
 
 - `index.html` — the home page: hero (signature + Oslo skyline), about, projects, sketches, hello
@@ -155,6 +159,9 @@ Local preview: `python3 -m http.server 8000`
   (see `make_clips.py`: The Greenland Run, Coin Toss). To add one: render `clips/<name>.mp4` (720x450, no
   audio, ~100–400 KB) and add the `<video>` after the card's image.
 - `.reveal` and cards rise in with `animation-timeline: view()`; JS fallback adds `.is-visible`.
+- **Phone menu** (under 560px, with JS): the nav links are hidden and a `.menu-btn` ("Menu"/"Meny", `nav.menu`) opens
+  `#menu`, a taped index card in a native popover listing the page's own nav links, numbered. main.js builds it from
+  `.top-links > a` on every page, so new nav links show up in it by themselves. Without JS, "Say hello" stays in the bar.
 - Page ↔ `/work/` uses cross-document View Transitions (`@view-transition`), the brand morphs.
 - `prefers-reduced-motion`: everything static and fully drawn. Keep that working for anything new.
 - **Language (EN/NO)**: text that should translate gets `data-i18n="key"` (swaps innerHTML) or
