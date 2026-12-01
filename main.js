@@ -298,6 +298,15 @@
     const k = Math.round(w.windFrom / 45) % 8;
     return `${name} ${tr('wind.from', 'from the')} ${tr(`wind.d${k}`, DIR_EN[k])}`;
   };
+  // The weather in one word, as the hero line and the How card name it.
+  const wxWord = (w) => (!w ? '' : {
+    clear: tr('wx.clear', 'clear'),
+    cloud: w.clouds >= 3 ? tr('wx.overcast', 'overcast') : tr('wx.cloud', 'partly cloudy'),
+    fog: tr('wx.fog', 'foggy'),
+    rain: w.intensity === 'light' ? tr('wx.drizzle', 'drizzle') : tr('wx.rain', 'raining'),
+    snow: tr('wx.snow', 'snowing'),
+    storm: tr('wx.storm', 'thunder'),
+  }[w.wx] || '');
   // The panorama looks north, so a wind blowing towards the east moves things to the right.
   const applyWind = (w) => {
     const st = land.style;
@@ -473,19 +482,24 @@
     else if (sky === 'dusk') land.dataset.lights = 'dusk';   // the first few, faint, as the light goes
     else land.dataset.lights = hour >= 23.5 || hour < 5.5 ? 'late' : 'on';
     clock.querySelector('.clock-time').textContent = label;
+    // "Oslo now": the real weather that drives the skyline, in words. Temperature and weather always, the wind
+    // once it's more than a breath (with where it comes from), and the sky's own note (golden hour, the moon)
+    // when the sun isn't simply up. While the slider is used only the time changes, so it says "today".
+    const placeEl = document.querySelector('.hero-place');
     if (weather) {
-      const wxNote = {
-        fog: tr('wx.fog', 'foggy'),
-        rain: weather.intensity === 'light' ? tr('wx.drizzle', 'drizzle') : tr('wx.rain', 'raining'),
-        snow: tr('wx.snow', 'snowing'),
-        storm: tr('wx.storm', 'thunder'),
-        cloud: weather.clouds >= 3 ? tr('wx.overcast', 'overcast') : '',
-      }[weather.wx];
-      if (wxNote) note = wxNote;
-      else if (weather.ice === 2 && sky !== 'night') note = tr('wx.ice', 'ice on the fjord');
-      if (typeof weather.temp === 'number') note = `${Math.round(weather.temp)}° · ${note}`;
-      if (weather.wind !== null && beaufort(weather.wind) >= 5) note = `${note} · ${tr(`wind.b${beaufort(weather.wind)}`, BF_EN[beaufort(weather.wind)])}`;   // only when it's notable
-    }
+      const parts = [];
+      if (typeof weather.temp === 'number') parts.push(`${Math.round(weather.temp)}°`.replace('-', '−'));
+      const word = wxWord(weather);
+      const clearNight = note === tr('sky.clear', 'clear winter night');
+      if (word && !(clearNight && weather.wx === 'clear')) parts.push(word);
+      if (weather.ice === 2) parts.push(tr('wx.ice', 'ice on the fjord'));
+      if (weather.wind !== null && beaufort(weather.wind) >= 3) parts.push(windWords(weather));
+      // The sky's note only when it adds something: not plain "night", not golden hour under a grey sky.
+      if (!word || (sky === 'night' && note !== tr('sky.night', 'night')) || (sky === 'dusk' && glowWeather)) parts.push(note);
+      note = parts.join(' · ');
+      if (placeEl) placeEl.textContent = warpHour !== null ? tr('hero.today', 'Oslo today') : tr('hero.now', 'Oslo now');
+      clock.querySelector('.clock-sky').title = tr('hero.live', "Oslo's real weather right now (Open-Meteo), the same that drives the sky over the city");
+    } else if (placeEl) placeEl.textContent = tr('hero.place', 'Oslo, Norway');
     clock.querySelector('.clock-sky').textContent = `· ${note}`;
     clock.hidden = false;
     // "How this page works": what is driving the sky right now.
@@ -493,15 +507,7 @@
       const hm = (h) => { const m = Math.round(h * 60); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
       liveSun.textContent = `↑ ${hm(rise)}  ↓ ${hm(set)}`;
       liveMoon.textContent = !moon ? '–' : `${tr(`moon.${phaseKey}`, PHASES[phaseKey])} · ${moonUp ? `${Math.round(moon.alt)}° ${tr('how.up', 'up')}` : tr('how.below', 'below the horizon')}`;
-      const wxWord = !weather ? '' : {
-        clear: tr('wx.clear', 'clear'),
-        cloud: weather.clouds >= 3 ? tr('wx.overcast', 'overcast') : tr('wx.cloud', 'partly cloudy'),
-        fog: tr('wx.fog', 'foggy'),
-        rain: weather.intensity === 'light' ? tr('wx.drizzle', 'drizzle') : tr('wx.rain', 'raining'),
-        snow: tr('wx.snow', 'snowing'),
-        storm: tr('wx.storm', 'thunder'),
-      }[weather.wx] || '';
-      liveOslo.textContent = weather && typeof weather.temp === 'number' ? `${Math.round(weather.temp)}° · ${wxWord}` : '–';
+      liveOslo.textContent = weather && typeof weather.temp === 'number' ? `${Math.round(weather.temp)}° · ${wxWord(weather)}` : '–';
       if (liveWind) liveWind.textContent = weather && weather.wind !== null ? `${windWords(weather)} · ${(weather.wind < 10 ? weather.wind.toFixed(1) : String(Math.round(weather.wind))).replace('.', lang === 'no' ? ',' : '.')} m/s` : '–';
     }
   };

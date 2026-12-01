@@ -39,6 +39,9 @@ window.I18N = {
 
     'hero.lede': 'Produkter om dagen,<br> sideprosjekter om kvelden,<br> <em>utendørs når jeg kan.</em>',
     'hero.place': 'Oslo, Norge',
+    'hero.now': 'Oslo nå',
+    'hero.today': 'Oslo i dag',
+    'hero.live': 'Ekte vær i Oslo nå (Open-Meteo), det samme som styrer himmelen over byen',
     'sky.day': 'sola er oppe',
     'sky.dusk': 'gyllen time',
     'sky.night': 'natt',
