@@ -553,7 +553,8 @@
       if (weather.wind !== null && beaufort(weather.wind) >= 3) parts.push(windShort(weather));
       // The sky's note only when it adds something: not plain "night", not golden hour under a grey sky.
       if (!word || sky === 'blue' || (sky === 'night' && note !== tr('sky.night', 'night')) || (sky === 'dusk' && glowWeather)) parts.push(note);
-      note = parts.join(' · ');
+      // Each part stays whole on a narrow screen ("5 m/s from S" never splits), and the dot goes with the part before it.
+      note = parts.map((t) => `<span class="sky-part">${t}</span>`).join('&nbsp;· ');
       if (placeEl) placeEl.textContent = warpHour !== null ? tr('hero.today', 'Oslo today') : tr('hero.now', 'Oslo now');
       clock.querySelector('.clock-sky').title = tr('hero.live', "Oslo's real weather right now (Open-Meteo), the same that drives the sky over the city");
     } else if (placeEl) placeEl.textContent = tr('hero.place', 'Oslo, Norway');
