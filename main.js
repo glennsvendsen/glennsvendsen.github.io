@@ -75,7 +75,26 @@
   });
 
   /* ── THEME ───────────────────────────────── */
-  // The saved choice wins; otherwise follow the system. The switch is an ink wipe from the toggle.
+  // A saved choice wins. Otherwise the page follows Oslo's sun: dark from sunset to sunrise (the inline head
+  // script sets it before paint and marks it data-theme-auto). The toggle is an ink wipe and is remembered;
+  // the How card can hand the page back to the sun.
+  // The sun's height over Oslo in degrees (low precision, a minute or so; 0 = rising or setting, like astro.js).
+  const osloSunAlt = (ms) => {
+    const R = Math.PI / 180;
+    const n = ms / 864e5 - 10957.5;
+    const g = (357.529 + 0.98560028 * n) * R;
+    const L = (280.459 + 0.98564736 * n + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * R;
+    const e = 23.439 * R;
+    const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));
+    const dc = Math.asin(Math.sin(e) * Math.sin(L));
+    const h = (280.46061837 + 360.98564736629 * n + 10.75) * R - ra;
+    const la = 59.91 * R;
+    return Math.asin(Math.sin(la) * Math.sin(dc) + Math.cos(la) * Math.cos(dc) * Math.cos(h)) / R + 0.833;
+  };
+  // The light of the moment, for the light on the paper (all pages): day, golden hour, blue hour, night.
+  // The home page's sky sets the same from its own clock (so the time slider moves it too).
+  const lightOf = (alt) => (alt >= 4 ? 'day' : alt >= 0 ? 'dusk' : alt > -9 ? 'blue' : 'night');
+  const setLight = (phase) => { if (root.dataset.light !== phase) root.dataset.light = phase; };
   const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches);
   const themeListeners = [];
@@ -89,10 +108,33 @@
   syncTheme();
   langListeners.push(syncTheme);
   systemDark.addEventListener('change', () => { if (!root.dataset.theme) syncTheme(); });
+  // Following the sun: when it sets or rises, the page fades slowly into the other theme.
+  const sunTheme = () => (osloSunAlt(Date.now()) < 0 ? 'dark' : 'light');
+  const followSun = (fade) => {
+    if (!('themeAuto' in root.dataset)) return;
+    const next = sunTheme();
+    if (root.dataset.theme === next) return;
+    const apply = () => { root.dataset.theme = next; syncTheme(); };
+    if (!fade || !document.startViewTransition || reduceMotion || document.hidden) { apply(); return; }
+    root.classList.add('theme-fade');
+    document.startViewTransition(apply).finished.finally(() => root.classList.remove('theme-fade'));
+  };
+  const tickLight = () => { followSun(true); if (!document.querySelector('.land')) setLight(lightOf(osloSunAlt(Date.now()))); };
+  tickLight();
+  setInterval(tickLight, 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tickLight(); });
+  window.site.followSun = () => {
+    try { localStorage.removeItem('theme'); } catch (e) { /* private mode */ }
+    root.dataset.themeAuto = '';
+    followSun(true);
+    themeListeners.forEach((fn) => fn());
+  };
+  window.site.themeIsAuto = () => 'themeAuto' in root.dataset;
   toggle.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
     const apply = () => {
       root.dataset.theme = next;
+      delete root.dataset.themeAuto;
       try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
       syncTheme();
     };
@@ -456,6 +498,12 @@
       place('.sun', x, y);
       sky = (hour - rise < 0.7 || set - hour < 0.7) ? 'dusk' : 'day';
       note = sky === 'dusk' ? tr('sky.dusk', 'golden hour') : tr('sky.day', "sun's up");
+    } else if ((Astro ? Astro.sunAlt(ms) : osloSunAlt(ms)) > -9) {
+      // Blåtimen: after sunset and before sunrise, while the sun is less than 9° down, the sky goes deep blue
+      // (on a June night in Oslo it never gets further, so the whole night is blue).
+      sky = 'blue';
+      note = tr('sky.blue', 'blue hour');
+      delete land.dataset.aurora;
     } else {
       sky = 'night';
       note = phaseName || tr('sky.night', 'night');
@@ -466,10 +514,11 @@
       if (winter && dark && clearish) { land.dataset.aurora = ''; if (!phaseName) note = tr('sky.clear', 'clear winter night'); } else delete land.dataset.aurora;
     }
     // The sun's or the moon's reflection in the water (none when neither is up).
-    const gx = sky === 'night' ? moonX : x;
-    const gy = sky === 'night' ? moonY : y;
+    const sunDown = sky === 'night' || sky === 'blue';
+    const gx = sunDown ? moonX : x;
+    const gy = sunDown ? moonY : y;
     // The moon's glint follows its phase: as bright and as wide as the lit part (none at new moon).
-    const lit = sky === 'night' && moon ? moon.fraction : 1;
+    const lit = sunDown && moon ? moon.fraction : 1;
     if (gx === null || lit < 0.02) land.dataset.noglint = '';
     else {
       delete land.dataset.noglint;
@@ -479,6 +528,7 @@
       glint.style.setProperty('--glint', (0.2 + 0.8 * lit).toFixed(2));
     }
     land.dataset.sky = sky;
+    setLight(sky);   // the light on the paper follows the sky (and the time slider)
     // Golden hour: a warm glow on the horizon under the sun, unless the sky is grey.
     const glowWeather = !weather || weather.wx === 'clear' || (weather.wx === 'cloud' && weather.clouds < 3);
     if (sky === 'dusk' && glowWeather) { land.dataset.glow = ''; place('.glow-sun', Math.min(1080, Math.max(120, x)), 122); } else delete land.dataset.glow;
@@ -502,7 +552,7 @@
       if (weather.ice === 2) parts.push(tr('wx.ice', 'ice on the fjord'));
       if (weather.wind !== null && beaufort(weather.wind) >= 3) parts.push(windShort(weather));
       // The sky's note only when it adds something: not plain "night", not golden hour under a grey sky.
-      if (!word || (sky === 'night' && note !== tr('sky.night', 'night')) || (sky === 'dusk' && glowWeather)) parts.push(note);
+      if (!word || sky === 'blue' || (sky === 'night' && note !== tr('sky.night', 'night')) || (sky === 'dusk' && glowWeather)) parts.push(note);
       note = parts.join(' · ');
       if (placeEl) placeEl.textContent = warpHour !== null ? tr('hero.today', 'Oslo today') : tr('hero.now', 'Oslo now');
       clock.querySelector('.clock-sky').title = tr('hero.live', "Oslo's real weather right now (Open-Meteo), the same that drives the sky over the city");
@@ -519,6 +569,14 @@
     }
   };
   updateSky();
+  // "Follow Oslo's sun again" in the How card: only there once the toggle has been used.
+  const followBtn = document.querySelector('.how-follow');
+  if (followBtn && window.site.followSun) {
+    const showFollow = () => { followBtn.hidden = window.site.themeIsAuto(); };
+    showFollow();
+    themeListeners.push(showFollow);
+    followBtn.addEventListener('click', () => { window.site.followSun(); showFollow(); });
+  }
   /* Time slider: tap the clock to scrub through today in Oslo. Only the time changes (sun, moon, sky,
      lights, the clock on City Hall); the weather stays as it is now. "Now" or closing it goes back to live. */
   const warp = document.getElementById('timewarp');
@@ -541,7 +599,7 @@
       updateSky();
     });
     warp.querySelector('.tw-now').addEventListener('click', goLive);
-    const tryBtn = document.querySelector('.how-try');
+    const tryBtn = document.querySelector('.how-try:not(.how-follow)');
     if (tryBtn) tryBtn.addEventListener('click', () => {
       const how = document.getElementById('how');
       if (how && how.hidePopover) how.hidePopover();

@@ -5,14 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Security: only this site and the few services listed may load or receive anything. The sha256 hashes are the
        inline <script>s in the two pages' heads; after editing one, recompute its base64 sha256. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yETAa+HQqtQmvBLxFQGBuOAbf30+J/77lKGS6Y1eWtA=' 'sha256-2tPLUO/hIjuJ/qs6ytzM7r9Ay+L05j6mlVIJWGcQlOU=' 'sha256-i+FD+CFcGc/PiZoSrGq6wyRT5U0SHGYlWKS6YoaZkyw=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://notes.glennsvendsen.com http://localhost:8788; font-src 'self'; media-src 'self'; connect-src 'self' https://notes.glennsvendsen.com http://localhost:8788 https://api.open-meteo.com https://cloudflareinsights.com https://api.glennsvendsen.com http://localhost:8787; frame-src https://challenges.cloudflare.com; form-action https://api.glennsvendsen.com; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d7RxYEYa8Obhpe4qv0OIyDxAjUCaUypCD5njhqSKdw8=' 'sha256-2tPLUO/hIjuJ/qs6ytzM7r9Ay+L05j6mlVIJWGcQlOU=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://notes.glennsvendsen.com http://localhost:8788; font-src 'self'; media-src 'self'; connect-src 'self' https://notes.glennsvendsen.com http://localhost:8788 https://api.open-meteo.com https://cloudflareinsights.com https://api.glennsvendsen.com http://localhost:8787; frame-src https://challenges.cloudflare.com; form-action https://api.glennsvendsen.com; base-uri 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>
-    // Before paint: JS flag + saved theme (falls back to the system setting).
+    // Before paint: JS flag, then the theme. A saved choice wins; otherwise Oslo's sun decides
+    // (dark from sunset to sunrise; main.js keeps following it). Same formula as osloSunAlt in main.js.
     (() => {
       const d = document.documentElement;
       d.classList.replace('no-js', 'js');
-      try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+      let t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t === 'light' || t === 'dark') { d.dataset.theme = t; return; }
+      const R = Math.PI / 180, n = Date.now() / 864e5 - 10957.5, g = (357.529 + 0.98560028 * n) * R;
+      const L = (280.459 + 0.98564736 * n + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * R, e = 23.439 * R;
+      const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), dc = Math.asin(Math.sin(e) * Math.sin(L));
+      const h = (280.46061837 + 360.98564736629 * n + 10.75) * R - ra, la = 59.91 * R;
+      const alt = Math.asin(Math.sin(la) * Math.sin(dc) + Math.cos(la) * Math.cos(dc) * Math.cos(h)) / R + 0.833;
+      d.dataset.theme = alt < 0 ? 'dark' : 'light';
+      d.dataset.themeAuto = '';
     })();
   </script>
 
@@ -105,7 +115,7 @@
       <a href="#projects" data-i18n="nav.projects">Projects</a>
       <a href="#sketches" data-i18n="nav.sketches">Life</a>
       <a href="work/" data-i18n="nav.work" data-umami-event="nav-work">Work</a>
-      <a href="notes/" data-i18n="nav.notes">Notes</a>
+      <a href="notes/" data-i18n="nav.notes">Field notes</a>
       <a href="#hello" data-i18n="nav.hello">Say hello</a>
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang" hidden>
         <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English"><span>EN<svg class="lang-ring" viewBox="0 0 44 28" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 5.5 C25 1.5, 9 2.5, 4.5 11 C1 19, 11 26, 23 25.5 C35 25, 43 18.5, 40.5 10.5 C38.5 4.5, 29 2.5, 18 4"/></svg></span></button>
@@ -172,12 +182,20 @@
             <stop offset="0.45" stop-color="oklch(0.8 0.11 45)" stop-opacity="0.35"/>
             <stop offset="1" stop-color="oklch(0.78 0.09 15)" stop-opacity="0"/>
           </radialGradient>
+          <!-- blåtimen: deep blue high up, paler towards the horizon (shown by style.css when data-sky="blue") -->
+          <linearGradient id="blue-band" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="oklch(0.5 0.13 262)" stop-opacity="0"/>
+            <stop offset="0.5" stop-color="oklch(0.55 0.13 258)" stop-opacity="0.55"/>
+            <stop offset="0.85" stop-color="oklch(0.72 0.08 245)" stop-opacity="0.4"/>
+            <stop offset="1" stop-color="oklch(0.78 0.06 300)" stop-opacity="0.3"/>
+          </linearGradient>
           <linearGradient id="glow-band" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stop-color="oklch(0.85 0.08 50)" stop-opacity="0"/>
             <stop offset="1" stop-color="oklch(0.84 0.1 50)" stop-opacity="0.5"/>
           </linearGradient>
         </defs>
         <g class="layer layer--sky">
+          <rect class="blue-band" x="-200" y="0" width="1600" height="200" fill="url(#blue-band)"/>
           <rect class="glow-band" x="-200" y="80" width="1600" height="120" fill="url(#glow-band)"/>
           <g class="glow-sun"><ellipse rx="360" ry="90" fill="url(#glow-sun)"/></g>
         </g>
@@ -925,6 +943,7 @@
         <li data-i18n="how.1"><strong>Drawn on paper, then in code.</strong> I sketched Oslo by hand first. A script then draws the skyline stroke by stroke and wobbles it to look like pencil.</li>
         <li data-i18n="how.2"><strong>The real sun and moon.</strong> Sunrise and sunset are calculated for Oslo, and the moon shows its true phase, tilt, height, rise and set. The clock on the City Hall tower shows the right time too 🙂</li>
         <li data-i18n="how.3"><strong>Live weather.</strong> Rain, snow, fog and cloud fall in the picture, snow piles up on the ridges, and the fjord freezes after a long cold spell. The real wind leans the smoke, the flag and the sailboat, and a fresh breeze raises white caps.</li>
+        <li data-i18n="how.7"><strong>Light that follows Oslo.</strong> The page goes dark at sunset in Oslo and light again at sunrise, and the light on the paper changes with the sky: gold at golden hour, blue at blue hour, lamplight at night. If you pick a theme with the toggle, your choice wins.</li>
         <li data-i18n="how.4"><strong>Small surprises.</strong> Windows light up after dark, and 17 May, Christmas and New Year's Eve have their own. On clear winter nights I paint an aurora, as decoration, not a forecast.</li>
         <li data-i18n="how.5"><strong>Light on the web.</strong> No frameworks, no build step, no cookies. The fonts are served from this site, and visit stats are anonymous.</li>
         <li data-i18n="how.6"><strong>A note in the post.</strong> The form is sent by a small Cloudflare Worker straight to my inbox. Cloudflare Turnstile keeps the bots out, and only loads once you start writing.</li>
@@ -938,6 +957,7 @@
           <div><dt data-i18n="how.wind">Wind</dt><dd class="hl-wind">–</dd></div>
         </dl>
         <button type="button" class="how-try mono" data-i18n="how.try">Scrub through the day →</button>
+        <button type="button" class="how-try how-follow mono" data-i18n="how.follow" hidden>Follow Oslo's sun again →</button>
       </div>
       <p class="how-foot mono" data-i18n="how.foot">Only the weather (Open-Meteo) and my notes come from outside, and the form goes through Cloudflare when you send it. Everything else is calculated in your browser.</p>
       <button type="button" class="how-close mono" popovertarget="how" popovertargetaction="hide" data-i18n="how.close">Close</button>

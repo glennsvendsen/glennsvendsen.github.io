@@ -773,12 +773,20 @@ markup = f'''<!-- LAND -->
             <stop offset="0.45" stop-color="oklch(0.8 0.11 45)" stop-opacity="0.35"/>
             <stop offset="1" stop-color="oklch(0.78 0.09 15)" stop-opacity="0"/>
           </radialGradient>
+          <!-- blåtimen: deep blue high up, paler towards the horizon (shown by style.css when data-sky="blue") -->
+          <linearGradient id="blue-band" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="oklch(0.5 0.13 262)" stop-opacity="0"/>
+            <stop offset="0.5" stop-color="oklch(0.55 0.13 258)" stop-opacity="0.55"/>
+            <stop offset="0.85" stop-color="oklch(0.72 0.08 245)" stop-opacity="0.4"/>
+            <stop offset="1" stop-color="oklch(0.78 0.06 300)" stop-opacity="0.3"/>
+          </linearGradient>
           <linearGradient id="glow-band" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stop-color="oklch(0.85 0.08 50)" stop-opacity="0"/>
             <stop offset="1" stop-color="oklch(0.84 0.1 50)" stop-opacity="0.5"/>
           </linearGradient>
         </defs>
         <g class="layer layer--sky">
+          <rect class="blue-band" x="-200" y="0" width="1600" height="200" fill="url(#blue-band)"/>
           <rect class="glow-band" x="-200" y="80" width="1600" height="120" fill="url(#glow-band)"/>
           <g class="glow-sun"><ellipse rx="360" ry="90" fill="url(#glow-sun)"/></g>
         </g>

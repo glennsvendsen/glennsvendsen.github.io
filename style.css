@@ -84,8 +84,21 @@ body::after {
   inset: -20vh -10vw;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(60vmax 45vmax at 18% 0%, light-dark(oklch(0.99 0.03 85 / 0.9), oklch(0.32 0.03 260 / 0.55)), transparent 70%);
+  background: radial-gradient(60vmax 45vmax at 18% 0%, var(--paper-light), transparent 70%);
+  transition: --paper-light 6s ease;
 }
+/* The light on the paper follows Oslo's sky (html[data-light] from main.js): plain by day, gold at golden hour,
+   blue at blåtimen, a low lamp warmth at night. A registered colour, so it fades instead of jumping. */
+@property --paper-light { syntax: '<color>'; inherits: true; initial-value: transparent; }
+body::after { --paper-light: oklch(0.99 0.03 85 / 0.9); }
+:root[data-light='dusk'] body::after { --paper-light: oklch(0.94 0.08 72 / 0.95); }
+:root[data-light='blue'] body::after { --paper-light: oklch(0.91 0.045 250 / 0.95); }
+:root[data-light='night'] body::after { --paper-light: oklch(0.97 0.045 80 / 0.85); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) body::after { --paper-light: oklch(0.32 0.03 260 / 0.55); } }
+:root[data-theme='dark'] body::after { --paper-light: oklch(0.32 0.03 260 / 0.55); }
+:root[data-theme='dark'][data-light='dusk'] body::after { --paper-light: oklch(0.38 0.07 55 / 0.6); }
+:root[data-theme='dark'][data-light='blue'] body::after { --paper-light: oklch(0.36 0.09 262 / 0.75); }
+:root[data-theme='dark'][data-light='night'] body::after { --paper-light: oklch(0.33 0.05 70 / 0.5); }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     body::after { animation: light-drift linear both; animation-timeline: scroll(root); }
@@ -228,6 +241,10 @@ p { text-wrap: pretty; }
 /* Page to page (home ↔ /work/): a quiet cross-fade, the brand morphs. */
 :root:not(.theme-wipe)::view-transition-old(root) { animation: fade-out 0.2s ease both; }
 :root:not(.theme-wipe)::view-transition-new(root) { animation: fade-in 0.3s 0.05s ease both; }
+/* The page following Oslo's sun: a slow fade into the other theme at sunset and sunrise. */
+:root.theme-fade::view-transition-old(root) { animation: none; }
+:root.theme-fade::view-transition-new(root) { animation: theme-fade 2.4s ease both; }
+@keyframes theme-fade { from { opacity: 0; } }
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; translate: 0 10px; } }
 
@@ -538,11 +555,13 @@ p { text-wrap: pretty; }
 /* The moon shows whenever it is really above the horizon (pale by day); main.js sets data-moon. */
 .land[data-moon] .moon { opacity: 0.55; }
 .land[data-moon][data-sky='night'] .moon { opacity: 1; }
+.land[data-moon][data-sky='blue'] .moon { opacity: 0.9; }
 .land[data-sky='dusk'] .stars { opacity: 0.45; }
+.land[data-sky='blue'] .stars { opacity: 0.3; }
 .glint { stroke: var(--accent); stroke-width: 1; opacity: 0; transition: opacity 1.2s, stroke 1.2s; }
 .land[data-sky] .glint { opacity: calc(0.7 * var(--glint, 1)); }   /* --glint: the moon's lit fraction (main.js) */
 /* At night the glint is the moon's, so it takes the moon's warm light instead of the sun's rose. */
-.land[data-sky='night'] .glint { stroke: var(--glow); filter: drop-shadow(0 0 1.5px var(--glow)); }
+.land:is([data-sky='night'], [data-sky='blue']) .glint { stroke: var(--glow); filter: drop-shadow(0 0 1.5px var(--glow)); }
 .land[data-noglint] .glint { opacity: 0; }
 
 /* Aurora: watercolour bands, only on winter nights. */
@@ -550,8 +569,14 @@ p { text-wrap: pretty; }
 /* Golden hour: a warm haze low over the horizon around the sun, at sunset and sunrise, in clear-ish
    weather (data-glow from main.js). Same blending as the aurora: tints paper, lights up night paper. */
 .afterglow { opacity: 0; transition: opacity 3s; mix-blend-mode: multiply; overflow: hidden !important; }   /* stays inside the skyline */
-.land[data-glow] .afterglow { opacity: 0.9; }
-:root.is-dark .land[data-glow] .afterglow { opacity: 0.42; mix-blend-mode: screen; }
+.land:is([data-glow], [data-sky='blue']) .afterglow { opacity: 0.9; }
+:root.is-dark .land:is([data-glow], [data-sky='blue']) .afterglow { opacity: 0.42; mix-blend-mode: screen; }
+/* Blåtimen: the same layer holds a deep blue wash over the sky instead of the golden glow. */
+.afterglow :is(.glow-band, .glow-sun), .afterglow .blue-band { opacity: 0; transition: opacity 3s; }
+.land[data-glow] .afterglow :is(.glow-band, .glow-sun), .land[data-sky='blue'] .afterglow .blue-band { opacity: 1; }
+.land[data-sky='blue']:not([data-glow]) .afterglow { opacity: 0.55; }
+:root.is-dark .land[data-sky='blue'] .afterglow { opacity: 0.6; }
+.land[data-sky='blue'][data-clouds='3'] .afterglow .blue-band { opacity: 0.55; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .aurora { mix-blend-mode: screen; } }
 :root[data-theme='dark'] .aurora { mix-blend-mode: screen; }
 .land[data-aurora] .aurora { opacity: 0.55; }
@@ -1155,6 +1180,8 @@ html:not(.js) .plate .clip { display: none; }
 .how-try { display: inline-block; margin-top: 0.8rem; padding: 0.35rem 0; font: inherit; font-size: 0.82rem; color: var(--how-accent); background: none; border: 0;
   cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); text-underline-offset: 3px; touch-action: manipulation; }
 .how-try:hover, .how-try:focus-visible { text-decoration-color: currentColor; }
+.how-try[hidden] { display: none; }
+.how-follow { margin-left: 1.2rem; }
 .how-foot { margin-top: 1.2rem; color: var(--how-soft); font-size: 0.74rem; line-height: 1.5; text-wrap: pretty; }
 .how-close { display: block; margin: 1rem 0 0 auto; padding: 0.5rem 0.2rem; font: inherit; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--how-soft); background: none; border: 0; cursor: pointer; touch-action: manipulation; }
 .how-close:hover, .how-close:focus-visible { color: var(--how-accent); }

@@ -140,7 +140,7 @@ async function feed(env, url) {
   }).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
-<title>Glenn Svendsen — Notes</title><link>${SITE}/notes/</link><description>Notes and photos from Oslo.</description>
+<title>Glenn Svendsen — Field notes</title><link>${SITE}/notes/</link><description>Field notes and photos from Oslo.</description>
 <atom:link href="${url.origin}/feed.xml" rel="self" type="application/rss+xml"/>
 ${items}
 </channel></rss>`;

@@ -30,7 +30,7 @@ Local preview: `python3 -m http.server 8000`
   (a new service, a new stored key, a change to the form).
 - `worker/` — the contact form's Cloudflare Worker (`api.glennsvendsen.com/contact`), deployed with wrangler,
   not by Pages. See `worker/README.md`. Secrets (`TURNSTILE_SECRET`, `TO`) are never in the repo.
-- `notes/` + `notes.js` — Notes: posts and photos Glenn writes from his phone, fetched from the notes Worker
+- `notes/` + `notes.js` — Field notes (Feltnotater; still at `/notes/`, and "notes" in code): posts and photos Glenn writes from his phone, fetched from the notes Worker
   (`notes.glennsvendsen.com`; `localhost:8788` on localhost). `notes.js` fills the hero's "Lately" list (`.lately`, the 3
   newest, written in after the signature; one line under the hero text below 900px) and the notebook on `/notes/`
   (`#notebook`; one post at `/notes/#slug`). Short notes are taped cards (`.entry--note`); photos hang in the darkroom
@@ -66,7 +66,13 @@ Local preview: `python3 -m http.server 8000`
 - Ink on warm paper, one rose accent. Colours are `oklch()` tokens on `:root` using `light-dark()`:
   `--paper --paper-2 --ink --muted --faint --line --accent --shadow`. Components use only these.
 - Theme: `color-scheme: light dark`; a saved choice sets `html[data-theme]` (inline head script) and
-  JS mirrors the result as `html.is-dark`. The toggle switches with a View Transition ink wipe.
+  JS mirrors the result as `html.is-dark`. The toggle switches with a View Transition ink wipe. Without a saved choice
+  the page follows Oslo's sun: the head script (same formula as `osloSunAlt` in main.js, all five pages, so the CSP hash
+  is shared) sets dark from sunset to sunrise and marks `data-theme-auto`; main.js checks every minute and fades slowly
+  (`.theme-fade`) when the sun crosses the horizon. The toggle saves a choice; the How card's `.how-follow` link clears it.
+- Paper light: `body::after` takes its colour from `--paper-light` (a registered `@property`, so it fades) keyed on
+  `html[data-light]` = day | dusk | blue | night. On the home page `updateSky` sets it from the sky (so the slider moves it);
+  other pages use `lightOf(osloSunAlt())`.
 - Type: Instrument Serif (display, headings, link text), Instrument Sans (body), IBM Plex Mono (`.mono`
   for small labels). Body copy 1rem+, labels ≥ ~0.72rem.
 - Paper texture is `body::before` (feTurbulence + feDiffuseLighting data URI); a faint light drifts
@@ -117,7 +123,8 @@ Local preview: `python3 -m http.server 8000`
   at night, and keeps both arcs inside the visible part of the panorama on narrow screens (`arcScale`). On touch screens under 958px
   the panorama is not cropped: `.land` becomes a sideways scroller (no scrollbar) at full panorama width, main.js starts
   it at the middle and glides it once per visit towards Ekeberg and back as a hint (not with reduced motion). Aurora on
-  winter nights (painted decoration for clear, dark winter nights, not real aurora data, and the text says so); at golden hour (dusk/dawn, not overcast) `.afterglow`, a warm haze behind the skyline, follows
+  winter nights (painted decoration for clear, dark winter nights, not real aurora data, and the text says so); after sunset and before sunrise, while the sun is less than 9° down, the sky is `blue` (blåtimen:
+  `.blue-band` in `.afterglow`, "blue hour" in the hero line; a June night in Oslo stays blue all night); at golden hour (dusk/dawn, not overcast) `.afterglow`, a warm haze behind the skyline, follows
   the sun (`data-glow`). The City Hall clock hands (`.hand--hour/--min`, `data-pivot`, rotated in `updateSky`)
   show the same Oslo time.
   Debug on localhost: `?hour=22.5&month=1`, or a whole date `?date=2026-11-24&hour=16.5` (full moon that day).
