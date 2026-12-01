@@ -1357,12 +1357,10 @@ html:not(.js) .plate .clip { display: none; }
 .entry:not(.entry--note) > :not(.darkroom) { max-width: 46rem; }
 .notebook-back { display: inline-block; margin-bottom: 2rem; color: var(--muted); text-decoration: none; text-transform: uppercase; }
 .notebook-back[hidden] { display: none; }
-.notebook-back:hover, .notebook-rss a:hover { color: var(--accent); }
+.notebook-back:hover { color: var(--accent); }
 .notebook-status { color: var(--muted); text-transform: uppercase; }
 .notebook-more { margin-top: 3rem; border: 1px solid var(--ink); border-radius: 999px; padding: 0.6rem 1.3rem; background: none; color: var(--ink); cursor: pointer; text-transform: uppercase; }
 .notebook-more:hover { border-color: var(--accent); color: var(--accent); }
-.notebook-rss { margin-top: 2.5rem; text-transform: uppercase; }
-.notebook-rss a { color: var(--muted); text-decoration: none; }
 .entry { scroll-margin-top: 6rem; min-width: 0; }
 .entry-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; color: var(--muted); text-transform: uppercase; margin-bottom: 0.8rem; }
 .entry-meta time { color: var(--ink); border: 1px solid currentColor; border-radius: 3px; padding: 0.1rem 0.45rem; rotate: -1.5deg; }
