@@ -627,6 +627,33 @@ def burst(cx, cy, rr, n, cls):
     return f'<g class="burst {cls}" style="transform-origin: {cx}px {cy}px"><path d="{rays}"/></g>'
 fireworks = (burst(330, 58, 22, 14, 'b1') + burst(700, 36, 28, 16, 'b2') + burst(930, 66, 18, 12, 'b3')
              + burst(520, 74, 14, 10, 'b4') + burst(1080, 44, 20, 14, 'b5'))
+# Lucia (13 December): a little procession in white gowns walks across Rådhusplassen, each with a candle,
+# Lucia first with candles in her hair. Drawn around 0,0 at the leader's feet; CSS walks the group along.
+def gown(x, k=1.0):
+    return (f'<path class="gown" d="M{x} {-6.4 * k:.1f} L{x + 1.7 * k:.1f} 0 L{x - 1.7 * k:.1f} 0 Z"/>'
+            f'<path class="gown" d="{circle(x, round(-7.3 * k, 2), round(0.9 * k, 2))}"/>')
+lucia_fig = ''.join(gown(round(-5.6 * i, 1), 1.2 if i else 1.3) for i in range(7))
+lucia_flames = ''.join(f'<path class="candle" d="{circle(round(-5.6 * i + 1.8, 1), -5.5, 0.6)}"/>' for i in range(1, 7)) \
+    + ''.join(f'<path class="candle" d="{circle(dx, -11.3, 0.5)}"/>' for dx in (-1, 0, 1))
+lucia = (f'<g transform="translate({tx_ - 16} 196.6)"><g class="procession">'
+         f'<ellipse class="procession-glow" cx="-15" cy="-4" rx="24" ry="7" fill="url(#glow-tree)"/>'
+         f'{lucia_fig}<g class="candles">{lucia_flames}</g></g></g>')
+# Sankthans (23 June, the evening): bonfires on the skerry and on the near shore, flickering, with a warm haze.
+def bonfire(x, y, k, cls):
+    flames = (f'M{x - 4 * k:.1f} {y:.1f} C{x - 4.5 * k:.1f} {y - 4 * k:.1f}, {x - 1.5 * k:.1f} {y - 6 * k:.1f}, {x - 1 * k:.1f} {y - 11 * k:.1f} '
+              f'C{x + 0.5 * k:.1f} {y - 7 * k:.1f}, {x + 1.5 * k:.1f} {y - 8 * k:.1f}, {x + 2.4 * k:.1f} {y - 13 * k:.1f} '
+              f'C{x + 3.5 * k:.1f} {y - 8 * k:.1f}, {x + 5 * k:.1f} {y - 4 * k:.1f}, {x + 4 * k:.1f} {y:.1f} Z')
+    inner = (f'M{x - 1.6 * k:.1f} {y:.1f} C{x - 1.8 * k:.1f} {y - 3 * k:.1f}, {x:.1f} {y - 4 * k:.1f}, {x + 0.6 * k:.1f} {y - 7 * k:.1f} '
+             f'C{x + 1.4 * k:.1f} {y - 4 * k:.1f}, {x + 2.4 * k:.1f} {y - 2.5 * k:.1f}, {x + 1.8 * k:.1f} {y:.1f} Z')
+    logs = f'M{x - 6 * k:.1f} {y + 0.8:.1f} L{x + 6 * k:.1f} {y - 1.5 * k:.1f} M{x - 5.5 * k:.1f} {y - 1.2 * k:.1f} L{x + 5.5 * k:.1f} {y + 0.8:.1f}'
+    return (f'<g class="fire {cls}"><ellipse class="fire-glow" cx="{x}" cy="{y - 6 * k:.1f}" rx="{20 * k:.1f}" ry="{15 * k:.1f}" fill="url(#glow-tree)"/>'
+            f'<path class="logs" d="{logs}"/><path class="flame" d="{flames}"/><path class="flame-core" d="{inner}"/></g>')
+sankthans = bonfire(1074, 242.5, 0.9, 'f1') + bonfire(194, 252, 1.15, 'f2')
+# Easter: two skiers on a påsketur glide down the ridge east of the Tryvann tower.
+ski_pts = [(x, y_at(far_segs, x) - 0.3) for x in range(346, 500, 6)]
+skier = ('<path d="M-3 0 L4 0 L4.7 -0.7 M0.4 0 L1.1 -2.3 L0.4 -4.3 L-0.9 -2.2 L-2 -0.2 M0.4 -4.3 L1.7 -7 '
+         'M1.5 -6.5 L2.9 -4.9 L4.2 0 M1.4 -6.3 L-0.2 -4.8 L-2.4 -0.2"/><path class="skier-head" d="' + circle(2, -7.9, 0.75) + '"/>')
+paske = ''.join(f'<g class="skier s{i}" style="offset-path: path(\'{poly(ski_pts)}\')">{skier}</g>' for i in (1, 2))
 # Snowy days: a ski jumper leaves the Holmenkollen take-off now and then (main.js-free: CSS only)
 jumper = (f'<g class="jumper"><path d="M{tx - 3} {tyo - 6.5:.1f} L{tx + 3.5} {tyo - 8:.1f} M{tx - 2.6} {tyo - 5.6:.1f} L{tx + 4} {tyo - 7.2:.1f} '
           f'M{tx + 0.4} {tyo - 7:.1f} L{tx + 2.4} {tyo - 11:.1f} M{tx + 2.4} {tyo - 11:.1f} L{tx + 3.2} {tyo - 12.4:.1f}"/></g>')
@@ -855,6 +882,8 @@ markup = f'''<!-- LAND -->
         </g>
         <g class="layer layer--far jumper-layer" style="--jx: {jump_dx:.0f}px; --jy: {jump_dy:.0f}px">{jumper}
         </g>
+        <g class="layer layer--far day day-paske">{paske}
+        </g>
         <g class="layer layer--mid ink">{mid_a}
         </g>
         <g class="layer layer--mid tram-layer">{tram}
@@ -871,6 +900,8 @@ markup = f'''<!-- LAND -->
         </g>
         <g class="layer layer--mid day day-jul">{jul}
         </g>
+        <g class="layer layer--mid day day-lucia">{lucia}
+        </g>
         <g class="layer layer--near ink">{near_a}
         </g>
         <g class="layer layer--mid mirror"><path d="{mirror_d}" mask="url(#mirror-stripes)"/>
@@ -884,6 +915,8 @@ markup = f'''<!-- LAND -->
         <g class="layer layer--near life life--ferry">{sailboat}{ferry}
         </g>
         <g class="layer layer--near ink">{near_b}
+        </g>
+        <g class="layer layer--near day day-sankthans">{sankthans}
         </g>
         <g class="layer layer--near cover">{near_snow}
         </g>

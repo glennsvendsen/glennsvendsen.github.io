@@ -314,12 +314,27 @@
     const summer = (month > 3 && month < 10) || (month === 3 && date >= lastSunday(3)) || (month === 10 && date < lastSunday(10));
     const mid = Date.UTC(year, month - 1, date) - (summer ? 2 : 1) * 3600000;
     const ms = debug ? mid + hour * 3600000 : Date.now();
-    // Days of the year: 17 May, Christmas (1 Dec to 6 Jan), New Year's Eve night.
-    let day = '';
-    if (month === 5 && date === 17) day = '17mai';
-    else if ((month === 12 && date === 31 && hour >= 20) || (month === 1 && date === 1 && hour < 2)) day = 'nyttar';
-    else if (month === 12 || (month === 1 && date <= 6)) day = 'jul';
-    if (local && params.has('day')) day = params.get('day');   // debug: ?day=17mai|jul|nyttar
+    // Days of the year (a space-separated list, so Lucia keeps the Christmas tree): 17 May, Christmas (1 Dec
+    // to 6 Jan), Lucia (13 Dec), New Year's Eve night, Sankthans (the evening of 23 June) and Easter (Palm
+    // Sunday to Easter Monday, as the Norwegian Easter holiday runs).
+    const days = [];
+    const doy = (m, d) => Date.UTC(year, m - 1, d) / 864e5;
+    const today = doy(month, date);
+    const easter = (() => {   // Gregorian Easter Sunday (Anonymous/Meeus algorithm)
+      const a = year % 19; const b = Math.floor(year / 100); const c = year % 100;
+      const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((8 * b + 13) / 25)) / 3) + 15) % 30;
+      const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+      const m = Math.floor((h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114) / 31);
+      return doy(m, ((h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114) % 31) + 1);
+    })();
+    if (month === 5 && date === 17) days.push('17mai');
+    if ((month === 12 && date === 31 && hour >= 20) || (month === 1 && date === 1 && hour < 2)) days.push('nyttar');
+    else if (month === 12 || (month === 1 && date <= 6)) days.push('jul');
+    if (month === 12 && date === 13) days.push('lucia');
+    if ((month === 6 && date === 23 && hour >= 18) || (month === 6 && date === 24 && hour < 2)) days.push('sankthans');
+    if (today >= easter - 7 && today <= easter + 1) days.push('paske');
+    let day = days.join(' ');
+    if (local && params.has('day')) day = params.get('day');   // debug: ?day=17mai|jul|lucia|nyttar|sankthans|paske
     return { hour, month, label, day, ms, mid };
   };
   /* Weather in Oslo (Open-Meteo, free, no key, no cookies; CC BY 4.0, credited in the footer).
@@ -410,6 +425,8 @@
     land.dataset.intensity = w.intensity;
     land.dataset.cover = w.cover;
     land.dataset.ice = String(w.ice);
+    // While it is snowing in Oslo a little snow settles on the cards below the hero too (style.css, html[data-snowing]).
+    if (w.wx === 'snow') document.documentElement.dataset.snowing = ''; else delete document.documentElement.dataset.snowing;
     // Cold enough for a fire: smoke from the boathouse chimney.
     if (typeof w.temp === 'number' && w.temp <= 5) land.dataset.cold = ''; else delete land.dataset.cold;
     applyWind(w);
@@ -450,6 +467,37 @@
       try { sessionStorage.setItem('wx', JSON.stringify({ t: Date.now(), data })); } catch (e) { /* ignore */ }
       applyWeather(wxFrom(data));
     } catch (e) { /* offline or blocked: keep the clear sky */ } finally { clearTimeout(timer); }
+  };
+  /* Northern lights: the planetary Kp index from NOAA's Space Weather Prediction Center (free, no key, no
+     cookies), observed and forecast in 3-hour windows. One request per visit, cached for 30 minutes. If it
+     fails there is simply no aurora. Debug on localhost: ?kp=5 */
+  let kp = null;   // [{ t: start of the window in ms, kp }]
+  const kpAt = (ms) => {
+    if (!kp) return null;
+    const w = kp.find((e) => e.all || (ms >= e.t && ms < e.t + 3 * 3600000));
+    return w ? w.kp : null;
+  };
+  const kpFrom = (rows) => rows.filter((r) => r && typeof r.kp === 'number' && r.time_tag)
+    .map((r) => ({ t: Date.parse(`${r.time_tag}Z`), kp: r.kp }));   // the time tags are UTC but carry no Z
+  const loadKp = async () => {
+    const params = new URLSearchParams(location.search);
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    if (local && params.has('kp')) { kp = [{ t: -8.64e15, kp: +params.get('kp'), all: true }]; updateSky(); return; }
+    try {
+      const cached = JSON.parse(sessionStorage.getItem('kp') || 'null');
+      if (cached && Date.now() - cached.t < 30 * 60 * 1000) { kp = kpFrom(cached.data); updateSky(); return; }
+    } catch (e) { /* ignore */ }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const res = await fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json', { signal: ctrl.signal });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data)) return;
+      try { sessionStorage.setItem('kp', JSON.stringify({ t: Date.now(), data })); } catch (e) { /* ignore */ }
+      kp = kpFrom(data);
+      updateSky();
+    } catch (e) { /* offline or blocked: no aurora */ } finally { clearTimeout(timer); }
   };
   const place = (sel, x, y) => land.querySelector(sel).setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
   const clock = document.querySelector('.hero-clock');
@@ -536,11 +584,16 @@
     } else {
       sky = 'night';
       note = phaseName || tr('sky.night', 'night');
-      const winter = month >= 9 || month <= 3;
       const dark = ((hour - set + 24) % 24) > 1 && ((rise - hour + 24) % 24) > 1;
       const clearish = !weather || (weather.wx === 'clear' || (weather.wx === 'cloud' && weather.clouds < 2));
-      // The aurora is a painted effect for clear, dark winter nights, not real aurora data, so the text only says that.
-      if (winter && dark && clearish) { land.dataset.aurora = ''; if (!phaseName) note = tr('sky.clear', 'clear winter night'); } else delete land.dataset.aurora;
+      // Northern lights from the real Kp index (NOAA): from Kp 4 a low glow on the northern horizon (the
+      // panorama looks north), from Kp 6 the full bands. Only on dark nights that are clear enough to see them.
+      const k = kpAt(ms);
+      const aurora = k === null ? '' : k >= 6 ? 'high' : k >= 4 ? 'low' : '';
+      if (aurora && dark && clearish) {
+        land.dataset.aurora = aurora;
+        note = aurora === 'high' ? tr('sky.aurora', 'northern lights') : tr('sky.aurora.low', 'aurora possible');   // Kp 4–5 is rarely bright from Oslo
+      } else delete land.dataset.aurora;
     }
     // The sun's or the moon's reflection in the water (none when neither is up).
     const sunDown = sky === 'night' || sky === 'blue';
@@ -576,8 +629,7 @@
       const parts = [];
       if (typeof weather.temp === 'number') parts.push(`${Math.round(weather.temp)}°`.replace('-', '−'));
       const word = wxWord(weather);
-      const clearNight = note === tr('sky.clear', 'clear winter night');
-      if (word && !(clearNight && weather.wx === 'clear')) parts.push(word);
+      if (word) parts.push(word);
       if (weather.ice === 2) parts.push(tr('wx.ice', 'ice on the fjord'));
       if (weather.wind !== null && beaufort(weather.wind) >= 3) parts.push(windShort(weather));
       // The sky's note only when it adds something: not plain "night", not golden hour under a grey sky.
@@ -642,6 +694,7 @@
   window.addEventListener('resize', () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(updateSky); });
   langListeners.push(updateSky);
   loadWeather();
+  loadKp();
   // The gulls' wingbeats are SMIL (see make_skyline.py): pause them with everything else off-screen,
   // and keep them still with reduced motion.
   const fjordSvg = land.querySelector('svg.fjord');

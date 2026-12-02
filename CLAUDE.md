@@ -14,7 +14,7 @@ Everleaf has its own domain (everleafapp.com).
 Local preview: `python3 -m http.server 8000`
 
 **Cache busting:** GitHub Pages lets browsers keep files for 10 minutes, so every page links its CSS and JS with a
-version (`style.css?v=7`, `main.js?v=7`, …, the same number everywhere). Bump it on all five pages (`index.html`,
+version (`style.css?v=8`, `main.js?v=8`, …, the same number everywhere). Bump it on all five pages (`index.html`,
 `404.html`, `notes/`, `work/`, `privacy/`) whenever a CSS or JS file changes, so new markup never meets old scripts.
 
 ## Files
@@ -129,8 +129,10 @@ version (`style.css?v=7`, `main.js?v=7`, …, the same number everywhere). Bump 
   colour, scaled in width and strength by the lit fraction (`--glint`; none at new moon), names the phase in the clock line
   at night, and keeps both arcs inside the visible part of the panorama on narrow screens (`arcScale`). On touch screens under 958px
   the panorama is not cropped: `.land` becomes a sideways scroller (no scrollbar) at full panorama width, main.js starts
-  it at the middle and glides it once per visit towards Ekeberg and back as a hint (not with reduced motion). Aurora on
-  winter nights (painted decoration for clear, dark winter nights, not real aurora data, and the text says so); after sunset and before sunrise, while the sun is less than 9° down, the sky is `blue` (blåtimen:
+  it at the middle and glides it once per visit towards Ekeberg and back as a hint (not with reduced motion). Northern lights
+  from the real Kp index (NOAA SWPC `noaa-planetary-k-index-forecast.json`, cached 30 min as `kp`; the 3-hour window of the
+  sky's own time, so the slider uses the forecast): Kp ≥ 4 `data-aurora="low"` (faint, sunk to the horizon), ≥ 6 `"high"`,
+  only on dark nights clear enough; if the fetch fails there is none. Debug on localhost: `?kp=5`; after sunset and before sunrise, while the sun is less than 9° down, the sky is `blue` (blåtimen:
   `.blue-band` in `.afterglow`, "blue hour" in the hero line; a June night in Oslo stays blue all night); at golden hour (dusk/dawn, not overcast) `.afterglow`, a warm haze behind the skyline, follows
   the sun (`data-glow`). The City Hall clock hands (`.hand--hour/--min`, `data-pivot`, rotated in `updateSky`)
   show the same Oslo time.
@@ -140,7 +142,7 @@ version (`style.css?v=7`, `main.js?v=7`, …, the same number everywhere). Bump 
   live time. The How card's `.how-try` link closes the card and opens it, since the card covers the skyline.
 - **How this page works**: a footer button (`.how-btn`) opens `#how`, a taped index card in a native popover.
   Static text is `data-i18n="how.*"`; the "Right now" rows (`.hl-sun/.hl-moon/.hl-oslo`) are filled by `updateSky`
-  from the same astronomy and weather that drive the sky. Keep it honest: only the weather is fetched.
+  from the same astronomy and weather that drive the sky. Keep it honest: only the weather and the Kp index are fetched.
 - **Sketches** (`.sketch`, the Life section): `.ink` strokes get pathLength="1" + ghost copies from
   main.js and draw with scroll (`view()` timeline; IntersectionObserver fallback). `.is-drawn` starts
   one looping detail per sketch (CSS, keyed by `.sketch-card--run|hike|board|bike|camera|music`; paused
@@ -169,9 +171,13 @@ version (`style.css?v=7`, `main.js?v=7`, …, the same number everywhere). Bump 
   and re-render via `langListeners`. Choice is saved in `localStorage.lang`; first visits follow the
   browser's languages (nb/nn/no → Norwegian). `/work/` has its own switch and follows the same saved choice (the archive stays English).
 - **Night lights & days of the year**: `.lights` windows glow after dark (`data-lights` on|late from
-  `updateSky`). `data-day` (17mai | jul | nyttar, from the Oslo date) shows rooftop flags, a Christmas tree on
-  Rådhusplassen or fireworks; on snowy days (`data-cover`) a ski jumper leaves Holmenkollen now and then.
-  Debug on localhost: `?day=17mai|jul|nyttar`.
+  `updateSky`). `data-day` is a space-separated list from the Oslo date (match with `~=`): 17mai (rooftop flags),
+  jul (1 Dec–6 Jan, the tree on Rådhusplassen), lucia (13 Dec, white gowns with candles walk Rådhusplassen, on top of jul),
+  nyttar (fireworks), sankthans (23 Jun from 18:00, bonfires on the skerry and the near shore), paske (Palm Sunday to
+  Easter Monday, two skiers down the ridge from Tryvann). All drawn in `make_skyline.py`. On snowy days (`data-cover`) a
+  ski jumper leaves Holmenkollen now and then. Debug on localhost: `?day=17mai|jul|lucia|nyttar|sankthans|paske`.
+- **Weather below the hero**: while it is snowing in Oslo main.js sets `html[data-snowing]` and a lumpy line of snow
+  settles on the polaroid, the letter and the project cards (home page only, since the weather is fetched there).
 - **Fonts** are self-hosted in `fonts/` (woff2, Latin subset; `@font-face` at the top of style.css).
 - **Contact form** (`.letter` in the hello footer): a taped letter card (cream in both themes, ruled lines, a stamp).
   Only shown with JS, and hidden while `data-sitekey` is still the placeholder; the mailto link is the no-JS way.

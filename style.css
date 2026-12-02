@@ -465,8 +465,25 @@ p { text-wrap: pretty; }
    17 May: flags on the rooftops and a bigger one on City Hall. Christmas: a tree on Rådhusplassen.
    New Year's Eve: fireworks over the fjord. Snowy days: a ski jumper now and then. */
 .land .day { display: none; }
-.land[data-day='17mai'] .day-17mai, .land[data-day='jul'] .day-jul, .land[data-day='nyttar'] .day-nyttar { display: inline; }
-.land[data-day='17mai'] .flagpole { scale: 1.5; transform-origin: 568px 77px; }
+.land[data-day~='17mai'] .day-17mai, .land[data-day~='jul'] .day-jul, .land[data-day~='nyttar'] .day-nyttar,
+.land[data-day~='lucia'] .day-lucia, .land[data-day~='sankthans'] .day-sankthans, .land[data-day~='paske'] .day-paske { display: inline; }
+.land[data-day~='17mai'] .flagpole { scale: 1.5; transform-origin: 568px 77px; }
+/* Lucia (13 Dec): white gowns with candles walk slowly across Rådhusplassen and back. */
+.day-lucia .gown { fill: var(--snow); stroke: var(--ink); stroke-width: 0.4; stroke-opacity: 0.7; }   /* white gowns in both themes */
+.day-lucia .candle { fill: var(--glow); stroke: none; }
+.day-lucia .candles { filter: drop-shadow(0 0 0.8px var(--glow)) drop-shadow(0 0 2.5px color-mix(in oklch, var(--glow) 60%, transparent)); }
+.day-lucia .procession-glow { stroke: none; opacity: var(--tree-glow); }
+/* Sankthans (23 Jun, evening): bonfires on the skerry and the near shore. */
+.day-sankthans .flame { fill: var(--accent); stroke: none; opacity: 0.85; }
+.day-sankthans .flame-core { fill: var(--glow); stroke: none; }
+.day-sankthans .logs { stroke: var(--ink); stroke-width: 0.9; }
+.day-sankthans .fire-glow { stroke: none; opacity: calc(var(--tree-glow) + 0.15); }
+.day-sankthans :is(.flame, .flame-core) { transform-box: fill-box; transform-origin: 50% 100%; filter: drop-shadow(0 0 1.5px var(--glow)); }
+/* Easter: two skiers on a påsketur down the ridge from Tryvann. */
+.day-paske .skier { offset-rotate: 0deg; offset-distance: 30%; }
+.day-paske .s2 { offset-distance: 22%; }
+.day-paske .skier path { stroke: var(--accent); stroke-width: 0.65; stroke-opacity: 1; }   /* bright anoraks: they read on snow and on a bare ridge, in both themes */
+.day-paske .skier-head { fill: var(--accent); stroke: none !important; }
 .day-17mai .pole { stroke: var(--ink); stroke-width: 0.6; stroke-opacity: 0.8; }
 .day-jul .tree { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; }
 .day-jul .thin { stroke: var(--ink); stroke-width: 0.6; stroke-opacity: 0.6; }
@@ -508,8 +525,20 @@ p { text-wrap: pretty; }
   .day-nyttar .b2 { animation-delay: -1.1s; } .day-nyttar .b3 { animation-delay: -2.3s; }
   .day-nyttar .b4 { animation-delay: -0.6s; animation-duration: 2.9s; } .day-nyttar .b5 { animation-delay: -1.8s; animation-duration: 3.8s; }
   .jumper { animation: jump 17s linear infinite 4s; }
-  .land.is-paused :is(.burst, .jumper, .bulb, .star-rays, .tree-glow) { animation-play-state: paused; }
+  .day-lucia .procession { animation: procession 70s ease-in-out infinite alternate; }
+  .day-lucia .candle { animation: tree-twinkle 1.1s ease-in-out infinite; }
+  .day-lucia .candle:nth-child(odd) { animation-duration: 1.5s; animation-delay: -0.5s; }
+  .day-sankthans .flame { animation: flicker 0.9s ease-in-out infinite alternate; }
+  .day-sankthans .flame-core { animation: flicker 0.6s ease-in-out infinite alternate-reverse; }
+  .day-sankthans .f2 :is(.flame, .flame-core) { animation-duration: 1.1s; animation-delay: -0.4s; }
+  .day-sankthans .fire-glow { animation: tree-breathe 2.6s ease-in-out infinite; }
+  .day-paske .skier { animation: ski 46s linear infinite; }
+  .day-paske .s2 { animation-delay: -4s; }
+  .land.is-paused :is(.burst, .jumper, .bulb, .star-rays, .tree-glow, .procession, .candle, .flame, .flame-core, .fire-glow, .skier) { animation-play-state: paused; }
 }
+@keyframes procession { from { translate: -60px 0; } to { translate: 70px 0; } }
+@keyframes flicker { 0% { scale: 1 1; } 40% { scale: 0.92 1.12; } 70% { scale: 1.06 0.9; } 100% { scale: 0.97 1.06; } }
+@keyframes ski { 0% { offset-distance: 0%; opacity: 0; } 4% { opacity: 1; } 92% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 @keyframes tree-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @keyframes star-glint { 0%, 100% { scale: 0.55; rotate: 0deg; opacity: calc(var(--tree-rays) * 0.4); }
   45% { scale: 1.15; rotate: 8deg; opacity: var(--tree-rays); } 60% { scale: 0.9; opacity: calc(var(--tree-rays) * 0.7); } }
@@ -606,7 +635,21 @@ p { text-wrap: pretty; }
 .land:is([data-sky='night'], [data-sky='blue']) .glint { stroke: var(--glow); filter: drop-shadow(0 0 1.5px var(--glow)); }
 .land[data-noglint] .glint { opacity: 0; }
 
-/* Aurora: watercolour bands, only on winter nights. */
+/* Snow on the cards: while it is snowing in Oslo (html[data-snowing], from the hero's weather, so the home page
+   only) a lumpy line of snow settles on the polaroid, the letter and the project cards. Nothing on other days. */
+:is(.print, .letter)::after, .cards > li::before {
+  content: ''; position: absolute; z-index: 4; left: -3px; right: -3px; top: -0.55rem; height: 0.95rem; pointer-events: none;
+  background: var(--snow); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 15' preserveAspectRatio='none'%3E%3Cpath d='M0 12C0 8 6 6 14 6.5C24 3 34 4 44 5C56 2 70 3 82 4.5C96 1.5 112 3 124 4C138 2 152 3.5 164 5C176 3 190 5 200 9L200 12C190 13 180 12.5 170 13.5C160 12.6 150 14.5 140 13C120 12.5 100 14 80 12.8C60 13.5 40 12.4 20 13.6C12 12.6 4 13 0 12Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 15' preserveAspectRatio='none'%3E%3Cpath d='M0 12C0 8 6 6 14 6.5C24 3 34 4 44 5C56 2 70 3 82 4.5C96 1.5 112 3 124 4C138 2 152 3.5 164 5C176 3 190 5 200 9L200 12C190 13 180 12.5 170 13.5C160 12.6 150 14.5 140 13C120 12.5 100 14 80 12.8C60 13.5 40 12.4 20 13.6C12 12.6 4 13 0 12Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 0.5px var(--shadow)); opacity: 0; scale: 1 0.3; transform-origin: 50% 100%;
+  transition: opacity 2.5s ease, scale 2.5s ease, translate 0.3s var(--ease);
+}
+.cards > li { position: relative; }
+.cards > li::before { left: 10px; right: 10px; top: -0.5rem; }
+.cards > li:has(.card:is(:hover, :focus-visible))::before { translate: 0 -4px; }
+:root[data-snowing] :is(.print, .letter)::after, :root[data-snowing] .cards > li::before { opacity: 1; scale: 1; }
+
+/* Aurora: watercolour bands when NOAA's Kp index says they may be up over Oslo (data-aurora from main.js):
+   'low' (Kp 4–5) a faint glow sunk towards the northern horizon, 'high' (Kp 6+) the full bands. */
 .aurora { opacity: 0; transition: opacity 2s; mix-blend-mode: multiply; }
 /* Golden hour: a warm haze low over the horizon around the sun, at sunset and sunrise, in clear-ish
    weather (data-glow from main.js). Same blending as the aurora: tints paper, lights up night paper. */
@@ -623,6 +666,9 @@ p { text-wrap: pretty; }
 :root[data-theme='dark'] .aurora { mix-blend-mode: screen; }
 .land[data-aurora] .aurora { opacity: 0.55; }
 :root.is-dark .land[data-aurora] .aurora { opacity: 0.8; }
+.aurora { transition: opacity 2s, translate 2s; }
+.land[data-aurora='low'] .aurora { opacity: 0.32; translate: 0 14%; }
+:root.is-dark .land[data-aurora='low'] .aurora { opacity: 0.5; }
 .ab { animation: aurora 14s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
 .ab2 { animation-duration: 19s; animation-delay: -6s; }
 .ab3 { animation-duration: 23s; animation-delay: -11s; }

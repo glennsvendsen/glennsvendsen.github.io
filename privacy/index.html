@@ -39,7 +39,7 @@
   <!-- Fonts are served from this site (no third-party requests). The serif sets the first impression. -->
   <link rel="preload" href="../fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=7">
+  <link rel="stylesheet" href="../style.css?v=8">
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2c6435467bc74cd3a46978c5bc44e5b8"}'></script>
 </head>
 
@@ -128,7 +128,7 @@
           <div class="case-meta mono"><span class="case-num">05</span><span data-i18n="p.weather.label">Weather</span></div>
           <div class="policy-text">
             <h2 class="case-title" data-i18n="p.weather.title">The weather in the drawing</h2>
-            <p data-i18n="p.weather.1">To draw the real weather over Oslo, your browser asks Open-Meteo for the forecast. No personal data is sent with the request, but like any website Open-Meteo sees your IP address. The answer is kept in your browser for 30 minutes so it isn't fetched again on every page.</p>
+            <p data-i18n="p.weather.1">To draw the real weather over Oslo, your browser asks Open-Meteo for the forecast. No personal data is sent with the request, but like any website Open-Meteo sees your IP address. The answer is kept in your browser for 30 minutes so it isn't fetched again on every page. In the same way it asks NOAA (the US Space Weather Prediction Center) for the Kp index, which decides whether the northern lights show.</p>
           </div>
         </article>
         <article class="case reveal">
@@ -149,7 +149,7 @@
           <div class="case-meta mono"><span class="case-num">08</span><span data-i18n="p.browser.label">Your browser</span></div>
           <div class="policy-text">
             <h2 class="case-title" data-i18n="p.browser.title">What is saved on your device</h2>
-            <p data-i18n="p.browser.1">No cookies. Your browser keeps a few small things for you: your language and light/dark choice (<code>lang</code>, <code>theme</code>, kept until you clear them), and for the current visit only, the weather, whether the signature has already been written and whether the skyline has shown you it can scroll (<code>wx</code>, <code>signed</code>, <code>panHint</code>). None of it leaves your device.</p>
+            <p data-i18n="p.browser.1">No cookies. Your browser keeps a few small things for you: your language and light/dark choice (<code>lang</code>, <code>theme</code>, kept until you clear them), and for the current visit only, the weather, the aurora forecast, whether the signature has already been written and whether the skyline has shown you it can scroll (<code>wx</code>, <code>kp</code>, <code>signed</code>, <code>panHint</code>). None of it leaves your device.</p>
           </div>
         </article>
         <article class="case reveal">
@@ -182,7 +182,7 @@
     </div>
   </footer>
 
-  <script src="../i18n.js?v=7" defer></script>
-  <script src="../main.js?v=7" defer></script>
+  <script src="../i18n.js?v=8" defer></script>
+  <script src="../main.js?v=8" defer></script>
 </body>
 </html>
