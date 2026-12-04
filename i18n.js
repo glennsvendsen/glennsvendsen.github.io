@@ -16,7 +16,6 @@ window.I18N = {
     'nav.notes': 'Feltnotater',
     'nav.menu': 'Meny',
 
-    'lately.title': 'Nylig',
     'n.kicker': 'Feltnotater',
     'n.title': 'Notater fra <em>Oslo.</em>',
     'n.intro': 'Korte notater, lengre tanker og bilder. Skrevet på mobilen, mest ute.',

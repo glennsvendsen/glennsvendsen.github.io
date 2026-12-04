@@ -14,7 +14,7 @@ Everleaf has its own domain (everleafapp.com).
 Local preview: `python3 -m http.server 8000`
 
 **Cache busting:** GitHub Pages lets browsers keep files for 10 minutes, so every page links its CSS and JS with a
-version (`style.css?v=8`, `main.js?v=8`, …, the same number everywhere). Bump it on all five pages (`index.html`,
+version (`style.css?v=9`, `main.js?v=9`, …, the same number everywhere). Bump it on all five pages (`index.html`,
 `404.html`, `notes/`, `work/`, `privacy/`) whenever a CSS or JS file changes, so new markup never meets old scripts.
 
 ## Files
@@ -35,12 +35,12 @@ version (`style.css?v=8`, `main.js?v=8`, …, the same number everywhere). Bump 
 - `worker/` — the contact form's Cloudflare Worker (`api.glennsvendsen.com/contact`), deployed with wrangler,
   not by Pages. See `worker/README.md`. Secrets (`TURNSTILE_SECRET`, `TO`) are never in the repo.
 - `notes/` + `notes.js` — Field notes (Feltnotater; still at `/notes/`, and "notes" in code): posts and photos Glenn writes from his phone, fetched from the notes Worker
-  (`notes.glennsvendsen.com`; `localhost:8788` on localhost). `notes.js` fills the hero's "Lately" list (`.lately`, the 3
-  newest, written in after the signature; one line under the hero text below 900px) and the notebook on `/notes/`
+  (`notes.glennsvendsen.com`; `localhost:8788` on localhost). `notes.js` puts a pulsing rose dot (`.has-fresh`) after "Field notes" in the home page nav (and on the phone's Menu button
+  and menu link) when the newest post is under two weeks old, and the notebook on `/notes/`
   (`#notebook`; one post at `/notes/#slug`). Short notes are taped cards (`.entry--note`); photos are a contact sheet
   (`.proof`: one big print held by photo corners, a scroll-snap stage you swipe; under it the roll of film `.proof-roll` with
   every frame, sprocket holes and edge numbers, the chosen frame looped in rose grease pencil `.proof-mark`; a single photo
-  is just the mounted print, `.proof--single`; prints develop when chosen; tap opens the `.lightbox` dialog). Language comes from `window.site` (set in main.js). Keys `lately.*`, `n.*`, `p.notes.*`. Fetched on every
+  is just the mounted print, `.proof--single`; prints develop when chosen; tap opens the `.lightbox` dialog). Language comes from `window.site` (set in main.js). Keys `n.*`, `p.notes.*`. Fetched on every
   page load (no browser copy, so an edit shows on the next reload; the Worker's 60 s edge cache is purged on save; 4 s timeout); if the Worker is down or empty nothing shows.
 - `notes-worker/` — the notes Worker (D1 posts and image blobs, no R2, `/posts`, `/img`, `/feed.xml`, `/p/:slug` share pages and the
   `/admin` writing tool, unlocked by a long random key, the Worker secret `ADMIN_TOKEN`). Deployed with wrangler, not by Pages.

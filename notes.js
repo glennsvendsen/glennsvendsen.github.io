@@ -1,13 +1,12 @@
-/* Notes: the "Lately" list in the hero and the /notes/ page. Posts come from the notes Worker
+/* Notes: the fresh-note dot in the home page nav and the /notes/ page. Posts come from the notes Worker
    (notes-worker/), fetched once per visit. If it is slow, down or empty, nothing shows and the page is as before. */
 (() => {
   const site = window.site || { lang: () => 'en', tr: (k, e) => e, onLang: () => {}, reduceMotion: true };
   const { tr } = site;
   const local = ['localhost', '127.0.0.1'].includes(location.hostname);
   const API = local ? 'http://localhost:8788' : 'https://notes.glennsvendsen.com';
-  const lately = document.querySelector('.lately');
   const book = document.querySelector('#notebook');
-  if (!lately && !book) return;
+  if (!document.querySelector('.top-links > a[href="notes/"]') && !book) return;
 
   /* ── fetching ─────────────────────────────── */
   const get = async (path) => {
@@ -42,34 +41,15 @@
     return '';
   };
 
-  /* ── "Lately" in the hero ─────────────────── */
-  const BULLET = '<svg class="lately-bullet" viewBox="0 0 12 12" aria-hidden="true"><path pathLength="1" d="M3.2 6.6C3.6 4.2 7.6 3.4 8.8 5.6C9.8 7.8 6.2 9.4 4.4 8.2C3.4 7.5 3.6 6 5 5.5"/></svg>';
-  const UNDER = '<svg class="lately-under" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 4.2C18 2.4 40 5 62 3.4S90 2.8 99 4"/></svg>';
-
-  const renderLately = (posts) => {
-    const list = lately.querySelector('.lately-list');
-    list.replaceChildren(...posts.slice(0, 3).map((p, i) => {
-      const li = el('li', isNew(p.date) ? 'is-new' : '');
-      li.style.setProperty('--i', i);
-      li.innerHTML = `<a href="notes/#${encodeURIComponent(p.slug)}">${BULLET}<span class="lately-text">${esc(titleOf(p))}${UNDER}</span>` +
-        `<time class="mono" datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time></a>`;
-      return li;
-    }));
-  };
-
-  if (lately) {
+  /* ── A fresh note: a pulsing dot on "Field notes" in the nav (and on the phone's Menu button) ── */
+  const FRESH_DAYS = 14;
+  const navNotes = document.querySelector('.top-links > a[href="notes/"]');
+  if (navNotes) {
     firstPage().then(({ posts }) => {
-      if (!posts || !posts.length) return;
-      renderLately(posts);
-      site.onLang(() => renderLately(posts));
-      lately.hidden = false;
-      // Written in after the signature (once per session, like it); straight away if that is already done.
-      const sig = document.querySelector('.signature--hero');
-      const go = () => requestAnimationFrame(() => lately.classList.add('is-in'));
-      if (site.reduceMotion || !sig || sig.classList.contains('is-written')) { lately.classList.add('is-in', 'no-anim'); return; }
-      const mo = new MutationObserver(() => { if (sig.classList.contains('is-written')) { mo.disconnect(); go(); } });
-      mo.observe(sig, { attributes: true, attributeFilter: ['class'] });
-    }).catch(() => { /* stays hidden */ });
+      const newest = posts && posts[0];
+      if (!newest || Date.now() - new Date(newest.date) > FRESH_DAYS * 864e5) return;
+      document.querySelectorAll('.top-links > a[href="notes/"], .menu-link[href="notes/"], .menu-btn').forEach((a) => a.classList.add('has-fresh'));
+    }).catch(() => { /* no dot */ });
   }
 
   if (!book) return;
