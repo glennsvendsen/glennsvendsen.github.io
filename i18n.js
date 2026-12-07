@@ -81,10 +81,12 @@ window.I18N = {
     'card.4': 'Et lite nettleserspill: knips mynten inn i parkeringsautomaten.',
     'card.5': 'Én vei ut av Pripjat en kald natt i 1986, og en radio som ikke vil tie.',
     'card.6': 'Asbjørnsen og Moes eventyr lest høyt, og hvert ord lyser opp mens det leses.',
+    'card.7': 'Hilsener i Wrapped-stil til enhver anledning: bilder, tall og en reiseglobus som en liten fortelling med musikk, sendt som én lenke.',
     'status.appstore': 'App Store',
     'status.browser': 'Spill i nettleseren',
     'status.mac': 'Mac-app',
     'status.prototype': 'Prototype for Mac/PC',
+    'status.web': 'Lag en i nettleseren',
 
     'sketches.kicker': 'På fritiden',
     'sketches.title': 'Borte fra skjermen.',

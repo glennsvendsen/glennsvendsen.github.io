@@ -1,11 +1,13 @@
 """Render the project cards' still covers that are composed rather than grabbed from a clip:
-Equity and Everleaf get three real app screens peeking up from warm paper (no App Store slogans), and
+Equity, Everleaf and Year in Cards get three real app screens peeking up from warm paper (no App Store slogans), and
 Coin Toss is normalised to 720x450. Run from the repo root:  python3 assets-src/make_covers.py
 Needs Pillow. Sources live in ~/Projects (outside this repo); the rendered covers are committed.
 
   equity    equity-time-web/public/screenshots/{1-balance,3-score,6-trend}.png   (inner screen cropped out
             of the App Store poster's phone frame)
   everleaf  Mybooks-web/public/shots/en-{01-reading,02-library,04-stats}.jpg      (plain screens)
+  yearincards  assets-src/yearincards/{1-envelope,2-travel,3-number}.jpg          (the Christmas example in
+            yearincards.com/player/ at 390x844, 2x)
 """
 import os
 import random
@@ -73,6 +75,10 @@ if __name__ == '__main__':
     el = f'{HOME}/Mybooks-web/public/shots'
     cover('everleaf', [Image.open(f'{el}/en-{n}.jpg').convert('RGB') for n in ('01-reading', '02-library', '04-stats')],
           tone=(238, 228, 214), radius=30 * SS)
+
+    yc = 'assets-src/yearincards'
+    cover('yearincards', [Image.open(f'{yc}/{n}.jpg').convert('RGB') for n in ('1-envelope', '2-travel', '3-number')],
+          tone=(241, 229, 219), radius=36 * SS)
 
     ct = Image.open('cointoss-cover.jpg').convert('RGB')
     if ct.size != (W, H):

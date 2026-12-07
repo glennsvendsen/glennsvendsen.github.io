@@ -14,7 +14,7 @@ Everleaf has its own domain (everleafapp.com).
 Local preview: `python3 -m http.server 8000`
 
 **Cache busting:** GitHub Pages lets browsers keep files for 10 minutes, so every page links its CSS and JS with a
-version (`style.css?v=9`, `main.js?v=9`, …, the same number everywhere). Bump it on all five pages (`index.html`,
+version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bump it on all five pages (`index.html`,
 `404.html`, `notes/`, `work/`, `privacy/`) whenever a CSS or JS file changes, so new markup never meets old scripts.
 
 ## Files
@@ -59,7 +59,7 @@ version (`style.css?v=9`, `main.js?v=9`, …, the same number everywhere). Bump 
   - `make_skyline.py` — generates the hero's Oslo panorama into `index.html` between
     `<!-- LAND -->` markers. Edit the script, not the generated markup.
   - `make_og.py` — renders `og-image.png`
-  - `make_covers.py` — renders the composed card covers (`equity-cover.jpg`, `everleaf-cover.jpg`: real app
+  - `make_covers.py` — renders the composed card covers (`equity-cover.jpg`, `everleaf-cover.jpg`, `yearincards-cover.jpg`: real app
     screens peeking up from warm paper, no store slogans) and normalises `cointoss-cover.jpg` to 720x450
   - `render_thumbs.py` — renders `thumbs-up.webp` (the easter egg's 36-frame turn) from the 3D model in Blender, then packs
     the strip with Pillow (the ~32 MB FBX source is kept out of the repo)
