@@ -11,6 +11,9 @@ should change; the rendered clips are committed.
               ~/Downloads/ScreenRecording_11-24-2026 15-55-39_1.mov
   equity      slideshow of App Store posters, panning down from headline to app
   soriamoria  slideshow (soft push-in + crossfades) of App Store screens
+  yearincards the cover's three phones on warm paper (make_covers.py), the middle one playing the card's
+              own screen recordings (envelope, travel globe, kilometres), cross-faded in a ring
+              ~/Projects/greetings/marketing/social/video/hf/assets/clip-*.mp4
 
 To add a clip for another card: render it to clips/<name>.mp4 and add data-src="clips/<name>.mp4" to
 that card's <video class="clip"> in index.html.
@@ -106,8 +109,53 @@ def push_slide(path, region, zoom=0.07):
     return render
 
 
+def yearincards():
+    """Reuses make_covers.py: side phones are still, the middle screen is the recording."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import make_covers as mc
+    SW, SH, FADE = 390, 844, 0.4
+    A = f'{HOME}/greetings/marketing/social/video/hf/assets'
+
+    def frames(name, ss, t):
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(ss), '-t', str(t), '-i', f'{A}/clip-{name}.mp4',
+                              '-vf', f'fps={FPS},scale={SW}:{SH}:flags=lanczos', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                             check=True, capture_output=True).stdout
+        n = len(raw) // (SW * SH * 3)
+        return [Image.frombytes('RGB', (SW, SH), raw[i * SW * SH * 3:(i + 1) * SW * SH * 3]) for i in range(n)]
+
+    segs = [frames('envelope', 0, 4.2), frames('globe', 0.2, 3.6), frames('number', 0.4, 3.8)]
+    nf = int(FADE * FPS)
+    # ring: each segment's tail blends into the next one's head
+    seq = []
+    for i, seg in enumerate(segs):
+        nxt = segs[(i + 1) % len(segs)]
+        body = seg[nf:-nf]
+        seq += body
+        seq += [Image.blend(seg[len(seg) - nf + k], nxt[k], (k + 1) / (nf + 1)) for k in range(nf)]
+
+    SS = mc.SS
+    yc = 'assets-src/yearincards'
+    scr = [Image.open(f'{yc}/{n}.jpg').convert('RGB') for n in ('1-envelope', '2-travel', '3-number')]
+    base = mc.paper((241, 229, 219)).convert('RGBA')
+    pw, radius = 196 * SS, 36 * SS
+    for (cx, top, ang), sc in zip([(mc.W * SS * 0.24, 118 * SS, 7), (mc.W * SS * 0.76, 118 * SS, -7)], (scr[0], scr[2])):
+        mc.place(base, mc.phone(sc, pw, radius), cx, top, ang)
+    proc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+                             '-i', '-', *ENC, f'{OUT}/yearincards.mp4'], stdin=subprocess.PIPE)
+    for fr in seq:
+        c = base.copy()
+        mc.place(c, mc.phone(fr, pw, radius), mc.W * SS * 0.5, 52 * SS, 0)
+        proc.stdin.write(c.convert('RGB').resize((W, H), Image.LANCZOS).tobytes())
+    proc.stdin.close()
+    proc.wait()
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
+    if len(os.sys.argv) > 1 and os.sys.argv[1] == 'yearincards':
+        yearincards()
+        raise SystemExit
 
     from_video('lastsignal', f'{HOME}/last-signal-media/deliverables/appstore/preview-1920x886.mp4', 19.4, 4.2, '1418:886:251:0')
     from_video('greenland', os.path.expanduser('~/Downloads/3-golf-cart-mode.MP4'), 1.2, 9, '1080:675:0:1123', crf=35)
