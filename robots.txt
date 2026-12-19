@@ -1,0 +1,7 @@
+# glennsvendsen.com: everyone is welcome, search engines and AI assistants alike.
+# Pages that should stay out of search results say so themselves with <meta name="robots" content="noindex">
+# (/work/, /privacy/, /work/archive/), so they are not blocked here: a crawler has to read a page to see that.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.glennsvendsen.com/sitemap.xml

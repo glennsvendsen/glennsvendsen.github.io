@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The indexable pages on www.glennsvendsen.com. /work/ and /privacy/ are noindex and left out.
+     The project sites under /<repo>/ live in their own repositories but on this host, so they belong here too.
+     Update lastmod when a page changes in a way worth recrawling. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.glennsvendsen.com/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.glennsvendsen.com/notes/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.glennsvendsen.com/equity/</loc>
+  </url>
+  <url>
+    <loc>https://www.glennsvendsen.com/last-signal/</loc>
+  </url>
+  <url>
+    <loc>https://www.glennsvendsen.com/soriamoria/</loc>
+  </url>
+</urlset>

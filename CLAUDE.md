@@ -50,6 +50,10 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
   Quotes are taped index cards (`.note`), cases are `.case` rows with `.case-stats`.
 - `work/archive/` — **frozen copy of the original v1 site** (interactive case-study demos) with its own
   old `style.css`/`main.js`; no longer linked from anywhere (still served at `/work/archive/`). Don't restyle it. Also tagged `v1-portfolio`.
+- `robots.txt` (allows all, points to the sitemap), `sitemap.xml` (indexable pages only: home, `/notes/` and the
+  project sites under `/<repo>/`; noindex pages stay out) and `llms.txt` (a plain summary for AI assistants: who, pages,
+  projects). Add new pages and projects to `sitemap.xml` and `llms.txt` too. Home has `WebSite`/`ProfilePage`/`Person`
+  JSON-LD (`#website`, `#me`), `/notes/` a `Blog`; both link the notes RSS feed.
 - `signature.svg` — Glenn's signature: filled outline (`fill-rule="evenodd"`) + the pen strokes (`#pen`)
 - `og-image.png` (1200×630) — regenerate with `python3 assets-src/make_og.py` (reads the signature and
   the skyline, so run it after changing either)

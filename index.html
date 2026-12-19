@@ -49,6 +49,7 @@
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Glenn Svendsen — Field notes" href="https://notes.glennsvendsen.com/feed.xml">
   <!-- Fonts are served from this site (no third-party requests). The serif sets the first impression. -->
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -64,14 +65,37 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Glenn Svendsen",
-    "address": { "@type": "PostalAddress", "addressLocality": "Oslo", "addressCountry": "NO" },
-    "url": "https://www.glennsvendsen.com/",
-    "sameAs": [
-      "https://www.linkedin.com/in/glenn-svendsen-9792b615/",
-      "https://github.com/glennsvendsen",
-      "https://www.instagram.com/glenn_thats_me"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.glennsvendsen.com/#website",
+        "url": "https://www.glennsvendsen.com/",
+        "name": "Glenn Svendsen",
+        "inLanguage": ["en", "nb"],
+        "author": { "@id": "https://www.glennsvendsen.com/#me" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://www.glennsvendsen.com/#page",
+        "url": "https://www.glennsvendsen.com/",
+        "name": "Glenn Svendsen",
+        "isPartOf": { "@id": "https://www.glennsvendsen.com/#website" },
+        "mainEntity": { "@id": "https://www.glennsvendsen.com/#me" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.glennsvendsen.com/#me",
+        "name": "Glenn Svendsen",
+        "description": "Product person in Oslo who builds small apps and games on the side and draws the rest.",
+        "image": "https://www.glennsvendsen.com/profile.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "Oslo", "addressCountry": "NO" },
+        "url": "https://www.glennsvendsen.com/",
+        "sameAs": [
+          "https://www.linkedin.com/in/glenn-svendsen-9792b615/",
+          "https://github.com/glennsvendsen",
+          "https://www.instagram.com/glenn_thats_me"
+        ]
+      }
     ]
   }
   </script>

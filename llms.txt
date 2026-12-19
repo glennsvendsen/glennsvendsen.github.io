@@ -1,0 +1,28 @@
+# Glenn Svendsen
+
+> Personal homepage of Glenn Svendsen, a product person in Oslo, Norway, who builds small apps and games on the side and draws the rest. The site has his side projects, notebook sketches, field notes and a contact form.
+
+Glenn has thirteen years in tech, moving from commercial roles into product over the past five. Before that he was a wedding and press photographer and studied journalism and political science. He builds side projects to explore what's possible, often with AI as a coding partner. The site is in English with a Norwegian (Bokmål) version.
+
+## Pages
+
+- [Home](https://www.glennsvendsen.com/): about, side projects, sketches and a way to say hello
+- [Field notes](https://www.glennsvendsen.com/notes/): short notes, longer posts and photos from Oslo
+- [Field notes feed](https://notes.glennsvendsen.com/feed.xml): RSS feed of the field notes
+
+## Side projects
+
+- [Equity](https://www.glennsvendsen.com/equity/): a score that shows at a glance whether you're ahead, behind or right on target with your hours (iPhone, Mac)
+- [Everleaf](https://everleafapp.com/): a private reading log; scan a book's barcode, set a reading goal, no account and no ads (iPhone)
+- [The Greenland Run](https://www.thegreenlandrun.com): a satirical endless runner across the ice, with a live leaderboard (browser, iPhone)
+- [Coin Toss](https://cointoss-7ja.pages.dev/): a tiny browser game; flick the coin into the parking meter
+- [Last Signal](https://www.glennsvendsen.com/last-signal/): a night-driving game; one road out of Pripyat on a cold night in 1986, and a radio that won't stop talking (iPhone; Mac and Windows prototype)
+- [Soria Moria](https://www.glennsvendsen.com/soriamoria/): Asbjørnsen and Moe's Norwegian fairy tales read aloud, each word lighting up as it's read, to help children learn to read (iPhone)
+- [Year in Cards](https://www.yearincards.com/): Wrapped-style greetings for any occasion; photos, numbers and a travel globe as a short story with music, sent as one link
+- [Stonewatch](https://stonewatch.glennsvends1.workers.dev/): a castle defence game in the browser; loose arrows in an arc, buy upgrades between waves and hold the wall as night falls
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/glenn-svendsen-9792b615/)
+- [GitHub](https://github.com/glennsvendsen)
+- [Instagram](https://www.instagram.com/glenn_thats_me)
