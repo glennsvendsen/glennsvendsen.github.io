@@ -83,11 +83,13 @@ window.I18N = {
     'card.6': 'Asbjørnsen og Moes eventyr lest høyt, og hvert ord lyser opp mens det leses.',
     'card.7': 'Hilsener i Wrapped-stil til enhver anledning: bilder, tall og en reiseglobus som en liten fortelling med musikk, sendt som én lenke.',
     'card.8': 'Et borgforsvarsspill: skyt piler i en bue, kjøp oppgraderinger mellom bølgene og hold muren mens natten faller på.',
+    'card.9': 'En levende skrivebordsbakgrunn for Mac som gir liv til dine egne bilder, som et feiende fyrlys, dansende nordlys eller snøstorm over vidda. Den er lett på CPU og batteri og pauser seg selv når programmer dekker skrivebordet.',
     'status.appstore': 'App Store',
     'status.browser': 'Spill i nettleseren',
     'status.mac': 'Mac-app',
     'status.prototype': 'Prototype for Mac/PC',
     'status.web': 'Lag en i nettleseren',
+    'status.progress': 'Under arbeid',
 
     'sketches.kicker': 'På fritiden',
     'sketches.title': 'Borte fra skjermen.',

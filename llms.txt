@@ -20,6 +20,7 @@ Glenn has thirteen years in tech, moving from commercial roles into product over
 - [Soria Moria](https://www.glennsvendsen.com/soriamoria/): Asbjørnsen and Moe's Norwegian fairy tales read aloud, each word lighting up as it's read, to help children learn to read (iPhone)
 - [Year in Cards](https://www.yearincards.com/): Wrapped-style greetings for any occasion; photos, numbers and a travel globe as a short story with music, sent as one link
 - [Stonewatch](https://stonewatch.glennsvends1.workers.dev/): a castle defence game in the browser; loose arrows in an arc, buy upgrades between waves and hold the wall as night falls
+- Dynamic Desktop (in progress, not released yet): a living wallpaper for the Mac that adds light and weather to your own photos (a sweeping lighthouse beam, dancing northern lights, a campfire, a blizzard over the mountain plateau); light on CPU and battery, and it pauses when apps cover the desktop
 
 ## Elsewhere
 
