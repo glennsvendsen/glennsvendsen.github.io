@@ -5,8 +5,12 @@
    ───────────────────────────────────────────────────────────── */
 
 /* Fonts, self-hosted (SIL Open Font License; Latin subset, which covers æ ø å). */
-@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif.woff2) format('woff2'); }
-@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif-italic.woff2) format('woff2'); }
+/* Svendsans: Glenn's own face, built from pen strokes (assets-src/font/). The capital A is his sketch: one line, pen never lifted. */
+@font-face { font-family: 'Svendsans'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/svendsans.woff2) format('woff2'); }
+@font-face { font-family: 'Svendsans'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/svendsans-italic.woff2) format('woff2'); }
+/* Shown until Svendsans has loaded (or if it never does): Arial squeezed to the same width and height, so nothing jumps. */
+@font-face { font-family: 'Svendsans Fallback'; font-style: normal; src: local('Arial'), local('ArialMT'), local('Roboto'); size-adjust: 84.2%; ascent-override: 117.6%; descent-override: 36.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Svendsans Fallback'; font-style: italic; src: local('Arial Italic'), local('Arial-ItalicMT'), local('Roboto Italic'); size-adjust: 82.5%; ascent-override: 120%; descent-override: 37.6%; line-gap-override: 0%; }
 @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/instrument-sans.woff2) format('woff2'); }
 /* Newsreader (Production Type, OFL): the reading face for longer field notes. Pinned to its text size (opsz 16), weight 400–600. */
 @font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/newsreader.woff2) format('woff2'); }
@@ -40,7 +44,7 @@
   --card-ink:  light-dark(oklch(0.28 0.012 60), oklch(0.24 0.012 60));
   --card-soft: light-dark(oklch(0.5 0.012 60),  oklch(0.43 0.014 60));
 
-  --ff-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --ff-serif: 'Svendsans', 'Svendsans Fallback', system-ui, sans-serif;
   --ff-sans: 'Instrument Sans', system-ui, sans-serif;
   --ff-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --ff-text: 'Newsreader', 'Iowan Old Style', Charter, Georgia, serif;
@@ -146,7 +150,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
   font-weight: 400;
   font-size: clamp(2.6rem, 6.4vw, 4.6rem);
   line-height: 1;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 .title em, .hero-lede em { font-style: italic; color: var(--accent); }
@@ -204,13 +208,13 @@ p { text-wrap: pretty; }
 }
 .top-links a:hover { color: var(--ink); background-size: 100% 1px; }
 @media (max-width: 560px) { .top-links a:not([href='#hello']) { display: none; } }
-/* A note newer than two weeks: a small rose dot after "Field notes" (notes.js), breathing like the Tryvann light. */
-.has-fresh::after { content: ''; display: inline-block; flex: none; width: 0.38rem; height: 0.38rem; margin-left: 0.3rem; vertical-align: 0.45em;
-  border-radius: 50%; background: var(--accent); animation: fresh-pulse 2.4s ease-out infinite; }
-@keyframes fresh-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 55%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 0.4rem color-mix(in oklch, var(--accent) 0%, transparent); } }
-.menu-btn.has-fresh::after { margin-left: -0.2rem; align-self: flex-start; margin-top: 0.15rem; }
-.menu-link.has-fresh::after { margin-left: -0.45rem; align-self: center; }
+/* A note newer than two weeks: a small handwritten "new" after "Field notes" (notes.js), written once, left to right. */
+.has-fresh::after { content: 'ny'; display: inline-block; flex: none; margin-left: 0.28rem; padding: 0 0.1em 0.15em; vertical-align: 0.4em; rotate: -7deg;
+  font: italic 1.15rem/0.8 var(--ff-serif); letter-spacing: 0; text-transform: none; color: var(--accent); animation: fresh-write 0.7s 0.5s ease-out both; }
+:lang(en) .has-fresh::after { content: 'new'; }
+@keyframes fresh-write { from { clip-path: inset(-60% 100% -60% -20%); } to { clip-path: inset(-60% -20% -60% -20%); } }
+.menu-btn.has-fresh::after { margin-left: -0.2rem; align-self: flex-start; }
+.menu-link.has-fresh::after { margin-left: -0.35rem; align-self: center; font-size: 1.3rem; }
 @media (prefers-reduced-motion: reduce) { .has-fresh::after { animation: none; } }
 /* With JS, phones get every link back through the Menu button (built in main.js): a taped index card. */
 .menu-btn { display: none; }
@@ -328,7 +332,7 @@ p { text-wrap: pretty; }
   font-family: var(--ff-serif);
   font-size: clamp(1.9rem, 4.6vw, 3.4rem);
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   margin-top: clamp(1.5rem, 4vw, 2.5rem);
 }
 .js .hero-lede, .js .hero-meta { opacity: 0; translate: 0 12px; transition: opacity 0.6s var(--ease), translate 0.6s var(--ease); }
@@ -362,8 +366,8 @@ p { text-wrap: pretty; }
 .tw-now { font: inherit; text-transform: inherit; letter-spacing: inherit; color: var(--ink); background: none; border: 1px solid var(--line);
   border-radius: 999px; padding: 0.25rem 0.75rem; cursor: pointer; touch-action: manipulation; }
 .tw-now:hover, .tw-now:focus-visible { color: var(--accent); border-color: currentColor; }
-.hero-clock::before { content: ''; display: inline-block; width: 0.45rem; height: 0.45rem; margin-right: 0.6rem; vertical-align: 0.12em; border-radius: 50%; background: var(--accent); animation: breathe 3s ease-in-out infinite; }
-@keyframes breathe { 50% { opacity: 0.35; } }
+/* A little pen-drawn clock beside the time; its hands show Oslo's time and follow the slider (updateSky). */
+.clock-face { display: inline-block; width: 1.35em; height: 1.35em; margin-right: 0.5rem; vertical-align: -0.3em; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* The land: hand-drawn Oslo (generated by assets-src/make_skyline.py) */
 /* Height follows the drawing's 1200:260 shape (21.7vw), so on desktop widths the whole panorama shows,
@@ -1196,7 +1200,7 @@ html:not(.js) .plate .clip { display: none; }
 }
 .case-meta { display: flex; flex-direction: column; gap: 0.3rem; color: var(--faint); text-transform: uppercase; padding-top: 0.7rem; }
 .case-num { color: var(--accent); }
-.case-title { font-family: var(--ff-serif); font-weight: 400; font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; }
+.case-title { font-family: var(--ff-serif); font-weight: 400; font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.02; letter-spacing: 0; text-wrap: balance; }
 .case-lede { font-family: var(--ff-serif); font-style: italic; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.25; color: var(--muted); margin-top: 0.7rem; max-width: 34rem; text-wrap: balance; }
 .case-role { color: var(--muted); margin-top: 1.3rem; max-width: 40rem; }
 .case-role .mono { display: block; color: var(--accent); text-transform: uppercase; margin-bottom: 0.3rem; }
@@ -1267,6 +1271,8 @@ html:not(.js) .plate .clip { display: none; }
 .how-list li { position: relative; padding-left: 1.5rem; line-height: 1.55; text-wrap: pretty; }
 .how-list li::before { content: ''; position: absolute; left: 0.1rem; top: 0.5em; width: 0.55rem; height: 0.55rem; border: 1.3px solid var(--how-accent); border-radius: 55% 45% 50% 50%; rotate: -12deg; }
 .how-list strong { font-family: var(--ff-serif); font-weight: 400; font-size: 1.12em; }
+.how-type { display: block; margin-top: 0.35rem; font-family: var(--ff-serif); font-size: 1.75rem; line-height: 1.2; color: var(--how-accent); }
+.how-list a { color: var(--how-accent); text-underline-offset: 3px; }
 .how-livebox { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px dashed oklch(0.5 0.012 60 / 0.4); }
 .how-label { color: var(--how-accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; }
 .how-live { margin-top: 0.6rem; display: grid; gap: 0.3rem; font-size: 0.88rem; }
@@ -1423,7 +1429,7 @@ html:not(.js) .plate .clip { display: none; }
   text-wrap: pretty; hyphens: auto; hyphenate-limit-chars: 7 3 3; hanging-punctuation: first allow-end; font-kerning: normal; font-variant-numeric: oldstyle-nums proportional-nums;
   -webkit-font-smoothing: antialiased; }
 .entry:not(.entry--note) .entry-body p + p { margin-top: 0.85em; }
-/* Drop cap: the first letter of a longer post as a rose Instrument Serif initial, three lines deep. */
+/* Drop cap: the first letter of a longer post as a rose Svendsans initial, three lines deep. */
 .has-initial .entry-body > p:first-child::first-letter { font-family: var(--ff-serif); font-weight: 400; color: var(--accent);
   float: left; font-size: 4.6em; line-height: 0.82; margin: 0.06em 0.09em -0.05em -0.02em; }
 @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {

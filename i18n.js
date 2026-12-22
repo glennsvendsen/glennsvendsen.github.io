@@ -189,6 +189,7 @@ window.I18N = {
     'how.title': 'Slik fungerer siden.',
     'how.intro': 'Den ser enkel ut. Under papiret skjer det litt av hvert:',
     'how.1': '<strong>Tegnet på papir, deretter i kode.</strong> Jeg skisserte Oslo for hånd først. Så tegner et skript silhuetten strek for strek, med en skjelvende blyantstrek.',
+    'how.8': '<strong>En helt egen font.</strong> Overskriftene er satt i Svendsans, en skrift laget bare for denne siden. Den tar utgangspunkt i min egen strek, fra signaturen og en skisse på frihånd, og er tegnet ferdig i kode. <span class="how-type" aria-hidden="true">Aa Bb Gg Ææ Øø Åå</span><a href="fonts/svendsans.zip" download>Last ned fonten</a> (zip, 92 KB)',
     'how.2': '<strong>Ekte sol og måne.</strong> Soloppgang og solnedgang regnes ut for Oslo, og månen viser riktig fase, helning, høyde og tidspunkt for opp- og nedgang. Klokken på rådhustårnet viser rett tid også 🙂',
     'how.3': '<strong>Levende vær.</strong> Regn, snø, tåke og skyer faller i bildet, snøen legger seg på åsene, og fjorden fryser etter en lang kuldeperiode. Den ekte vinden får røyken, flagget og seilbåten til å helle, og i frisk bris blir det skumtopper på fjorden.',
     'how.4': '<strong>Små overraskelser.</strong> Vinduene lyser etter mørkets frembrudd, og 17. mai, jul, Lucia, nyttårsaften, påske og sankthans har sine egne. Nordlyset kommer når NOAAs Kp-indeks sier det kan være oppe over Oslo og natten er mørk og klar nok.',

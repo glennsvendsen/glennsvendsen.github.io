@@ -6,3 +6,5 @@ notes-worker/.dev.vars
 notes-worker/node_modules/
 
 notes-worker/.admin-key
+assets-src/font/*.ttf
+assets-src/font/__pycache__/

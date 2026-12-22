@@ -35,7 +35,7 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
 - `worker/` — the contact form's Cloudflare Worker (`api.glennsvendsen.com/contact`), deployed with wrangler,
   not by Pages. See `worker/README.md`. Secrets (`TURNSTILE_SECRET`, `TO`) are never in the repo.
 - `notes/` + `notes.js` — Field notes (Feltnotater; still at `/notes/`, and "notes" in code): posts and photos Glenn writes from his phone, fetched from the notes Worker
-  (`notes.glennsvendsen.com`; `localhost:8788` on localhost). `notes.js` puts a pulsing rose dot (`.has-fresh`) after "Field notes" in the home page nav (and on the phone's Menu button
+  (`notes.glennsvendsen.com`; `localhost:8788` on localhost). `notes.js` puts a small handwritten rose "new"/"ny" (`.has-fresh`) after "Field notes" in the home page nav (and on the phone's Menu button
   and menu link) when the newest post is under two weeks old, and the notebook on `/notes/`
   (`#notebook`; one post at `/notes/#slug`). Short notes are taped cards (`.entry--note`); photos are a contact sheet
   (`.proof`: one big print held by photo corners, a scroll-snap stage you swipe; under it the roll of film `.proof-roll` with
@@ -82,10 +82,10 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
 - Paper light: `body::after` takes its colour from `--paper-light` (a registered `@property`, so it fades) keyed on
   `html[data-light]` = day | dusk | blue | night. On the home page `updateSky` sets it from the sky (so the slider moves it);
   other pages use `lightOf(osloSunAlt())`.
-- Type: Instrument Serif (display, headings, link text), Instrument Sans (body), IBM Plex Mono (`.mono`
+- Type: Svendsans (display, headings, link text; Glenn's own face, roman + italic, built from pen strokes by `assets-src/font/build.py` (needs fonttools, brotli, skia-pathops); `pack.py` makes the download `fonts/svendsans.zip`, SIL OFL; the capital A is his own sketch; `ss01` holds an unused small version of it), Instrument Sans (body), IBM Plex Mono (`.mono`
   for small labels). Body copy 1rem+, labels ≥ ~0.72rem. Longer field notes are set in Newsreader (`--ff-text`, pinned to
   opsz 16 with fontTools so the two files are ~84 KB) at a ~35rem measure, hyphenated in the post's language, with `h3`
-  subheads, pull quotes (`blockquote`, a rose « or “ hung at the left, `cite` in mono) and a pen-wave `hr`; a post over ~280 characters that opens with a paragraph gets a rose Instrument Serif drop cap (`.has-initial`, `initial-letter: 3`, float fallback).
+  subheads, pull quotes (`blockquote`, a rose « or “ hung at the left, `cite` in mono) and a pen-wave `hr`; a post over ~280 characters that opens with a paragraph gets a rose Svendsans drop cap (`.has-initial`, `initial-letter: 3`, float fallback).
 - Paper texture is `body::before` (feTurbulence + feDiffuseLighting data URI); a faint light drifts
   with scroll on `body::after`.
 - Everything decorative should look hand-drawn: pen strokes with the `#sketch-rough` wobble filter,

@@ -539,9 +539,13 @@
     // The City Hall clock shows the time in Oslo.
     const hourHand = land.querySelector('.hand--hour');
     const minHand = land.querySelector('.hand--min');
+    const miniHour = document.querySelector('.mini-hour');   // the little clock beside the time
+    const miniMin = document.querySelector('.mini-min');
     const turn = (el, deg) => el && el.setAttribute('transform', `translate(${el.dataset.pivot}) rotate(${deg.toFixed(1)})`);
     turn(hourHand, (hour % 12) * 30);
+    turn(miniHour, (hour % 12) * 30);
     turn(minHand, (hour % 1) * 360);
+    turn(miniMin, (hour % 1) * 360);
     // Real sunrise and sunset for today (the month table is only a fallback).
     const Astro = window.Astro;
     if (sunCache.mid !== mid) sunCache = { mid, times: Astro ? Astro.sunTimes(mid) : null };

@@ -41,7 +41,7 @@
     return '';
   };
 
-  /* ── A fresh note: a pulsing dot on "Field notes" in the nav (and on the phone's Menu button) ── */
+  /* ── A fresh note: a handwritten "new" after "Field notes" in the nav (and on the phone's Menu button) ── */
   const FRESH_DAYS = 14;
   const navNotes = document.querySelector('.top-links > a[href="notes/"]');
   if (navNotes) {
@@ -49,7 +49,7 @@
       const newest = posts && posts[0];
       if (!newest || Date.now() - new Date(newest.date) > FRESH_DAYS * 864e5) return;
       document.querySelectorAll('.top-links > a[href="notes/"], .menu-link[href="notes/"], .menu-btn').forEach((a) => a.classList.add('has-fresh'));
-    }).catch(() => { /* no dot */ });
+    }).catch(() => { /* no mark */ });
   }
 
   if (!book) return;

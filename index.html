@@ -51,10 +51,10 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Glenn Svendsen — Field notes" href="https://notes.glennsvendsen.com/feed.xml">
   <!-- Fonts are served from this site (no third-party requests). The serif sets the first impression. -->
-  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/svendsans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=14">
   <!-- Prerender "Day job" (/work/) as soon as someone shows intent (hover / touch), so it opens instantly. -->
   <script type="speculationrules">
   { "prerender": [{ "where": { "href_matches": "/work/*" }, "eagerness": "moderate" }] }
@@ -164,7 +164,7 @@
       <p class="hero-lede" data-i18n="hero.lede">Products by day,<br> side projects by night,<br> <em>outside whenever I can.</em></p>
       <p class="hero-meta mono">
         <span class="hero-place">Oslo, Norway</span>
-        <span class="hero-clock" hidden><button type="button" class="clock-btn" aria-expanded="false" aria-controls="timewarp" data-i18n-attr="title:tw.open" title="Scrub through the day"><time class="clock-time"></time></button> <span class="clock-sky"></span></span>
+        <span class="hero-clock" hidden><svg class="clock-face" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.6 1.7C6.4 .7 1.6 4.6 1.6 10.1c0 5 3.8 8.5 8.6 8.4 4.9-.1 8.3-3.9 8.2-8.7C18.300 5 14.700 1.500 9.300 1.900"/><path class="mini-hour" data-pivot="10 10.1" d="M0 0V-4"/><path class="mini-min" data-pivot="10 10.1" d="M0 0V-6"/></svg><button type="button" class="clock-btn" aria-expanded="false" aria-controls="timewarp" data-i18n-attr="title:tw.open" title="Scrub through the day"><time class="clock-time"></time></button> <span class="clock-sky"></span></span>
       </p>
       <div class="timewarp mono" id="timewarp" hidden>
         <label for="tw-range" data-i18n="tw.label">Scrub through the day</label>
@@ -978,6 +978,7 @@
       <p class="how-intro" data-i18n="how.intro">It looks simple. Under the paper, a few things are going on:</p>
       <ul class="how-list">
         <li data-i18n="how.1"><strong>Drawn on paper, then in code.</strong> I sketched Oslo by hand first. A script then draws the skyline stroke by stroke and wobbles it to look like pencil.</li>
+        <li data-i18n="how.8"><strong>A font of its own.</strong> The headings are set in Svendsans, a typeface made just for this site. It starts from my own hand, my signature and a freehand sketch, and was finished in code. <span class="how-type" aria-hidden="true">Aa Bb Gg Ææ Øø Åå</span><a href="fonts/svendsans.zip" download>Download the font</a> (zip, 92 KB)</li>
         <li data-i18n="how.2"><strong>The real sun and moon.</strong> Sunrise and sunset are calculated for Oslo, and the moon shows its true phase, tilt, height, rise and set. The clock on the City Hall tower shows the right time too 🙂</li>
         <li data-i18n="how.3"><strong>Live weather.</strong> Rain, snow, fog and cloud fall in the picture, snow piles up on the ridges, and the fjord freezes after a long cold spell. The real wind leans the smoke, the flag and the sailboat, and a fresh breeze raises white caps.</li>
         <li data-i18n="how.7"><strong>Light that follows Oslo.</strong> The page goes dark at sunset in Oslo and light again at sunrise, and the light on the paper changes with the sky: gold at golden hour, blue at blue hour, lamplight at night. If you pick a theme with the toggle, your choice wins.</li>
@@ -1000,9 +1001,9 @@
       <button type="button" class="how-close mono" popovertarget="how" popovertargetaction="hide" data-i18n="how.close">Close</button>
     </article>
   </div>
-  <script src="i18n.js?v=12" defer></script>
-  <script src="astro.js?v=12" defer></script>
-  <script src="main.js?v=12" defer></script>
-  <script src="notes.js?v=12" defer></script>
+  <script src="i18n.js?v=14" defer></script>
+  <script src="astro.js?v=14" defer></script>
+  <script src="main.js?v=14" defer></script>
+  <script src="notes.js?v=14" defer></script>
 </body>
 </html>
