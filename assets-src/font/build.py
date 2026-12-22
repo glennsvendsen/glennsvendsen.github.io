@@ -45,40 +45,82 @@ def split(strokes):
         if s.startswith('DOT'): yield s;continue
         for q in s.split('M ')[1:]: yield pre+'M '+q.strip()
 MISS=[]
+def mkpath(gs,m):
+    im=inv(m);S=100.;p=pathops.Path();pen=p.getPen();op=False
+    q=lambda pt:tuple(S*v for v in ap(im,pt))
+    for g in gs:
+        if g[0]=='M': pen.moveTo(q(g[1]));op=True
+        elif g[0]=='L': pen.lineTo(q(g[1]))
+        elif g[0]=='C': pen.curveTo(*map(q,g[1:]))
+        else: pen.closePath();op=False
+    if op: pen.endPath()
+    p.stroke(2*S,pathops.LineCap.BUTT_CAP,pathops.LineJoin.MITER_JOIN,14)
+    p.convertConicsToQuads(.1)
+    p=p.transform(m[0]/S,m[1]/S,m[2]/S,m[3]/S,0,0)
+    p.simplify(fix_winding=True,keep_starting_points=False)
+    return p
+def box(lo,hi):
+    p=pathops.Path();n=p.getPen();n.moveTo((-3000,lo));n.lineTo((3000,lo));n.lineTo((3000,hi));n.lineTo((-3000,hi));n.closePath();return p
+def finish(gs,m,ends):
+    """square, level ends: free ends are lengthened and then cut flat at the line they stand on"""
+    if gs[-1][0]=='Z': return mkpath(gs,m)
+    pts=[p for g in gs for p in g[1:]];ys=[p[1] for p in pts];V=math.hypot(m[1],m[3])
+    lo,hi=-9e3,9e3;gs=list(gs);im=inv(m)
+    if all(g[0] in 'ML' for g in gs): lo,hi=min(ys)-V,max(ys)+V
+    for which in (1,0):
+        if not ends[which]: continue
+        g=gs[-1] if which else gs[1]
+        e=gs[-1][-1] if which else gs[0][1]
+        o=(g[-2] if g[0]=='C' else gs[-2][-1]) if which else g[1]
+        d=(e[0]-o[0],e[1]-o[1]);u=ap(im,d);L=math.hypot(*u) or 1
+        steep=g[0]=='L' and abs(d[1])>.45*abs(d[0])
+        k=(3.2 if steep and (e[1]<=min(ys)+1 or e[1]>=max(ys)-1) else 1)/L
+        if k*L>1:
+            if e[1]<=min(ys)+1: lo=max(lo,e[1]-V)
+            else: hi=min(hi,e[1]+V)
+        n=(e[0]+d[0]*k,e[1]+d[1]*k)
+        if which: gs.append(('L',n))
+        else: gs=[('M',n),('L',e)]+gs[1:]
+    p=mkpath(gs,m)
+    if lo>-9e3 or hi<9e3: p=pathops.op(p,box(max(lo,-2900),min(hi,2900)),pathops.PathOp.INTERSECTION,fix_winding=True)
+    return p
 def draw(strokes,style,f0=lambda p:p):
-    out=pathops.Path();mids=[]
+    clip=[s for s in strokes if s.startswith('CLIP')];strokes=[s for s in strokes if not s.startswith('CLIP')]
+    out=pathops.Path();mids=[];items=[]
     for i,s in enumerate(split(strokes)):
         # a hair of offset per stroke: the boolean engine drops shapes whose ends coincide exactly
         f=lambda p,i=i:(lambda q:(q[0]+.137*i,q[1]+.093*i))(f0(p))
-        if not s.startswith('DOT'):
-            c=None
-            for g in segs(s.split(' ',1)[1] if s[0]=='@' else s):
-                if g[0]=='Z':continue
-                if g[0]=='L': mids.append(f(((c[0]+g[1][0])/2,(c[1]+g[1][1])/2)))
-                if g[0]=='C': mids.append(f(tuple((c[k]+3*g[1][k]+3*g[2][k]+g[3][k])/8 for k in(0,1))))
-                c=g[-1]
-        pn=None
         if s.startswith('DOT'):
             x,y,r=map(float,s.split()[1:]);x,y=f((x,y));p=pathops.Path();pen=p.getPen();k=r*.5523
             pen.moveTo((x+r,y));pen.curveTo((x+r,y+k),(x+k,y+r),(x,y+r));pen.curveTo((x-k,y+r),(x-r,y+k),(x-r,y));pen.curveTo((x-r,y-k),(x-k,y-r),(x,y-r));pen.curveTo((x+k,y-r),(x+r,y-k),(x+r,y));pen.closePath()
+            items.append((None,p));continue
+        pn=None
+        if s[0]=='@': pn,s=s[1:].split(' ',1)
+        gs=[(g[0],)+tuple(map(f,g[1:])) for g in segs(s)];m=nib(style,pn);c=None
+        for g in gs:
+            if g[0]=='L': mids.append(((c[0]+g[1][0])/2,(c[1]+g[1][1])/2))
+            if g[0]=='C': mids.append(tuple((c[k]+3*g[1][k]+3*g[2][k]+g[3][k])/8 for k in(0,1)))
+            if g[0]!='Z': c=g[-1]
+        items.append((gs,m))
+    full=[p if gs is None else finish(gs,p,(1,1)) for gs,p in items]
+    EN=lambda gs:(gs[0][1],gs[-1][-1])
+    for i,(gs,m) in enumerate(items):
+        if gs is None: p=m
+        elif gs[-1][0]=='Z': p=full[i]
         else:
-            if s[0]=='@': pn,s=s[1:].split(' ',1)
-            m=nib(style,pn);im=inv(m);S=100.   # scale up while stroking for precision
-            p=pathops.Path();pen=p.getPen();op=False
-            q=lambda pt:tuple(S*v for v in ap(im,f(pt)))
-            for g in segs(s):
-                if g[0]=='M':
-                    if op: pen.endPath()
-                    pen.moveTo(q(g[1]));op=True
-                elif g[0]=='L': pen.lineTo(q(g[1]))
-                elif g[0]=='C': pen.curveTo(*map(q,g[1:]))
-                else: pen.closePath();op=False
-            if op: pen.endPath()
-            p.stroke(2*S,pathops.LineCap.ROUND_CAP,pathops.LineJoin.ROUND_JOIN,4)
-            p.convertConicsToQuads(.05*S*.02)
-            p=p.transform(m[0]/S,m[1]/S,m[2]/S,m[3]/S,0,0)
-        p.simplify(fix_winding=True,keep_starting_points=False)
+            free=[]
+            for w,e in enumerate(EN(gs)):
+                hid=False;g=gs[-1] if w else gs[1];o=gs[-2][-1] if w else g[1]
+                if clip and i<2 and all(x[0] in 'ML' for x in gs): free.append(True);continue
+                if g[0]=='L' and abs(e[0]-o[0])<.2*abs(e[1]-o[1]): free.append(True);continue   # stems always run full height
+                for j,(g2,_) in enumerate(items):
+                    if j==i or g2 is None: continue
+                    if g2[-1][0]!='Z' and j>i and any(math.dist(e,x)<14 for x in EN(g2)): continue
+                    if all(inside(full[j],(e[0]+a,e[1]+b)) for a,b in((8,.01),(-8,.01),(.01,8),(.01,-8))): hid=True
+                free.append(not hid)
+            p=finish(gs,m,free)
         out=pathops.op(out,p,pathops.PathOp.UNION,fix_winding=True)
+    if clip: out=pathops.op(out,box(*map(float,clip[0].split()[1:])),pathops.PathOp.INTERSECTION,fix_winding=True)
     out.simplify(fix_winding=True)
     MISS.extend((strokes[0][:40],m) for m in mids if not inside(out,m))
     return out
@@ -165,7 +207,7 @@ def build(style,family='Svendsans'):
     fb.setupHorizontalMetrics({n:(adv[n],fb.font['glyf'][n].xMin if hasattr(fb.font['glyf'][n],'xMin') else 0) for n in order})
     fb.setupHorizontalHeader(ascent=990,descent=-310)
     sn='Italic' if it else 'Regular'
-    fb.setupNameTable(dict(familyName=family,styleName=sn,uniqueFontIdentifier=f'1.0;{family} {sn}',fullName=f'{family} {sn}',psName=family.replace(' ','')+'-'+sn,version='Version 2.000',copyright='Copyright 2026 Glenn Svendsen',licenseDescription='This Font Software is licensed under the SIL Open Font License, Version 1.1.',licenseInfoURL='https://openfontlicense.org',vendorURL='https://www.glennsvendsen.com'))
+    fb.setupNameTable(dict(familyName=family,styleName=sn,uniqueFontIdentifier=f'1.0;{family} {sn}',fullName=f'{family} {sn}',psName=family.replace(' ','')+'-'+sn,version='Version 3.000',copyright='Copyright 2026 Glenn Svendsen',licenseDescription='This Font Software is licensed under the SIL Open Font License, Version 1.1.',licenseInfoURL='https://openfontlicense.org',vendorURL='https://www.glennsvendsen.com'))
     fb.setupOS2(version=4,sTypoAscender=990,sTypoDescender=-310,sTypoLineGap=0,usWinAscent=1000,usWinDescent=310,sxHeight=500,sCapHeight=710,usWeightClass=400,fsSelection=(1 if it else 64)|128,achVendID='GLSV')
     fb.setupPost(italicAngle=-10 if it else 0);fb.font['head'].macStyle=2 if it else 0
     addOpenTypeFeaturesFromString(fb.font,'languagesystem DFLT dflt; languagesystem latn dflt; feature kern {\n'+'\n'.join(k)+'\n} kern; feature ss01 { sub a by a.ss01; sub aring by aring.ss01; sub aacute by aacute.ss01; sub adieresis by adieresis.ss01; } ss01;')
