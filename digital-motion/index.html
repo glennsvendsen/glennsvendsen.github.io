@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6p13ug9Y/2TWPZMF0aIT0xv2TqxNkp62hhuZFDN2uAM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Digital Motion BBS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Gutterommet i 1996: ring opp Digital Motion BBS.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#030408">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.glennsvendsen.com/digital-motion/">
+<meta property="og:title" content="Digital Motion BBS">
+<meta property="og:description" content="A bedroom in Oslo, 1996. Sit down at the CRT and dial in to Digital Motion BBS.">
+<meta property="og:image" content="https://www.glennsvendsen.com/digital-motion/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark teenage bedroom with a glowing CRT monitor on the desk">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:VT323;src:url(fonts/vt323-latin-400-normal.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--ink:#f1e9d8;--dim:#b9b2a6;--warm:#ffb566}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#030408;color:var(--ink);overflow:hidden;font:21px/1.25 VT323,ui-monospace,Menlo,monospace}
+#stage,#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+button{font:inherit;color:var(--ink);background:rgba(10,11,18,.66);border:1px solid rgba(241,233,216,.24);border-radius:3px;min-height:44px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+button:hover{background:rgba(48,44,50,.86);border-color:rgba(255,181,102,.7)}
+button:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+.ui{position:fixed;z-index:2;transition:opacity .7s}
+#title{left:max(28px,3vw);bottom:max(28px,3.4vw);max-width:min(430px,calc(100vw - 40px));text-shadow:0 1px 14px #000,0 0 3px #000}
+h1{font-size:clamp(44px,5vw,64px);font-weight:400;line-height:.95;margin:0 0 6px}
+#title p{margin:0 0 16px;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#sit{background:var(--warm);color:#1b1008;border-color:var(--warm)}#sit:hover{background:#ffc98d}
+#top{top:16px;right:16px}
+#back{top:16px;left:16px}
+#keys{left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#keys button{padding:4px 12px}
+#card{left:50%;bottom:28px;transform:translateX(-50%);width:min(500px,calc(100vw - 32px));background:rgba(9,10,16,.86);border:1px solid rgba(241,233,216,.2);border-radius:4px;padding:16px 18px}
+#card h2{margin:0 0 4px;font-size:28px;font-weight:400;color:var(--warm)}#card p{margin:0 0 12px}
+#tip{left:0;top:0;pointer-events:none;background:rgba(9,10,16,.86);padding:3px 10px;border-radius:3px;transition:none}
+#back,#keys,#title,#top{opacity:0;pointer-events:none;visibility:hidden}
+.ready #title,.ready #top,.at-screen #back,.at-screen #keys,.at-screen #top{opacity:1;pointer-events:auto;visibility:visible}
+.at-screen #title,body:has(#card:not([hidden])) #title{opacity:0!important;pointer-events:none;visibility:hidden}
+[hidden]{display:none!important}
+#load{position:fixed;inset:0;z-index:3;background:#030408;display:grid;place-content:center;text-align:center;transition:opacity 1.1s}
+#load.gone{opacity:0;pointer-events:none}#load b{font-weight:400;font-size:44px;display:block}
+.flat #stage{display:grid;place-items:center;padding:70px 12px 120px}.flat #gl{display:none}.flat canvas{max-width:100%;max-height:100%;aspect-ratio:4/3}
+@media(max-width:600px){#title{left:20px;bottom:24px}#keys button{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="stage"><canvas id="gl" role="img" aria-label="Et mørkt gutterom i 1996 med en lysende dataskjerm på pulten"></canvas></div>
+<div id="load"><b>Digital Motion</b><span id="wait">Tenner lampa …</span></div>
+<section id="title" class="ui">
+<h1>Digital Motion</h1>
+<p id="lede">Gutterommet, 1996. Herfra gikk det en BBS, noen ansier og et par låter ut i verden.</p>
+<div class="row"><button id="sit">Sett deg ved maskinen</button><button id="music" aria-pressed="false">Spill «eternal»</button></div>
+</section>
+<button id="back" class="ui">Reis deg</button>
+<div id="top" class="ui"><button id="lang" lang="en">English</button> <button id="mute" aria-pressed="true">Lyd på</button></div>
+<div id="keys" class="ui" role="group" aria-label="Taster"></div>
+<aside id="card" class="ui" hidden aria-live="polite"><h2 id="ct"></h2><p id="cp"></p><button id="close">Tilbake</button></aside>
+<div id="tip" class="ui" hidden></div>
+<noscript>Denne siden trenger JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -22,6 +22,9 @@
       en: 'null. Not even undefined. Just null.', nb: 'null. Ikke engang undefined. Bare null.' },
     { svg: '<text class="lost-code" x="0" y="24">$(…)</text>',
       en: 'A jQuery plugin from 2012. Throwing it back.', nb: 'En jQuery-plugin fra 2012. Kaster den tilbake.' },
+    // Still online: the modem (and the quiet word in its line) is the only way in to /digital-motion/.
+    { svg: '<a href="/digital-motion/" tabindex="-1"><path class="lost-fill" d="M-21 14 L-16 7 L16 7 L21 14 L21 27 L-21 27 Z"/><path d="M-21 14 L-16 7 L16 7 L21 14 L21 27 L-21 27 Z M-21 14 L21 14 M0 0 L0 7 M-16 27 L-16 30 M16 27 L16 30"/><text class="lost-label" x="7" y="23">14.4k</text><circle class="lost-led" cx="-14" cy="21" r="1.7"/><circle class="lost-dot" cx="-8.5" cy="21" r="1.1"/></a>',
+      en: 'A 14.4k modem. The <a class="lost-quiet" href="/digital-motion/">light</a> is still blinking.', nb: 'Et 14.4k-modem. <a class="lost-quiet" href="/digital-motion/">Lampa</a> blinker fortsatt.' },
   ];
   const FOUND = {
     svg: '<path class="lost-fill" d="M-20 16 L20 16 L13 28 L-13 28 Z"/><path d="M-20 16 L20 16 L13 28 L-13 28 Z M-11 16 L0 0 L11 16 M-4 20 L5 20"/>',
