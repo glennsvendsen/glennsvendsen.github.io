@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from '../vendor/addons/geometries/RoundedBoxGeometry.js';
 import {toCreasedNormals} from '../vendor/addons/utils/BufferGeometryUtils.js';
-import {dosText} from './term.js';import {POSTERS} from './posters.js';import {buildDJ} from './dj.js';import {buildOslo} from './oslo.js';
+import {dosText} from './term.js';import {POSTERS} from './posters.js';import {buildDJ} from './dj.js';import {buildOslo} from './oslo.js';import {buildCube} from './cube.js';
 
 let seed=1996;const rnd=(a=1,b)=>{seed=(seed*16807)%2147483647;const r=seed/2147483647;return b===undefined?r*a:a+r*(b-a)};
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -233,8 +233,8 @@ export function buildRoom(term,{mobile}={}){
   // kassetter + CD-er
   for(let i=0;i<9;i++)box(.108,.0165,.068,mat([0x2b2d35,0xc9c4b4,0x7a2430,0x274a7c][i%4],.35),.36+rnd(-.004,.004),.0205+i*.017,.02,{to:g,r:[0,rnd(-.06,.06),0],rad:.002});
   for(let i=0;i<13;i++)box(.0102,.125,.142,mat(['#d8d6d0','#17181c','#8a2a36','#2a5a8e','#d2a63a','#386848'][rnd(6)|0],.3),.445+i*.0109,.075,.0,{to:g});
-  // rubiks kube
-  const q=new THREE.Group();q.position.set(.655,.041,.045);q.rotation.y=.6;g.add(q);const rc=[0xc41e3a,0xf2f2ee,0x0051ba,0xffd500,0x009e60,0xff5800];box(.056,.056,.056,black,0,0,0,{to:q,rad:.003});const sg=new RoundedBoxGeometry(.0168,.0168,.0012,2,.0005);for(let f=0;f<5;f++)for(let i=0;i<9;i++){const h=new THREE.Group();h.rotation.set(f===4?-Math.PI/2:0,f<4?f*Math.PI/2:0,0);q.add(h);add(sg,mat(rc[rnd(6)|0],.35),(i%3-1)*.0182,((i/3|0)-1)*.0182,.0283,{to:h,cast:false})}}
+  // rubiks kube (rnd-kallene holder resten av rommet likt)
+  for(let i=0;i<45;i++)rnd(6);const q=group(1.175,y+.0402,ZB+.17,0,'kube');R.cube=buildCube({g:q,hold:V(1.1,1.68,-.42),aoBlob:ao(1.175,y+.0127,ZB+.17,.1,.1,.6)})}
 
  // ---------- plakater
  buildOslo({group,add,box,cyl,ao,canvas,tex,mat,tube,chrome,W,ZB});
