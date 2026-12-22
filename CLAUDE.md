@@ -57,7 +57,7 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
 - `signature.svg` — Glenn's signature: filled outline (`fill-rule="evenodd"`) + the pen strokes (`#pen`)
 - `og-image.png` (1200×630) — regenerate with `python3 assets-src/make_og.py` (reads the signature and
   the skyline, so run it after changing either)
-- `favicon.svg` (adapts to dark mode), `apple-touch-icon.png`, `profile.jpg` (keep < ~200 KB)
+- `favicon.svg` (a G in the Svendsans pen line, its bar a rose horizon; adapts to dark mode; linked with `?v=` like the CSS, as is the touch icon), `apple-touch-icon.png`, `profile.jpg` (keep < ~200 KB)
 - `assets-src/` — sources and generators, not used by the page:
   - `signature.jpg` (original scan), `trace_signature.py` (outline + pen strokes from the scan)
   - `make_skyline.py` — generates the hero's Oslo panorama into `index.html` between
