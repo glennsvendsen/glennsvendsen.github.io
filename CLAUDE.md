@@ -37,6 +37,11 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
   VGA look, not "quiet paper"; shares only `/fonts/` and `localStorage.lang`. English is the HTML, Norwegian sits in `data-no*` attributes. The `.dmg` lies in the
   folder: for a new version, replace it and update both links, the version line (EN and NO) and the sitemap date. `art.js` and the pictures were made with the app;
   only its own letterings and FIGlet fonts are shown, never the TheDraw fonts (no licence). Bump `?v=` when its CSS or JS changes.
+- `font-sheriff/` — download page for Font Sheriff, Glenn's font maker for the Mac. Self-contained (`page.css`, `page.js`), its own gold, red and night look,
+  not "quiet paper"; shares only `localStorage.lang`. English is the HTML, Norwegian sits in `data-no*` attributes. All its fonts are exports from the app: three families
+  in nine weights behind the headline's slider (`fonts/DeputySans|TypeTown|LassoScript-*`), and `fonts/wall-*` for the poster, cut down to the letters the poster uses
+  (changing its words means new files, and new `cqw` sizes, which are 100 / the line's ink width in em). The `.dmg` comes from `scripts/release.sh` in `~/Projects/Font-creator`: for a new
+  version, replace it and update both links, the version line (EN and NO), the `#news` text (the app links to it) and the sitemap date. Never commit an `-unchecked` image: Apple has not checked it.
 - `privacy/` — the privacy page (GDPR notice), linked from both footers and the form. Same layout as `/work/`
   (`.case` rows + `.policy-text`), keys `p.*`. **Update it whenever the site starts sending data somewhere new**
   (a new service, a new stored key, a change to the form).
@@ -77,6 +82,8 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
     the strip with Pillow (the ~32 MB FBX source is kept out of the repo)
   - `make_phosphor_clip.mjs` — renders the Phosphor Draw card (`clips/phosphordraw.mp4` and `phosphordraw-cover.jpg`) from the logo, font and
     pictures in `phosphor-draw/` (Node and ffmpeg)
+  - `make_fontsheriff_pictures.mjs` — renders the Font Sheriff card (`clips/fontsheriff.mp4`, `fontsheriff-cover.jpg`), its `og-image.png` and the installer
+    background, with fonts made by `../Font-creator` (Node, ffmpeg, Chrome)
   - `make_clips.py` — renders `clips/*.mp4`, the short silent loops that play on the project cards
     (sources are in `~/Projects`; re-run only when a clip should change)
 

@@ -1,0 +1,149 @@
+/* Font Sheriff: gold, sundown red and night, the colours of the app's star. Every font here was made with the app. */
+@font-face { font-family: 'Deputy Sans'; src: url(fonts/DeputySans-Thin.woff2) format('woff2'); font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Deputy Sans'; src: url(fonts/DeputySans-ExtraLight.woff2) format('woff2'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Deputy Sans'; src: url(fonts/DeputySans-Light.woff2) format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Deputy Sans'; src: url(fonts/DeputySans-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Deputy Sans'; src: url(fonts/DeputySans-Medium.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Deputy Sans'; src: url(fonts/DeputySans-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Deputy Sans'; src: url(fonts/DeputySans-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Deputy Sans'; src: url(fonts/DeputySans-ExtraBold.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Deputy Sans'; src: url(fonts/DeputySans-Black.woff2) format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Type Town'; src: url(fonts/TypeTown-Thin.woff2) format('woff2'); font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Type Town'; src: url(fonts/TypeTown-ExtraLight.woff2) format('woff2'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Type Town'; src: url(fonts/TypeTown-Light.woff2) format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Type Town'; src: url(fonts/TypeTown-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Type Town'; src: url(fonts/TypeTown-Medium.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Type Town'; src: url(fonts/TypeTown-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Type Town'; src: url(fonts/TypeTown-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Type Town'; src: url(fonts/TypeTown-ExtraBold.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Type Town'; src: url(fonts/TypeTown-Black.woff2) format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Lasso Script'; src: url(fonts/LassoScript-Thin.woff2) format('woff2'); font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Lasso Script'; src: url(fonts/LassoScript-ExtraLight.woff2) format('woff2'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Lasso Script'; src: url(fonts/LassoScript-Light.woff2) format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Lasso Script'; src: url(fonts/LassoScript-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lasso Script'; src: url(fonts/LassoScript-Medium.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Lasso Script'; src: url(fonts/LassoScript-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Lasso Script'; src: url(fonts/LassoScript-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Lasso Script'; src: url(fonts/LassoScript-ExtraBold.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Lasso Script'; src: url(fonts/LassoScript-Black.woff2) format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Wall condensed'; src: url(fonts/wall-condensed.woff2) format('woff2'); }
+@font-face { font-family: 'Wall copper'; src: url(fonts/wall-copper.woff2) format('woff2'); }
+@font-face { font-family: 'Wall high'; src: url(fonts/wall-high.woff2) format('woff2'); }
+@font-face { font-family: 'Wall rounded'; src: url(fonts/wall-rounded.woff2) format('woff2'); }
+@font-face { font-family: 'Wall italic'; src: url(fonts/wall-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Wall wide'; src: url(fonts/wall-wide.woff2) format('woff2'); }
+@font-face { font-family: 'Wall school'; src: url(fonts/wall-school.woff2) format('woff2'); }
+@font-face { font-family: 'Wall news'; src: url(fonts/wall-news.woff2) format('woff2'); }
+@font-face { font-family: 'Wall light'; src: url(fonts/wall-light.woff2) format('woff2'); }
+:root { --gold: #f7b731; --ink: #14171f; --red: #f4573a; --pale: #ffe7ad; --line: #3a4050; }
+* { box-sizing: border-box; }
+html { background: var(--gold); scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); font: 400 1.125rem/1.55 'Deputy Sans', system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.night :focus-visible { outline-color: var(--gold); }
+.in, .top { width: min(1180px, 100% - 3rem); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.top { display: flex; align-items: center; gap: 1.5rem; min-height: 5rem; }
+.brand { display: flex; align-items: center; gap: .6rem; margin: 0 auto 0 -.35rem; font: 900 1.5rem/1 'Type Town', serif; }
+.home { text-decoration: none; padding: .6rem 0; font-weight: 500; }
+.home:hover { text-decoration: underline; }
+#lang { font: 500 1rem/1 'Deputy Sans', sans-serif; color: inherit; background: none; border: 2px solid var(--ink); min-height: 44px; padding: 0 1rem; cursor: pointer; }
+#lang:hover { background: var(--ink); color: var(--gold); }
+
+h1, h2, h3 { font-family: 'Type Town', Rockwell, serif; font-weight: 900; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 5.4vw, 4.25rem); line-height: 1.02; max-width: 17ch; }
+h3 { font-size: 1.375rem; line-height: 1.2; }
+section p { max-width: 60ch; margin: 1.25rem 0 0; text-wrap: pretty; }
+
+.hero { padding: 1rem 0 clamp(4rem, 9vw, 7rem); }
+/* Room for three lines in every style, so the controls stay put. */
+.stage { min-height: 3.12em; font-size: clamp(3.1rem, 10.4vw, 8.6rem); display: flex; align-items: flex-end; }
+h1 { font-size: 1em; line-height: 1.04; min-width: 0; overflow-wrap: anywhere; }
+h1.sans { font-family: 'Deputy Sans', sans-serif; font-size: .9em; }
+h1.slab { font-family: 'Type Town', Rockwell, serif; }
+h1.script { font-family: 'Lasso Script', cursive; font-size: 1.04em; line-height: 1.02; }
+.w100 { font-weight: 100; } .w200 { font-weight: 200; } .w300 { font-weight: 300; } .w400 { font-weight: 400; } .w500 { font-weight: 500; } .w600 { font-weight: 600; } .w700 { font-weight: 700; } .w800 { font-weight: 800; } .w900 { font-weight: 900; }
+
+.panel { display: grid; grid-template-columns: auto 1fr 1fr; gap: 1.5rem 2.5rem; align-items: center; margin-top: clamp(1.75rem, 4vw, 3rem); padding: 1rem 0; border-block: 3px solid var(--ink); }
+.panel[hidden] { display: none; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; }
+fieldset label { cursor: pointer; }
+fieldset input { position: absolute; opacity: 0; }
+fieldset span { display: grid; place-items: center; min-height: 44px; padding: 0 1.1rem; font-weight: 600; }
+fieldset span:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+fieldset :checked + span { background: var(--ink); color: var(--gold); text-decoration: none; }
+fieldset :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.weight, .words { display: flex; align-items: center; gap: .9rem; font-weight: 600; white-space: nowrap; }
+.weight output { min-width: 3ch; font-weight: 400; }
+input[type=range] { appearance: none; flex: 1; min-width: 0; height: 44px; margin: 0; background: linear-gradient(var(--ink) 0 0) center / 100% 3px no-repeat; cursor: ew-resize; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 7px solid var(--red); box-shadow: 0 0 0 3px var(--ink); }
+input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 7px solid var(--red); box-shadow: 0 0 0 3px var(--ink); }
+input[type=text] { flex: 1; min-width: 0; font: 400 1.125rem 'Deputy Sans', sans-serif; color: var(--ink); height: 44px; padding: 0 .75rem; background: var(--pale); border: 0; border-radius: 0; }
+input::placeholder { color: #5c4a1c; }
+
+.pitch { display: grid; grid-template-columns: 1fr auto; gap: 2rem 4rem; align-items: start; margin-top: clamp(1.75rem, 4vw, 3rem); }
+.pitch .lead { margin: 0; font-size: 1.3125rem; line-height: 1.5; }
+.download { display: inline-block; font: 900 1.5rem/1 'Type Town', serif; color: var(--gold); background: var(--ink); padding: 1.15rem 1.6rem 1.2rem; text-decoration: none; }
+.download:hover { background: var(--red); color: var(--ink); }
+.meta { max-width: 19rem; margin-top: .9rem; font-size: 1rem; line-height: 1.45; }
+
+.night { background: var(--ink); color: #dfe2ea; padding-block: clamp(4.5rem, 10vw, 8rem); }
+.night h2 { color: var(--gold); }
+.night h2.second { margin-top: clamp(4.5rem, 10vw, 8rem); }
+.shot { width: 100%; margin-top: clamp(2rem, 5vw, 3.5rem); border-radius: 2.2% / 3.3%; box-shadow: 0 0 0 1px #434a5b; }
+.files { margin: 2rem 0 0; }
+.files div { display: grid; grid-template-columns: 11rem 1fr; align-items: baseline; padding: 1.1rem 0; border-top: 2px solid var(--line); }
+.files dt { font: 900 2rem/1 'Type Town', serif; color: var(--gold); }
+.files dd { margin: 0; max-width: 60ch; }
+
+.sundown { background: var(--red); padding-block: clamp(4rem, 9vw, 7rem); }
+.sundown h2 { margin-top: clamp(3rem, 7vw, 5rem); }
+.sundown p { font-weight: 500; }
+/* Every line is scaled to fill the poster's width, like a woodcut broadside. Sizes measured from the fonts. */
+.poster { container-type: inline-size; max-width: 860px; margin-inline: auto; display: flex; flex-direction: column; gap: clamp(.7rem, 2.6vw, 1.75rem); }
+.poster span { display: block; white-space: nowrap; line-height: 1; font-feature-settings: 'calt'; }
+
+.morning { background: var(--gold); padding-block: clamp(4.5rem, 10vw, 8rem); }
+.morning .download { margin-top: 1.75rem; }
+.small { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 4rem; margin-top: clamp(3rem, 7vw, 5rem); padding-top: 2.25rem; border-top: 3px solid var(--ink); }
+.small p { margin-top: .5rem; }
+#news { scroll-margin-top: 2rem; }
+footer { background: var(--ink); color: #dfe2ea; padding: 2rem 0 2.5rem; font-size: 1rem; }
+footer .in { display: flex; align-items: center; gap: 1.25rem; }
+footer p { margin: 0; }
+footer :focus-visible { outline-color: var(--gold); }
+
+@media (max-width: 900px) {
+  .panel { grid-template-columns: 1fr 1fr; }
+  fieldset { grid-column: 1 / -1; }
+  .pitch { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .top { gap: 1rem; }
+  .home { font-size: 0; padding: .6rem; }
+  .home::before { content: '←'; font-size: 1.5rem; line-height: 1; }
+  .brand { font-size: 1.25rem; }
+  .in, .top { width: calc(100% - 2.25rem); }
+  .stage { min-height: 4.16em; font-size: clamp(2.9rem, 15.5vw, 4.6rem); }
+  .panel { grid-template-columns: 1fr; gap: .9rem; }
+  fieldset label { flex: 1; }
+  .words { flex-wrap: nowrap; }
+  .download { display: block; text-align: center; }
+  .meta { max-width: none; }
+  .files div { grid-template-columns: 1fr; gap: .5rem; }
+  .small { grid-template-columns: 1fr; }
+  .shot { border-radius: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.poster .condensed { font-family: 'Wall condensed'; font-size: 26.06cqw; margin: -0.150em 0 -0.150em -0.010em; }
+.poster .copper { font-family: 'Wall copper'; font-size: 19.92cqw; margin: -0.105em 0 0.135em 0.143em; }
+.poster .high { font-family: 'Wall high'; font-size: 18.23cqw; margin: -0.110em 0 0.066em -0.050em; }
+.poster .rounded { font-family: 'Wall rounded'; font-size: 14.62cqw; margin: -0.110em 0 0.055em -0.045em; }
+.poster .italic { font-family: 'Wall italic'; font-size: 12.36cqw; margin: -0.090em 0 0.066em -0.041em; }
+.poster .wide { font-family: 'Wall wide'; font-size: 18.03cqw; margin: -0.150em 0 -0.150em -0.092em; }
+.poster .school { font-family: 'Wall school'; font-size: 17.38cqw; margin: -0.120em 0 0.120em 0.039em; }
+.poster .news { font-family: 'Wall news'; font-size: 16.43cqw; margin: -0.048em 0 -0.139em -0.044em; }
+.poster .light { font-family: 'Wall light'; font-size: 10.35cqw; margin: -0.106em 0 0.055em -0.088em; }

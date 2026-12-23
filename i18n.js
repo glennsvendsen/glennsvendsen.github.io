@@ -85,6 +85,7 @@ window.I18N = {
     'card.8': 'Et borgforsvarsspill: skyt piler i en bue, kjøp oppgraderinger mellom bølgene og hold muren mens natten faller på.',
     'card.9': 'En levende skrivebordsbakgrunn for Mac som gir liv til dine egne bilder, som et feiende fyrlys, dansende nordlys eller snøstorm over vidda. Den er lett på CPU og batteri og pauser seg selv når programmer dekker skrivebordet.',
     'card.10': 'Et tegneprogram for ANSI- og ASCII-kunst i ånden fra 90-tallets BBS-er, med logoverktøy og en funksjon som gjør bilder om til tekst.',
+    'card.11': 'Lag dine egne fonter: velg en sans, serif eller script, form hele alfabetet med noen få glidebrytere, og finpuss hver bokstav for hånd.',
     'status.appstore': 'App Store',
     'status.browser': 'Spill i nettleseren',
     'status.mac': 'Mac-app',

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Font Sheriff: make your own fonts on the Mac</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free Mac app for making your own fonts. Start with a sans, serif or script, shape the whole alphabet with sliders, and export for your Mac or website.">
+<meta name="theme-color" content="#f7b731">
+<link rel="canonical" href="https://www.glennsvendsen.com/font-sheriff/">
+<link rel="icon" href="icon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.glennsvendsen.com/font-sheriff/">
+<meta property="og:title" content="Font Sheriff">
+<meta property="og:description" content="A free Mac app for making your own fonts.">
+<meta property="og:image" content="https://www.glennsvendsen.com/font-sheriff/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="There’s a new sheriff in Type Town, in heavy slab letters on gold beside a sheriff’s star">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/TypeTown-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css?v=1">
+<script type="module" src="page.js?v=1"></script>
+</head>
+<body>
+<header class="top">
+  <p class="brand"><img src="icon.png" width="60" height="60" alt="">Font Sheriff</p>
+  <a href="/" class="home">glennsvendsen.com</a>
+  <button type="button" id="lang" lang="nb" aria-label="Bytt til norsk" hidden>Norsk</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="in">
+      <div class="stage"><h1 id="headline" class="slab w900" data-no="Det har kommet en ny sheriff til byen.">There’s a new sheriff in Type Town.</h1></div>
+      <form class="panel" id="panel" hidden>
+        <fieldset>
+          <legend class="sr" data-no="Stil">Style</legend>
+          <label><input type="radio" name="kind" value="sans"><span>Sans</span></label>
+          <label><input type="radio" name="kind" value="slab" checked><span>Serif</span></label>
+          <label><input type="radio" name="kind" value="script"><span>Script</span></label>
+        </fieldset>
+        <label class="weight"><span data-no="Tykkelse">Weight</span><input type="range" id="weight" min="100" max="900" step="100" value="900"><output id="grams" for="weight">900</output></label>
+        <label class="words"><span data-no="Dine ord">Your words</span><input type="text" id="words" maxlength="40" autocomplete="off" placeholder="Type something" data-no-placeholder="Skriv noe"></label>
+      </form>
+      <div class="pitch">
+        <p class="lead" data-no="Font Sheriff er et gratis program for å lage dine egne fonter på Mac. Velg en stil, form hele alfabetet med noen få glidebrytere, og finpuss hver bokstav for hånd. Overskriften over er satt med ekte fonter fra programmet, så bare dra i den.">Font Sheriff is a free app for making your own fonts on the Mac. Pick a style, shape the whole alphabet with a few sliders, and perfect any letter by hand. The headline above is set in real fonts from the app, so go ahead and pull it around.</p>
+        <div>
+          <a class="download" href="FontSheriff-0.9.dmg" download data-no="Last ned til Mac">Download for Mac</a>
+          <p class="meta" data-no="Gratis. Versjon 0.9, 2,3 MB. macOS 15 eller nyere på Mac med Apple-chip.">Free. Version 0.9, 2.3 MB. macOS 15 or later on a Mac with Apple silicon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="in">
+      <h2 data-no="Dra i én bryter, så følger hele alfabetet med">Pull one slider and the whole alphabet falls in line</h2>
+      <p data-no="Tykkelse, bredde, kontrast, seriffer, helning og penn. Aksentene, mellomrommene og kerningen ordner seg selv, for over 200 tegn som dekker de vesteuropeiske språkene.">Weight, width, contrast, serifs, slant and pen. Accents, spacing and kerning take care of themselves, across more than 200 characters that cover the languages of Western Europe.</p>
+      <img class="shot" src="img/letters.jpg" width="1830" height="1200" loading="lazy" decoding="async" alt="The app: sliders on the left, a grid of heavy slab letters in the middle and a large view of the letter a on the right" data-no-alt="Programmet: glidebrytere til venstre, et rutenett med kraftige bokstaver i midten og bokstaven a i stort til høyre">
+    </div>
+  </section>
+
+  <section class="sundown">
+    <div class="in">
+      <div class="poster" lang="en" role="img" aria-label="A wanted poster in nine different fonts: Wanted, for crimes against typography, wobbly curves and runaway spacing. Reward, a balloon full of jelly. Dead or Arial. By order of the sheriff." data-no-label="En etterlysningsplakat på engelsk, satt i ni forskjellige fonter.">
+        <span class="condensed">WANTED</span><span class="copper">for crimes against</span><span class="high">Typography</span><span class="rounded">wobbly curves</span><span class="italic">&amp; runaway spacing</span><span class="wide">REWARD</span><span class="school">a balloon full of jelly</span><span class="news">Dead or Arial</span><span class="light">by order of the sheriff</span>
+      </div>
+      <h2 data-no="Tjue steder å starte">Twenty places to start</h2>
+      <p data-no="Ni av dem henger på plakaten. Script-stilen er sammenhengende håndskrift: bokstavene henger sammen av seg selv, og like bokstaver etter hverandre varierer litt, som de to l-ene i «balloon».">Nine of them made the poster. Script is joined handwriting: the letters connect by themselves, and doubles vary a little, like the two l’s in “balloon”.</p>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="in">
+      <h2 data-no="Ta en bokstav til side for et ord">Take any letter aside for a word</h2>
+      <p data-no="Åpne den i kurveredigeringen og flytt på punktene. Endringene blir med når du drar i glidebryterne igjen. Du kan også tegne en bokstav helt fra bunnen av, eller hente inn en SVG.">Open it in the curve editor and move its points. Your changes stay on when you go back to the sliders. You can also draw a letter from nothing, or bring in an SVG.</p>
+      <img class="shot" src="img/edit.jpg" width="1830" height="1200" loading="lazy" decoding="async" alt="The curve editor with the letter g, its outline points showing, and the word it is tested in below" data-no-alt="Kurveredigeringen med bokstaven g og punktene i omrisset, og prøveordet den vises i under">
+      <h2 class="second" data-no="Ferdige filer, klare til bruk">Files that are ready to work</h2>
+      <dl class="files">
+        <div><dt>.otf</dt><dd data-no="Installeres på Mac-en og brukes i programmene dine. Én stil, eller en familie med opptil ni tykkelser og kursiv.">Install it on your Mac and use it in your apps. One style, or a family with up to nine weights and italics.</dd></div>
+        <div><dt>.woff2</dt><dd data-no="Til nettsider, med ferdig stilark og en prøveside.">For websites, with a stylesheet and a sample page.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="morning">
+    <div class="in">
+      <h2 data-no="Lag en font i dag">Make a font today</h2>
+      <p data-no="Åpne filen du laster ned, dra Font Sheriff til Programmer, og start den derfra.">Open the file you download, drag Font Sheriff to Applications and start it from there.</p>
+      <a class="download" href="FontSheriff-0.9.dmg" download data-no="Last ned til Mac">Download for Mac</a>
+      <div class="small">
+        <div>
+          <h3 data-no="Fontene er dine">The fonts are yours</h3>
+          <p data-no="Bruk dem, del dem eller selg dem. Font Sheriff er gratis, også til kommersielt arbeid. Du kan dele nedlastingen videre slik den er, men ikke selge eller endre programmet. Det leveres som det er, uten garanti.">Use them, share them or sell them. Font Sheriff is free, for commercial work too. You may pass on the download as it is, but not sell or change the app. It comes as it is, without warranty.</p>
+        </div>
+        <div>
+          <h3 data-no="Ingenting forlater Mac-en">Nothing leaves your Mac</h3>
+          <p data-no="Programmet har ingen konto og ingen sporing, og det sender ingenting.">The app has no account and no tracking, and it sends nothing.</p>
+        </div>
+        <div>
+          <h3 data-no="Greit å vite">Good to know</h3>
+          <p data-no="Dette er en tidlig versjon. Den lager ikke variable fonter eller TTF. I Microsoft Word må du slå på kontekstavhengige alternativer for at Script skal henge sammen. &lt;a href=&quot;/#hello&quot;&gt;Si fra&lt;/a&gt; hvis noe er galt.">This is an early version. It does not make variable fonts or TTF files. In Microsoft Word, turn on contextual alternates to make Script join up. If something is off, <a href="/#hello">tell me</a>.</p>
+        </div>
+        <div id="news">
+          <h3 data-no="Versjon 0.9">Version 0.9</h3>
+          <p data-no="Første offentlige versjon, med Sans, Serif med ekte kursiv, Script, kurveredigering, mellomrom, og eksport til OTF og WOFF2.">The first public version, with Sans, Serif with true italics, Script, the curve editor, spacing, and export to OTF and WOFF2.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in"><img src="icon.png" width="56" height="56" alt=""><p data-no="Laget i Oslo av &lt;a href=&quot;/&quot;&gt;Glenn Svendsen&lt;/a&gt;. Alle fontene på denne siden er laget med Font Sheriff.">Made in Oslo by <a href="/">Glenn Svendsen</a>. Every font on this page was made with Font Sheriff.</p></div>
+</footer>
+</body>
+</html>

@@ -22,6 +22,7 @@ Glenn has thirteen years in tech, moving from commercial roles into product over
 - [Stonewatch](https://stonewatch.glennsvends1.workers.dev/): a castle defence game in the browser; loose arrows in an arc, buy upgrades between waves and hold the wall as night falls
 - Dynamic Desktop (in progress, not released yet): a living wallpaper for the Mac that adds light and weather to your own photos (a sweeping lighthouse beam, dancing northern lights, a campfire, a blizzard over the mountain plateau); light on CPU and battery, and it pauses when apps cover the desktop
 - [Phosphor Draw](https://www.glennsvendsen.com/phosphor-draw/): an ANSI and ASCII art editor in the spirit of the 90s BBS scene, with a logo maker and photo to ANSI; free (Mac)
+- [Font Sheriff](https://www.glennsvendsen.com/font-sheriff/): make your own fonts; start with a sans, serif or script, shape the alphabet with sliders, edit letters by hand and export OTF and WOFF2; free (Mac)
 
 ## Elsewhere
 
