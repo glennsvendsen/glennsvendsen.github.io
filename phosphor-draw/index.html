@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Phosphor Draw: ANSI and ASCII art editor for the Mac</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Draw ANSI and ASCII art on the Mac with 16 colours, half blocks and the DOS character set. With a logo maker and photo to ANSI. Free download.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://www.glennsvendsen.com/phosphor-draw/">
+<link rel="icon" href="icon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.glennsvendsen.com/phosphor-draw/">
+<meta property="og:title" content="Phosphor Draw">
+<meta property="og:description" content="An ANSI and ASCII art editor for the Mac.">
+<meta property="og:image" content="https://www.glennsvendsen.com/phosphor-draw/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word PHOSPHOR in big green block letters on a black text screen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="page.css?v=1">
+<script type="module" src="page.js?v=1"></script>
+</head>
+<body>
+<header class="top">
+  <a href="/" class="home">glennsvendsen.com</a>
+  <button type="button" id="lang" lang="nb" aria-label="Bytt til norsk" hidden>Norsk</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="screen"><canvas id="intro" width="1280" height="608" role="img" aria-label="The app's opening screen: PHOSPHOR DRAW in big block letters over a field of stars"></canvas><noscript><img src="og-image.png" alt="PHOSPHOR in big green block letters"></noscript></div>
+    <h1 data-no="Tegn som om det er 1994">Draw like it’s 1994</h1>
+    <p class="lead" data-no="Phosphor Draw er et tegneprogram for ANSI- og ASCII-kunst på Mac, med 16 farger, 256 tegn og de skyggelagte blokkene logoene på de gamle BBS-ene ble bygget av.">Phosphor Draw is an ANSI and ASCII art editor for the Mac, with 16 colours, 256 characters and the shaded blocks that built the logos on the old bulletin boards.</p>
+    <p class="get"><a class="download" href="PhosphorDraw-1.5.dmg" download data-no="Last ned til Mac">Download for Mac</a></p>
+    <p class="meta" data-no="Gratis. Versjon 1.5, 2,9 MB. macOS 13 eller nyere, Apple-chip og Intel.">Free. Version 1.5, 2.9 MB. macOS 13 or later, Apple silicon and Intel.</p>
+    <button type="button" id="pause" class="quiet" hidden data-no="Stopp bevegelsen">Stop the motion</button>
+  </section>
+
+  <section>
+    <h2 data-no="Tegn blokk for blokk">Draw it block by block</h2>
+    <p data-no="Halve blokker, skygger, rammer og resten av DOS-tegnsettet, med favorittene på F1 til F10. Merk en bit for å flytte, kopiere eller speilvende den.">Half blocks, shades, box lines and the rest of the DOS character set, with your favourites on F1 to F10. Select a piece to move, copy or flip it.</p>
+    <figure class="window">
+      <img src="img/editor.png" width="1100" height="672" loading="lazy" decoding="async" alt="The editor: tools, colours and characters on the left, and a drawing of Lofoten’s mountains and red cabins on the right" data-no-alt="Tegneprogrammet: verktøy, farger og tegn til venstre, og en tegning av fjell og røde rorbuer i Lofoten til høyre">
+    </figure>
+  </section>
+
+  <section>
+    <h2 data-no="Skriv et ord, få en logo">Type a word, get a logo</h2>
+    <p data-no="Logoverktøyet har 17 skrifttyper med skygger, omriss, drypp og mønstrede bakgrunner. Har du egne TheDraw- eller FIGlet-fonter, kan du åpne dem også.">The Logo Maker has 17 letterings, with shading, outlines, drips and patterned backgrounds. If you have TheDraw or FIGlet fonts of your own, it opens those too.</p>
+    <ul class="logos">
+      <li><img src="img/logo-acid.png" width="512" height="288" loading="lazy" decoding="async" alt="ACID in dripping green letters on a checkered background"></li>
+      <li><img src="img/logo-1994.png" width="512" height="272" loading="lazy" decoding="async" alt="1994 in dripping red numbers on a purple band"></li>
+      <li><img src="img/logo-rave.png" width="512" height="224" loading="lazy" decoding="async" alt="RAVE in pink letters with rays behind"></li>
+      <li><img src="img/logo-sysop.png" width="512" height="224" loading="lazy" decoding="async" alt="SYSOP in amber letters with a red outline"></li>
+      <li><img src="img/logo-oslo.png" width="512" height="208" loading="lazy" decoding="async" alt="OSLO in ice blue letters with a glow"></li>
+      <li class="blue"><img src="img/logo-nocarrier.png" width="512" height="144" loading="lazy" decoding="async" alt="NO CARRIER in thin ASCII line letters on blue"></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-no="Bilde inn, ANSI ut">Photo in, ANSI out</h2>
+    <p data-no="Åpne et bilde og få en skisse i tekst og farger som du kan tegne videre på. Dra i streken for å sammenligne.">Open a photo and get a sketch in text and colour to draw over. Drag the line to compare.</p>
+    <figure class="compare">
+      <img src="img/lofoten-ansi.png" width="800" height="608" loading="lazy" decoding="async" alt="The same view of Lofoten made of coloured text blocks" data-no-alt="Den samme utsikten i Lofoten laget av fargede tekstblokker">
+      <img class="before" src="img/lofoten.jpg" width="800" height="608" loading="lazy" decoding="async" alt="Photo of steep mountains above red cabins in Lofoten" data-no-alt="Foto av bratte fjell over røde rorbuer i Lofoten">
+      <input type="range" min="0" max="100" value="50" id="slide" aria-label="How much of the photo to show" data-no-label="Hvor mye av bildet som vises">
+    </figure>
+  </section>
+
+  <section>
+    <h2 data-no="Hva er ANSI-kunst?">What is ANSI art?</h2>
+    <p data-no="Før nettet ringte folk opp hverandres datamaskiner, kalt &lt;span&gt;BBS-er&lt;/span&gt;, over telefonlinja. Skjermen kunne bare vise tekst, så artistene bygget bilder av tegn og farger. Grupper som ACiD og iCE ga ut hele samlinger av dem.">Before the web, people dialled in to each other’s computers, called bulletin boards, over the phone line. The screen could only show text, so artists built pictures out of characters and colours. Groups like ACiD and iCE released whole packs of them.</p>
+    <p data-no="Med et modem kom tegningen fram linje for linje mens du så på. Prøv selv:">Over a modem, the drawing arrived line by line while you watched. Try it:</p>
+    <div class="screen modem"><canvas id="modem" width="512" height="288" role="img" aria-label="ACID in dripping green letters, drawn one character at a time"></canvas></div>
+    <p class="dial" hidden><button type="button" data-baud="2400">2400 bps</button><button type="button" data-baud="14400">14400 bps</button><span id="line" role="status"></span></p>
+  </section>
+
+  <section>
+    <h2 data-no="Ekte filer">Real files</h2>
+    <dl class="files">
+      <div><dt>.ans</dt><dd data-no="Ekte ANSI med farger, og tittel, artist og gruppe lagret i SAUCE.">Real ANSI with colour, and the title, artist and group saved as SAUCE.</dd></div>
+      <div><dt>.asc</dt><dd data-no="Ren tekst. Programmet åpner også .nfo og .diz.">Plain text. The app opens .nfo and .diz as well.</dd></div>
+      <div><dt>.png</dt><dd data-no="Et skarpt bilde til å dele der ingen har modem.">A crisp picture to share where nobody has a modem.</dd></div>
+    </dl>
+  </section>
+
+  <section class="end">
+    <h2 data-no="Lag noe fint">Make something</h2>
+    <p data-no="Åpne filen du laster ned, dra Phosphor Draw til Programmer, og start den derfra.">Open the file you download, drag Phosphor Draw to Applications and start it from there.</p>
+    <p class="get"><a class="download" href="PhosphorDraw-1.5.dmg" download data-no="Last ned til Mac">Download for Mac</a></p>
+  </section>
+</main>
+
+<footer>
+  <p data-no="Laget i Oslo av &lt;a href=&quot;/&quot;&gt;Glenn Svendsen&lt;/a&gt;, også kjent som Rexazy. I ånden til TheDraw og ACiDDraw.">Made in Oslo by <a href="/">Glenn Svendsen</a>, also known as Rexazy. In the spirit of TheDraw and ACiDDraw.</p>
+  <p data-no="Skjermfont: IBM VGA 8x16 av VileR, &lt;a href=&quot;https://int10h.org/oldschool-pc-fonts/&quot;&gt;int10h.org&lt;/a&gt;, &lt;a href=&quot;https://creativecommons.org/licenses/by-sa/4.0/&quot;&gt;CC BY-SA 4.0&lt;/a&gt;, konvertert til punktgrafikk.">Screen font: IBM VGA 8x16 by VileR, <a href="https://int10h.org/oldschool-pc-fonts/">int10h.org</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, converted to a bitmap.</p>
+</footer>
+</body>
+</html>

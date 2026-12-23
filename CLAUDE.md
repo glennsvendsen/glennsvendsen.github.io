@@ -33,6 +33,10 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
   CRT running Glenn's old BBS. Self-contained, its own look, not "quiet paper"; see `digital-motion/LES-MEG.md`. `noindex`, and
   deliberately not linked, nor in `sitemap.xml`, `robots.txt` or `llms.txt`. The way in is a catch in the 404 page's fishing game: the
   14.4k modem (tap it, or the word "light" in its line). Shares only `localStorage.lang`. Its CSP hash covers the import map.
+- `phosphor-draw/` — download page for Phosphor Draw, Glenn's ANSI/ASCII editor for the Mac. Self-contained (`page.css`, `page.js`, `art.js`), its own
+  VGA look, not "quiet paper"; shares only `/fonts/` and `localStorage.lang`. English is the HTML, Norwegian sits in `data-no*` attributes. The `.dmg` lies in the
+  folder: for a new version, replace it and update both links, the version line (EN and NO) and the sitemap date. `art.js` and the pictures were made with the app;
+  only its own letterings and FIGlet fonts are shown, never the TheDraw fonts (no licence). Bump `?v=` when its CSS or JS changes.
 - `privacy/` — the privacy page (GDPR notice), linked from both footers and the form. Same layout as `/work/`
   (`.case` rows + `.policy-text`), keys `p.*`. **Update it whenever the site starts sending data somewhere new**
   (a new service, a new stored key, a change to the form).
