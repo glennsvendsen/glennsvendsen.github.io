@@ -75,6 +75,8 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
     screens peeking up from warm paper, no store slogans) and normalises `cointoss-cover.jpg` to 720x450
   - `render_thumbs.py` — renders `thumbs-up.webp` (the easter egg's 36-frame turn) from the 3D model in Blender, then packs
     the strip with Pillow (the ~32 MB FBX source is kept out of the repo)
+  - `make_phosphor_clip.mjs` — renders the Phosphor Draw card (`clips/phosphordraw.mp4` and `phosphordraw-cover.jpg`) from the logo, font and
+    pictures in `phosphor-draw/` (Node and ffmpeg)
   - `make_clips.py` — renders `clips/*.mp4`, the short silent loops that play on the project cards
     (sources are in `~/Projects`; re-run only when a clip should change)
 

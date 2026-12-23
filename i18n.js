@@ -84,6 +84,7 @@ window.I18N = {
     'card.7': 'Hilsener i Wrapped-stil til enhver anledning: bilder, tall og en reiseglobus som en liten fortelling med musikk, sendt som én lenke.',
     'card.8': 'Et borgforsvarsspill: skyt piler i en bue, kjøp oppgraderinger mellom bølgene og hold muren mens natten faller på.',
     'card.9': 'En levende skrivebordsbakgrunn for Mac som gir liv til dine egne bilder, som et feiende fyrlys, dansende nordlys eller snøstorm over vidda. Den er lett på CPU og batteri og pauser seg selv når programmer dekker skrivebordet.',
+    'card.10': 'Et tegneprogram for ANSI- og ASCII-kunst i ånden fra 90-tallets BBS-er, med logoverktøy og en funksjon som gjør bilder om til tekst.',
     'status.appstore': 'App Store',
     'status.browser': 'Spill i nettleseren',
     'status.mac': 'Mac-app',
