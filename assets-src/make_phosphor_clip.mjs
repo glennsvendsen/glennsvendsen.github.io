@@ -1,12 +1,13 @@
 // Renders the Phosphor Draw card: clips/phosphordraw.mp4 and phosphordraw-cover.jpg (its first frame).
 // Run from the repo root:  node assets-src/make_phosphor_clip.mjs   (needs ffmpeg)
 // The logo, font and palette come from phosphor-draw/, so the card always matches the page.
-// Loop: logo with rolling colours -> the Lofoten photo -> a line sweeps it into ANSI -> the logo again.
+// Loop: logo with rolling colours -> the Lofoten photo -> a line sweeps it into ANSI ->
+// Glenn's drawing "Lilly Olava" (lilly-olava.png, from the app) scrolls from the name to the face -> the logo again.
 import { spawn, execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { FONT, PALETTE } from '../phosphor-draw/art.js';
 
-const W = 720, H = 450, FPS = 24, SECONDS = 8;
+const W = 720, H = 450, FPS = 24, SECONDS = 11.5;
 const font = Buffer.from(FONT, 'base64');
 const rgb = PALETTE.map(c => [c >> 16, c >> 8 & 255, c & 255]);
 
@@ -17,6 +18,9 @@ const { inLogo, ramps } = new Function(part + 'return { inLogo, ramps };')();
 
 const picture = file => execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `crop=${W}:${H}:80:154`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 1e8 });
 const photo = picture('phosphor-draw/img/lofoten.jpg'), ansi = picture('phosphor-draw/img/lofoten-ansi.png');
+// Taller than the card. The dots are blended a little first, so they do not flicker while it scrolls.
+const tall = execFileSync('ffmpeg', ['-v', 'error', '-i', 'assets-src/lilly-olava.png', '-vf', `gblur=sigma=0.7,scale=${W}:-1:flags=lanczos`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 1e8 });
+const lilly = y => tall.subarray(Math.round(y) * W * 3, (Math.round(y) + H) * W * 3), FACE = 520;
 
 let seed = 1994;
 const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -69,11 +73,14 @@ function sweep(k) {
   if (k > 0 && k < 1) rect(f, at - 2, 0, 5, H, rgb[11]);
   return f;
 }
+const ease = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
 function frame(t) {
-  if (t < 4) return logoScene(t);
-  if (t < 4.5) return arrive(logoScene(t), photo, (t - 4) / .5);
-  if (t < 7.4) return sweep(Math.min(1, Math.max(0, (t - 4.8) / 1.3)));
-  return arrive(ansi, logoScene(t - SECONDS), (t - 7.4) / .6);
+  if (t < 3.4) return logoScene(t);
+  if (t < 3.9) return arrive(logoScene(t), photo, (t - 3.4) / .5);
+  if (t < 6.2) return sweep(Math.min(1, Math.max(0, (t - 4.1) / 1.2)));
+  if (t < 6.8) return arrive(ansi, lilly(0), (t - 6.2) / .6);
+  if (t < 10.9) return lilly(FACE * ease((t - 7.6) / 1.8));
+  return arrive(lilly(FACE), logoScene(t - SECONDS), (t - 10.9) / .6);
 }
 
 const raw = ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-'];
