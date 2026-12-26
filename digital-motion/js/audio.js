@@ -43,6 +43,18 @@ export class Audio{
   nz(t,.7,.34,1800,1.1,75);tone([1800,1200],t,.7,.05);t+=.74;nz(t,.42,.26,2300,1.6);t+=.45;tone([1800],t,.14,.12);nz(t+.15,T0+TOTAL-t-.2,.4,1750,.6);
   return TOTAL}
  stopModem(){if(this.mdm){const g=this.mdm.gain;g.cancelScheduledValues(0);g.setTargetAtTime(0,this.ctx.currentTime,.012)}this.modem.forEach(o=>{try{o.stop(this.ctx.currentTime+.08)}catch{}});this.modem=[]}
+ // --- lyden fra TV-en: egne små vignetter gjennom en liten høyttaler. ch null = av
+ tv(ch){if(!this.ctx)return;const c=this.ctx;clearTimeout(this.tvT);if(this.tvg){const g=this.tvg;g.gain.setTargetAtTime(0,c.currentTime,.03);setTimeout(()=>g.disconnect(),300);this.tvg=null}if(ch===null)return;
+  const out=this.tvg=c.createGain(),bp=c.createBiquadFilter();out.gain.value=.5;bp.type='bandpass';bp.frequency.value=1150;bp.Q.value=.45;out.connect(bp).connect(this.fx);
+  const note=(m,t,len,g,ty)=>{const o=c.createOscillator(),v=c.createGain();o.type=ty;o.frequency.value=440*2**((m-69)/12);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0005,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)},
+   noise=(t,len,g,fr,q=1,ty='bandpass')=>{const s=this.#src(this.noise,{loop:true}),f=c.createBiquadFilter(),v=c.createGain();f.type=ty;f.frequency.value=fr;f.Q.value=q;v.gain.setValueAtTime(.0005,t);v.gain.linearRampToValueAtTime(g,t+Math.min(.01,len/4));v.gain.exponentialRampToValueAtTime(.0005,t+len);s.connect(f).connect(v).connect(out);s.start(t,Math.random());s.stop(t+len+.02)},
+   laugh=(t,len,g)=>{for(let p=0;p<9;p++){const r=.17+Math.random()*.05,f=[620,760,900,1080][p%4]*(.9+Math.random()*.25);for(let x=Math.random()*.25;x<len;x+=r)noise(t+x,.12,g*Math.sin(Math.PI*Math.min(1,(x+.15)/len))*(.6+Math.random()*.6),f*(1-x*.04),5)}};
+  const beach=t=>{const b=60/92,ch=[[50,57,62,66],[45,57,61,64],[47,59,62,66],[43,55,59,62]];for(let i=0;i<4;i++){const s=t+i*4*b;for(const n of ch[i])note(n,s,4*b,.05,'sawtooth');for(let k=0;k<8;k++)note(ch[i][1+k%3]+12,s+k*b/2,b*.8,.05,'square');for(let k=0;k<4;k++){if(k%2)noise(s+k*b,.22,.32,1700,.6);else{note(36,s+k*b,.2,.5,'sine')}}}
+    [[0,78,1.5],[1.5,76,.5],[2,74,2],[4,76,1.5],[5.5,74,.5],[6,73,2],[8,74,1.5],[9.5,76,.5],[10,78,2],[12,79,1.5],[13.5,78,.5],[14,76,2]].forEach(([x,m,l])=>{note(m,t+x*b,l*b*1.1,.13,'sawtooth');note(m+.09,t+x*b,l*b*1.1,.09,'sawtooth')});for(let i=0;i<3;i++)noise(t+i*3.7,3.4,.1,700,.4);return 11.5},
+   sit=t=>{laugh(t+.95,1.1,.16);laugh(t+4.5,.5,.1);noise(t+4.85,.4,.5,220,3);note(38,t+4.85,.42,.4,'sawtooth');note(88,t+5.05,.5,.22,'triangle');laugh(t+5.2,1,.2);laugh(t+7,1.1,.26);
+    for(const[a,l,m]of[[2.6,1.95,49],[6.1,1.1,47]])for(let x=0;x<l;x+=.15)note(m+Math.sin(x*9)*4+Math.random()*3,t+a+x,.13,.2,'sawtooth');
+    const s=t+7.5,b=.2;[36,,43,,45,46,47,,48,,43,,41,43,,36].forEach((m,i)=>m&&note(m+12,s+i*b,.17,.34,'square'));[60,64,67,,69,,67,64,65,,62,,67,,72,72].forEach((m,i)=>m&&note(m+12,s+i*b,.2,.13,'square'));for(let i=0;i<16;i+=2)noise(s+i*b,.07,i%4?.36:.14,2300,.7);return 11};
+  noise(c.currentTime,.5,.5,2400,.3);const loop=t=>{const n=(ch?sit:beach)(t);this.tvT=setTimeout(()=>loop(t+n),Math.max(50,(t+n-c.currentTime-.25)*1e3))};loop(c.currentTime+.56)}
  hangup(){if(this.ctx){const t=this.ctx.currentTime;this.#burst(t,.05,.5,1100);this.#burst(t+.12,.03,.25,1600)}}
 
  // --- to deck og en crossfader. idx er decket crossfaderen heller mot; det er det trackeren i BBS-en viser.

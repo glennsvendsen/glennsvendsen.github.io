@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from '../vendor/addons/geometries/RoundedBoxGeometry.js';
 import {toCreasedNormals} from '../vendor/addons/utils/BufferGeometryUtils.js';
-import {dosText} from './term.js';import {POSTERS} from './posters.js';import {buildDJ} from './dj.js';import {buildOslo} from './oslo.js';import {buildCube} from './cube.js';
+import {dosText} from './term.js';import {POSTERS} from './posters.js';import {buildDJ} from './dj.js';import {buildOslo} from './oslo.js';import {buildCube} from './cube.js';import {buildTV} from './tv.js';
 
 let seed=1996;const rnd=(a=1,b)=>{seed=(seed*16807)%2147483647;const r=seed/2147483647;return b===undefined?r*a:a+r*(b-a)};
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -257,7 +257,7 @@ export function buildRoom(term,{mobile}={}){
  {const r=group(1.66,0,.84,-1.45);box(.62,.62,.44,woodM,0,.31,0,{to:r,rad:.006});box(.56,.54,.02,dark,0,.32,.212,{to:r});box(.56,.02,.4,woodM,0,.32,.03,{to:r});for(let i=0;i<24;i++)box(.006,.21,.2,mat(['#c9c4b4','#8a2a36','#2a5a8e','#d2a63a','#386848','#1d1e24'][rnd(6)|0],.5),-.25+i*.0115,.165,.125,{to:r});
   // liten TV + konsoll
   const tv=new THREE.Group();tv.position.set(-.02,.62,-.02);r.add(tv);add(loft([{z:-.2,w:.24,h:.22,r:.03,y:.17},{z:-.04,w:.4,h:.34,r:.02,y:.185},{z:.15,w:.44,h:.37,r:.02,y:.19},{z:.165,w:.43,h:.36,r:.02,y:.19}],5),dark,0,0,0,{to:tv});add(new RoundedBoxGeometry(.32,.245,.02,6,.009),new THREE.MeshPhysicalMaterial({color:0x07090c,roughness:.06,clearcoat:1,envMapIntensity:1.3}),-.035,.205,.16,{to:tv});for(let i=0;i<2;i++)cyl(.013,.013,.012,grey,.17,.31-i*.045,.17,{to:tv,r:[Math.PI/2,0,0]});for(let i=0;i<8;i++)box(.045,.003,.002,black,.17,.12+i*.009,.1665,{to:tv,cast:false});
-  box(.21,.045,.15,white,-.05,.405,.1,{to:tv,rad:.008});box(.09,.022,.02,mat(0x4d4a63,.5),-.05,.432,.09,{to:tv,rad:.003});ao(1.66,.003,.84,.85,1.0,.8)}
+  box(.21,.045,.15,white,-.05,.405,.1,{to:tv,rad:.008});box(.09,.022,.02,mat(0x4d4a63,.5),-.05,.432,.09,{to:tv,rad:.003});tv.userData.name='tv';pick.push(tv);R.tv=buildTV({tv,glow,calm:matchMedia('(prefers-reduced-motion: reduce)').matches});ao(1.66,.003,.84,.85,1.0,.8)}
  buildDJ({R,group,add,box,cyl,face,ao,canvas,tex,mat,tube,M:{woodM,black,grey,chrome,dark}});
  // skateboard mot veggen
  {const g=group(1.13,0,-.9,0);g.rotation.set(-.12,.0,.07);const s=new THREE.Shape();s.absarc(0,.13,.1,Math.PI,0);s.absarc(0,.67,.1,0,Math.PI);const gt=tex(canvas(256,1024,(x,w,h)=>{x.fillStyle='#121216';x.fillRect(0,0,w,h);const a=x.createLinearGradient(0,0,0,h);a.addColorStop(0,'#ff3f7f');a.addColorStop(.5,'#ffb02e');a.addColorStop(1,'#1fc7bd');x.fillStyle=a;for(let i=0;i<7;i++){x.beginPath();x.moveTo(0,i*160);x.lineTo(256,i*160-120);x.lineTo(256,i*160-50);x.lineTo(0,i*160+70);x.fill()}}));gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(5,1.25);gt.offset.x=.5;add(new THREE.ExtrudeGeometry(s,{depth:.01,bevelEnabled:true,bevelSize:.003,bevelThickness:.003,curveSegments:24}),mat(0xffffff,.45,{map:gt}),0,.02,0,{to:g});for(const y of[.2,.62]){box(.1,.03,.03,chrome,0,y+.02,.03,{to:g,rad:.006});for(const x of[-.075,.075])cyl(.026,.026,.032,mat(0xe9e2c8,.5),x,y+.02,.045,{to:g,r:[0,0,Math.PI/2]})}ao(1.13,.003,-.86,.36,.26,.7)}

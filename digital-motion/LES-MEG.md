@@ -13,6 +13,7 @@ Test lokalt: `python3 -m http.server 8000` i rotmappa, og åpne `/digital-motion
 | Låtene | `js/audio.js`, `SONGS` (XM/MOD/S3M/IT som base64 i `music/`) |
 | Ansiene | `js/art.js`, og som ekte filer i `assets-src/digital-motion/ansi/` (legges ikke ut) |
 | Plakatene | `js/posters.js`. Dine bilder ligger i `posters/egne/`; mangler et bilde, brukes reserven i `posters/` |
+| TV-en | `js/tv.js` (apparatet), `js/shows.js` (de to hjemmelagde seriene) og `tv()` i `js/audio.js` (lyden) |
 | Rubiks-kuben | `js/cube.js` |
 | T-banekart, graffiti, flyere, skjerf, basketkurv | `js/oslo.js` |
 | Platespillere og mikser | `js/dj.js` |
