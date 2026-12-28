@@ -45,11 +45,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .roll dl{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;margin:0;font-size:17px}
 .roll dt{text-align:right;color:var(--dim)}
 .roll dd{text-align:left;margin:0}
-.roll .mail{margin:9vh 0 0;font-size:16px;color:var(--dim)}
-.roll .mail a{color:var(--ink);text-underline-offset:4px;text-decoration-color:rgba(224,31,51,.7);white-space:nowrap}
 .roll.small{margin:16vh auto 0}
 .roll.small .line,.roll.small dl{margin-bottom:34px}
-.roll.small .mail{margin-top:0}
 #veil{position:absolute;inset:0;pointer-events:none;background:var(--bg);opacity:0;transition:opacity 1.4s}
 #veil.on{opacity:1}
 #bar{position:fixed;z-index:5;inset:0 0 auto;display:flex;gap:4px;align-items:center;padding:max(8px,env(safe-area-inset-top)) calc(var(--r) - 12px) 0 calc(var(--l) - 12px);font-size:15px;transition:opacity .9s;pointer-events:none}

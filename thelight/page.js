@@ -27,7 +27,7 @@ const S=[
 {f:'05',w:1080,h:1440,x:.582,y:.524,c:103.5,z:0.073,near:0.22,a:"A long lake between two mountainsides"},
 {f:'40',w:1080,h:1440,x:0.334,y:0.5546,c:108.8,z:0.075,near:0.24,a:"A fjord seen between tall pines"},
 {f:'27',w:1080,h:1440,x:0.534,y:0.434,c:114.1,z:0.076,near:0.26,a:"A river bend in autumn"},
-{f:'06',w:1080,h:1440,x:.448,y:.418,c:119.4,z:0.077,near:0.28,a:"A lake in autumn, below dark mountains"},
+{f:'06',w:1080,h:1440,x:0.4266,y:0.4613,c:119.4,z:0.077,near:0.28,a:"A lake in autumn, below dark mountains"},
 {f:'33',w:1080,h:1440,x:0.497,y:0.442,c:125.0,z:0.079,near:0.3,a:"A dark lake with a lamp by a house"},
 {f:'48',w:1080,h:1080,x:0.5098,y:0.2346,c:130.6,z:0.08,near:0.33,a:"Snow-covered forest disappearing into fog"},
 {f:'13',w:1080,h:1440,x:.177,y:.403,c:136.2,z:0.081,near:0.35,a:"A still forest lake that mirrors the sky"},
@@ -43,10 +43,10 @@ const S=[
 {f:'42',w:1552,h:1080,x:0.687,y:0.261,c:189.3,z:0.098,near:0.75,a:"The trunk of an old pine, mist among the trees behind it"},
 {f:'26',w:1080,h:1440,x:0.429,y:0.505,c:195.0,z:0.1,near:0.79,a:"A narrow gap between two rock faces"},
 {f:'04',w:1080,h:1350,x:.596,y:.590,c:200.7,z:0.101,near:0.83,a:"Mossy rocks and a lake in thick fog"},
-{f:'16',w:1080,h:1440,x:.512,y:.457,c:205.6,z:0.102,near:0.87,a:"A waterfall wrapped in mist"},
+{f:'16',w:1080,h:1440,x:0.5787,y:0.486,c:205.6,z:0.102,near:0.87,a:"A waterfall wrapped in mist"},
 {f:'21',w:1080,h:1440,x:.513,y:.558,c:210.6,z:0.103,near:0.9,a:"A path across a misty field"},
-{f:'31',w:1080,h:1440,x:0.462,y:0.536,c:215.5,z:0.105,near:0.94,a:"A small stone hut in fog"},
-{f:'23',w:1440,h:1080,x:.610,y:.461,c:222.3,z:0.106,near:0.98,a:"A snowy ridge that disappears into fog"},
+{f:'31',w:1080,h:1440,x:0.5053,y:0.5278,c:215.5,z:0.105,near:0.94,a:"A small stone hut in fog"},
+{f:'23',w:1440,h:1080,x:0.5588,y:0.4545,c:222.3,z:0.106,near:0.98,a:"A snowy ridge that disappears into fog"},
 {f:'51',w:1080,h:1440,x:0.5278,y:0.6429,c:229.2,z:0.107,near:1.02,a:"An avenue of old trees in fog, with someone walking in it"},
 {f:'15',w:1080,h:1440,x:.491,y:.536,c:236.3,z:0.109,near:1.07,a:"A person on a summit, facing the horizon"},
 {f:'01',w:1080,h:1440,x:.507,y:.578,c:244.3,z:0.03,near:1.11,end:true,a:"Snowy mountains at dusk. The light shoots up into the sky"}
@@ -65,7 +65,7 @@ S.forEach((s,i)=>{
   s.cam=document.createElement('div');s.cam.className='cam';s.cam.style.transformOrigin=`${s.x*100}% ${s.y*100}%`;
   s.el.append(s.cam);$('#shots').append(s.el);s.age=0;s.scale=1;
   const li=document.createElement('li');li.style.setProperty('--a',(s.w/s.h).toFixed(4));
-  li.innerHTML=`<a href="#no-${i+1}"><img src="img/${s.f}-s.jpg?v=16" alt="${s.a}" loading="lazy"></a>`;
+  li.innerHTML=`<a href="#no-${i+1}"><img src="img/${s.f}-s.jpg?v=17" alt="${s.a}" loading="lazy"></a>`;
   li.firstChild.onclick=e=>{e.preventDefault();sheet(false);roll(false);wake();go(i+1)};
   $('#sheet').append(li);
 });
@@ -121,10 +121,10 @@ function drawMist(amount,lx,ly,u,power,t){
 function mount(s){
   if(s.on)return;s.on=true;
   const pic=(src,c)=>{const im=new Image();im.alt='';im.src=src;im.draggable=false;if(c)im.className=c;return im};
-  s.cam.append(pic(`img/${s.f}.jpg?v=16`));
+  s.cam.append(pic(`img/${s.f}.jpg?v=17`));
   if(!still.matches){
     const v=s.v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
-    v.preload='auto';v.loop=!s.end;v.src=`video/${s.f}.mp4?v=16`;v.onplaying=()=>v.classList.add('on');s.cam.append(v);
+    v.preload='auto';v.loop=!s.end;v.src=`video/${s.f}.mp4?v=17`;v.onplaying=()=>v.classList.add('on');s.cam.append(v);
   }
 }
 function unmount(s){
