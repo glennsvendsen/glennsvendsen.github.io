@@ -65,7 +65,7 @@ S.forEach((s,i)=>{
   s.cam=document.createElement('div');s.cam.className='cam';s.cam.style.transformOrigin=`${s.x*100}% ${s.y*100}%`;
   s.el.append(s.cam);$('#shots').append(s.el);s.age=0;s.scale=1;
   const li=document.createElement('li');li.style.setProperty('--a',(s.w/s.h).toFixed(4));
-  li.innerHTML=`<a href="#no-${i+1}"><img src="img/${s.f}-s.jpg?v=11" alt="${s.a}" loading="lazy"></a>`;
+  li.innerHTML=`<a href="#no-${i+1}"><img src="img/${s.f}-s.jpg?v=15" alt="${s.a}" loading="lazy"></a>`;
   li.firstChild.onclick=e=>{e.preventDefault();sheet(false);roll(false);wake();go(i+1)};
   $('#sheet').append(li);
 });
@@ -121,10 +121,10 @@ function drawMist(amount,lx,ly,u,power,t){
 function mount(s){
   if(s.on)return;s.on=true;
   const pic=(src,c)=>{const im=new Image();im.alt='';im.src=src;im.draggable=false;if(c)im.className=c;return im};
-  s.cam.append(pic(`img/${s.f}.jpg?v=11`));
+  s.cam.append(pic(`img/${s.f}.jpg?v=15`));
   if(!still.matches){
     const v=s.v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
-    v.preload='auto';v.loop=!s.end;v.src=`video/${s.f}.mp4?v=11`;v.onplaying=()=>v.classList.add('on');s.cam.append(v);
+    v.preload='auto';v.loop=!s.end;v.src=`video/${s.f}.mp4?v=15`;v.onplaying=()=>v.classList.add('on');s.cam.append(v);
   }
 }
 function unmount(s){
