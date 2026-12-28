@@ -54,7 +54,7 @@
   <link rel="preload" href="fonts/svendsans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <!-- Prerender "Day job" (/work/) as soon as someone shows intent (hover / touch), so it opens instantly. -->
   <script type="speculationrules">
   { "prerender": [{ "where": { "href_matches": "/work/*" }, "eagerness": "moderate" }] }
@@ -859,6 +859,8 @@
                 <path class="thin" d="M30 60 L24 60 C14 42, 20 22, 38 14 M170 60 L176 60 C186 42, 180 22, 162 14"/>
                 <path class="accent" d="M136 46 L136 40 C136 38, 146 38, 146 40 L146 46"/>
               </g>
+              <!-- Press the shutter. -->
+              <a class="shutter" href="/thelight/" tabindex="-1"><rect x="120" y="14" width="42" height="42" fill="none" pointer-events="all"/></a>
               <g class="notes">
                 <path d="M62 126 L74 108"/>
                 <text x="8" y="134" data-i18n="sketch.camera.note">f/1.4</text>
@@ -1009,9 +1011,9 @@
       <button type="button" class="how-close mono" popovertarget="how" popovertargetaction="hide" data-i18n="how.close">Close</button>
     </article>
   </div>
-  <script src="i18n.js?v=18" defer></script>
-  <script src="astro.js?v=18" defer></script>
-  <script src="main.js?v=18" defer></script>
-  <script src="notes.js?v=18" defer></script>
+  <script src="i18n.js?v=19" defer></script>
+  <script src="astro.js?v=19" defer></script>
+  <script src="main.js?v=19" defer></script>
+  <script src="notes.js?v=19" defer></script>
 </body>
 </html>

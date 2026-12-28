@@ -1076,6 +1076,11 @@ html:not(.js) .plate .clip { display: none; }
 /* The turntable drawing is a link to the playlist. */
 .sketch-link { display: block; text-decoration: none; cursor: pointer; }
 .sketch-link:hover .notes text { fill: var(--accent); }
+/* The shutter in the camera sketch is a quiet way in to /thelight/: it gives a little under the pointer */
+.sketch .shutter rect { stroke: none; fill: none; }
+.shutter { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sketch-card--camera .accent { transition: translate .15s; }
+.sketch-card--camera .sketch:has(.shutter:hover) .accent { translate: 0 2.5px; }
 .sketch-card p .link-inline { font-size: 1.12em; color: var(--ink); }
 .sketch-card p .link-inline:hover { color: var(--accent); }
 
