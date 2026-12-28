@@ -76,7 +76,7 @@ const place=(s,x,y,k)=>s.el.style.transform=`translate(${(x-s.mx).toFixed(2)}px,
 function layout(){
   vw=stage.clientWidth;vh=stage.clientHeight;
   for(const s of S){
-    const con=Math.min(vw/s.w,vh/s.h),cov=Math.max(vw/s.w,vh/s.h),k=Math.min(cov,con*(vw<vh?1.7:s.w<s.h?1.22:1.08));
+    const con=Math.min(vw/s.w,vh/s.h),cov=Math.max(vw/s.w,vh/s.h),k=vw<vh*.7?cov:Math.min(cov,con*(vw<vh?1.7:s.w<s.h?1.22:1.08)); // on a phone held upright, always the whole screen
     s.dw=Math.ceil(s.w*k);s.dh=Math.ceil(s.h*k);s.u=s.dw/s.w; // whole pixels, or a hairline shows at the edges
     const put=(v,d,f)=>d>v+1?clamp(v*(.5+(f-.5)*.5)-f*d,v-d,0):(v-d)/2;
     s.px=Math.round(put(vw,s.dw,s.x));s.py=Math.round(put(vh,s.dh,s.y));
@@ -381,7 +381,13 @@ x.putImageData(d,0,0);$('#grain').style.backgroundImage=`url(${c.toDataURL()})`}
 
 // ---------- Go
 if(still.matches)hold.hidden=true;
-layout();addEventListener('resize',layout);
+layout();
+// An iPhone can give a height that is too small while the page loads, and does not always say so when it changes. So watch the stage itself.
+const refit=()=>{if(stage.clientWidth!==vw||stage.clientHeight!==vh)layout()};
+addEventListener('resize',refit);addEventListener('orientationchange',()=>setTimeout(refit,300));addEventListener('pageshow',refit);
+if(window.visualViewport)visualViewport.addEventListener('resize',refit);
+if(window.ResizeObserver)new ResizeObserver(refit).observe(stage);
+for(const t of[100,400,1200,3000])setTimeout(refit,t);
 // Always from the beginning, also after a reload
 if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
 idle=performance.now();requestAnimationFrame(frame);
