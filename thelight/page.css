@@ -41,12 +41,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #credits{position:absolute;inset:0;display:grid;place-items:center;padding:80px var(--l);opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}
 #credits.open{opacity:1;visibility:visible;transition:opacity 2.4s .5s}
 .roll{text-align:center;color:var(--ink)}
-.roll .line{font-size:clamp(24px,3.4vw,36px);line-height:1.25;margin:0 0 9vh;text-wrap:balance}
-.roll dl{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;margin:0;font-size:17px}
-.roll dt{text-align:right;color:var(--dim)}
-.roll dd{text-align:left;margin:0}
+.roll p{margin:0}
+.roll .line{font-size:clamp(24px,3.4vw,36px);line-height:1.25;text-wrap:balance}
+.roll .by{margin-top:5vh;font-size:17px;text-wrap:balance}
+.roll .chart{margin-top:9vh;font-size:16px;letter-spacing:.06em;color:var(--dim)}
 .roll.small{margin:16vh auto 0}
-.roll.small .line,.roll.small dl{margin-bottom:34px}
+.roll.small .by{margin-top:22px}
+.roll.small .chart{margin:34px 0}
 #veil{position:absolute;inset:0;pointer-events:none;background:var(--bg);opacity:0;transition:opacity 1.4s}
 #veil.on{opacity:1}
 #bar{position:fixed;z-index:5;inset:0 0 auto;display:flex;gap:4px;align-items:center;padding:max(8px,env(safe-area-inset-top)) calc(var(--r) - 12px) 0 calc(var(--l) - 12px);font-size:15px;transition:opacity .9s;pointer-events:none}

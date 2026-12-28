@@ -194,6 +194,9 @@ function go(n,byItself){
 // Out through the dark, and back to the beginning
 function leave(n){if(leaving)return;leaving=performance.now()+1500;veil.classList.add('on');leave.to=n}
 // The last words, whispered into the dark when the beam has gone. Goes through the same volume as the music, and only if the sound is on.
+let shown=0,fa=0; // since when the credits are up, and how much of the light far off there is
+// Fl(2) R 6s, as on a chart: two flashes, red, every six seconds
+const flash=t=>[.8,2.1].reduce((v,c)=>{const d=t%6-c;return v+Math.exp(-((d/(d<0?.16:.42))**2))},0);
 let words=null,whisper=null,wait=0,spoken=false;
 fetch('sound/credits.mp3?v=9').then(r=>r.ok?r.arrayBuffer():0).then(b=>{words=b||null}).catch(()=>{});
 const hush=()=>{clearTimeout(wait);spoken=false;if(whisper){try{whisper.stop()}catch{}whisper=null}};
@@ -208,7 +211,7 @@ async function speak(){
 // The credits, over cold mist. A tap, and the light is back.
 function roll(on){
   if(on)wait=setTimeout(speak,900);else hush(); // for those who skipped ahead
-  credit=on;credits.classList.toggle('open',on);credits.inert=!on;if(!on)born=performance.now()-300;
+  credit=on;shown=performance.now();credits.classList.toggle('open',on);credits.inert=!on;if(!on)born=performance.now()-300;
 }
 const step=d=>{if(open||leaving)return;if(credit){roll(false);return}wake();go(at+d)};
 function sheet(on){
@@ -286,10 +289,19 @@ function frame(now){
   // On the way it burns a little stronger: it is the light that uncovers the next place
   let o=Math.max(1-see*(live?1:.55),.75*bow)*(.42+.55*Math.max(beat,.7*bow))*born01*there,big=(1+.1*beat+(pull?.12*pull.k:0))*(1+.25*bow);
   if(lastPlay&&part<.5)o=0;
-  drawMist(A?0:.62*(1-grow),x,y,u*1.15,(.16+.5*beat)*born01*there,(now/1000)%4000);
-  light.style.transform=`translate(${x}px,${y}px) scale(${u*big})`;light.style.opacity=o;
-  glow.style.transform=`translate(${x}px,${y}px) scale(${Math.max(vw,vh)/1000*(1+close*.35)})`;
-  glow.style.opacity=(.3+.6*Math.max(beat,.6*bow)+.2*close)*born01*(A?.55+.3*bow:mix(.35,.55,grow))*there;
+  // Those who stay with the credits see it once more, very far away, in the rhythm the chart says
+  const since=(now-shown)/1000-14;
+  fa+=clamp((credit&&since>0?1:0)-fa,-dt/.3,dt/3);
+  if(fa>.005){
+    const b=(still.matches?.35:.04+flash(Math.max(0,since)))*fa,fx=vw*(vw<vh?.72:.66),fy=vh*.2;
+    drawMist(.62,fx,fy,.26,.17*b,(now/1000)%4000);
+    light.style.transform=`translate(${fx}px,${fy}px) scale(.2)`;light.style.opacity=.42*b;glow.style.opacity=0;
+  }else{
+    drawMist(A?0:.62*(1-grow),x,y,u*1.15,(.16+.5*beat)*born01*there,(now/1000)%4000);
+    light.style.transform=`translate(${x}px,${y}px) scale(${u*big})`;light.style.opacity=o;
+    glow.style.transform=`translate(${x}px,${y}px) scale(${Math.max(vw,vh)/1000*(1+close*.35)})`;
+    glow.style.opacity=(.3+.6*Math.max(beat,.6*bow)+.2*close)*born01*(A?.55+.3*bow:mix(.35,.55,grow))*there;
+  }
 
   const it=clamp(1-pos*4)*(1-cr);intro.style.opacity=it;intro.style.visibility=it?'visible':'hidden';
   bar.classList.toggle('quiet',!open&&(pos>.4||credit)&&now-idle>2600);
