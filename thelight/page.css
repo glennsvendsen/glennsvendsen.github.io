@@ -15,15 +15,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #stage:active{cursor:grabbing}
 #stage.quiet{cursor:none}
 .shot{overflow:hidden;position:absolute;left:0;top:0;opacity:0;visibility:hidden;will-change:opacity}
-.cam{position:absolute;inset:0;will-change:transform}
+.cam{position:absolute;inset:var(--my,0) var(--mx,0);will-change:transform}
 .shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;display:block}
 .shot video{opacity:0;transition:opacity .5s}
 .shot video.on{opacity:1}
 /* Where a photo ends before the screen does, it sinks into the dark. */
 .shot{--fx:linear-gradient(#000,#000);--fy:linear-gradient(#000,#000)}
-.shot.fx{--fx:linear-gradient(90deg,transparent 10px,#000 16%,#000 84%,transparent calc(100% - 10px))}
-.shot.fy{--fy:linear-gradient(transparent 10px,#000 18%,#000 82%,transparent calc(100% - 10px))}
-.shot.fx,.shot.fy{-webkit-mask-image:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask-image:var(--fx),var(--fy);mask-composite:intersect}
+.shot.fx{--fx:linear-gradient(90deg,transparent calc(var(--mx) + 6px),#000 calc(var(--mx) + var(--w)*.16),#000 calc(var(--mx) + var(--w)*.84),transparent calc(var(--mx) + var(--w) - 6px))}
+.shot.fy{--fy:linear-gradient(transparent calc(var(--my) + 6px),#000 calc(var(--my) + var(--h)*.18),#000 calc(var(--my) + var(--h)*.82),transparent calc(var(--my) + var(--h) - 6px))}
+.shot.fx,.shot.fy{-webkit-mask:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask:var(--fx),var(--fy);mask-composite:intersect}
 #mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
 #glow,#light{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity}
 #glow{width:1400px;height:1400px;margin:-700px;background:radial-gradient(closest-side,rgba(190,14,34,.42),rgba(160,10,28,.17) 34%,rgba(120,6,20,.05) 66%,transparent)}
