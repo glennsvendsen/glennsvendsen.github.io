@@ -41,11 +41,10 @@ const S=[
 {f:'39',w:1080,h:1440,x:0.1356,y:0.4306,c:164.4,z:0.09,near:0.55,a:"A young spruce in a misty clearing"},
 {f:'45',w:1168,h:1080,x:0.523,y:0.4725,c:168.2,z:0.092,near:0.58,a:"Mossy ground between straight spruce trunks"},
 {f:'44',w:1616,h:1080,x:0.5926,y:0.5576,c:172.3,z:0.093,near:0.61,a:"Tall spruces and a sunken path"},
-{f:'46',w:1616,h:1080,x:0.493,y:0.4082,c:176.5,z:0.094,near:0.65,a:"A fallen log by a dark forest stream"},
-{f:'49',w:1080,h:1080,x:0.4483,y:0.3397,c:180.7,z:0.096,near:0.68,a:"A stream under fallen trees at night"},
-{f:'43',w:1536,h:1080,x:0.5343,y:0.3942,c:184.8,z:0.097,near:0.72,a:"A narrow path into a dark forest"},
-{f:'42',w:1552,h:1080,x:0.687,y:0.261,c:190.1,z:0.098,near:0.75,a:"The trunk of an old pine, mist among the trees behind it"},
-{f:'26',w:1080,h:1440,x:0.429,y:0.505,c:195.4,z:0.1,near:0.79,a:"A narrow gap between two rock faces"},
+{f:'46',w:1616,h:1080,x:0.493,y:0.4082,c:178.0,z:0.094,near:0.65,a:"A fallen log by a dark forest stream"},
+{f:'49',w:1080,h:1080,x:0.4483,y:0.3397,c:183.7,z:0.096,near:0.68,a:"A stream under fallen trees at night"},
+{f:'42',w:1552,h:1080,x:0.687,y:0.261,c:189.3,z:0.098,near:0.75,a:"The trunk of an old pine, mist among the trees behind it"},
+{f:'26',w:1080,h:1440,x:0.429,y:0.505,c:195.0,z:0.1,near:0.79,a:"A narrow gap between two rock faces"},
 {f:'04',w:1080,h:1350,x:.596,y:.590,c:200.7,z:0.101,near:0.83,a:"Mossy rocks and a lake in thick fog"},
 {f:'16',w:1080,h:1440,x:.512,y:.457,c:205.6,z:0.102,near:0.87,a:"A waterfall wrapped in mist"},
 {f:'21',w:1080,h:1440,x:.513,y:.558,c:210.6,z:0.103,near:0.9,a:"A path across a misty field"},
@@ -149,7 +148,7 @@ let t0=performance.now(),st=0;
 const clock=()=>(performance.now()-t0)/1000;
 
 // ---------- The music
-let au=null,ac=null,gain=null,want=true,vol=-1,seek=0,song='sound/distant-signal.mp3?v=8';
+let au=null,ac=null,gain=null,want=true,vol=-1,seek=0,song='sound/distant-signal.mp3?v=9';
 // Fetched whole while the opening is on screen, so that it can jump to any second at once
 fetch(song).then(r=>r.ok?r.blob():0).then(b=>{if(b&&!au)song=URL.createObjectURL(b)}).catch(()=>{});
 function wake(){
@@ -199,7 +198,7 @@ function go(n,byItself){
 function leave(n){if(leaving)return;leaving=performance.now()+1500;veil.classList.add('on');leave.to=n}
 // The last words, whispered into the dark when the beam has gone. Goes through the same volume as the music, and only if the sound is on.
 let words=null,whisper=null,wait=0,spoken=false;
-fetch('sound/credits.mp3?v=8').then(r=>r.ok?r.arrayBuffer():0).then(b=>{words=b||null}).catch(()=>{});
+fetch('sound/credits.mp3?v=9').then(r=>r.ok?r.arrayBuffer():0).then(b=>{words=b||null}).catch(()=>{});
 const hush=()=>{clearTimeout(wait);spoken=false;if(whisper){try{whisper.stop()}catch{}whisper=null}};
 async function speak(){
   if(spoken)return;spoken=true;
