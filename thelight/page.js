@@ -145,7 +145,7 @@ let t0=performance.now(),st=0;
 const clock=()=>(performance.now()-t0)/1000;
 
 // ---------- The music
-let au=null,ac=null,gain=null,want=true,vol=-1,seek=0,song='sound/distant-signal.mp3?v=9';
+let au=null,ac=null,gain=null,want=true,vol=-1,seek=0,song='sound/distant-signal.mp3?v=19';
 // Fetched whole while the opening is on screen, so that it can jump to any second at once
 fetch(song).then(r=>r.ok?r.blob():0).then(b=>{if(b&&!au)song=URL.createObjectURL(b)}).catch(()=>{});
 function wake(){
@@ -198,7 +198,7 @@ let shown=0,fa=0; // since when the credits are up, and how much of the light fa
 // Fl(2) R 6s, as on a chart: two flashes, red, every six seconds
 const flash=t=>[.8,2.1].reduce((v,c)=>{const d=t%6-c;return v+Math.exp(-((d/(d<0?.16:.42))**2))},0);
 let words=null,whisper=null,wait=0,spoken=false;
-fetch('sound/credits.mp3?v=9').then(r=>r.ok?r.arrayBuffer():0).then(b=>{words=b||null}).catch(()=>{});
+fetch('sound/credits.mp3?v=19').then(r=>r.ok?r.arrayBuffer():0).then(b=>{words=b||null}).catch(()=>{});
 const hush=()=>{clearTimeout(wait);spoken=false;if(whisper){try{whisper.stop()}catch{}whisper=null}};
 async function speak(){
   if(spoken)return;spoken=true;
