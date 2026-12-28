@@ -34,7 +34,7 @@ const S=[
 {f:'18',w:1080,h:1440,x:.599,y:.433,c:141.9,z:0.083,near:0.38,a:"Tall pines in front of a small bog lake"},
 {f:'29',w:1080,h:1080,x:0.653,y:0.374,c:147.5,z:0.085,near:0.43,a:"An old house with spruces growing on the roof"},
 {f:'20',w:1080,h:1440,x:.577,y:.613,c:153.1,z:0.087,near:0.46,a:"An old log cabin in deep snow"},
-{f:'34',w:1080,h:1440,x:0.5741,y:0.6062,c:158.1,z:0.088,near:0.49,a:"A frosty gravel road winding through spruce forest"},
+{f:'34',w:1080,h:1440,x:0.6005,y:0.6037,c:158.1,z:0.088,near:0.49,a:"A frosty gravel road winding through spruce forest"},
 {f:'39',w:1080,h:1440,x:0.1356,y:0.4306,c:163.2,z:0.09,near:0.55,a:"A young spruce in a misty clearing"},
 {f:'45',w:1168,h:1080,x:0.523,y:0.4725,c:168.2,z:0.092,near:0.58,a:"Mossy ground between straight spruce trunks"},
 {f:'44',w:1616,h:1080,x:0.5926,y:0.5576,c:172.3,z:0.093,near:0.61,a:"Tall spruces and a sunken path"},
@@ -65,7 +65,7 @@ S.forEach((s,i)=>{
   s.cam=document.createElement('div');s.cam.className='cam';s.cam.style.transformOrigin=`${s.x*100}% ${s.y*100}%`;
   s.el.append(s.cam);$('#shots').append(s.el);s.age=0;s.scale=1;
   const li=document.createElement('li');li.style.setProperty('--a',(s.w/s.h).toFixed(4));
-  li.innerHTML=`<a href="#no-${i+1}"><img src="img/${s.f}-s.jpg?v=15" alt="${s.a}" loading="lazy"></a>`;
+  li.innerHTML=`<a href="#no-${i+1}"><img src="img/${s.f}-s.jpg?v=16" alt="${s.a}" loading="lazy"></a>`;
   li.firstChild.onclick=e=>{e.preventDefault();sheet(false);roll(false);wake();go(i+1)};
   $('#sheet').append(li);
 });
@@ -121,10 +121,10 @@ function drawMist(amount,lx,ly,u,power,t){
 function mount(s){
   if(s.on)return;s.on=true;
   const pic=(src,c)=>{const im=new Image();im.alt='';im.src=src;im.draggable=false;if(c)im.className=c;return im};
-  s.cam.append(pic(`img/${s.f}.jpg?v=15`));
+  s.cam.append(pic(`img/${s.f}.jpg?v=16`));
   if(!still.matches){
     const v=s.v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
-    v.preload='auto';v.loop=!s.end;v.src=`video/${s.f}.mp4?v=15`;v.onplaying=()=>v.classList.add('on');s.cam.append(v);
+    v.preload='auto';v.loop=!s.end;v.src=`video/${s.f}.mp4?v=16`;v.onplaying=()=>v.classList.add('on');s.cam.append(v);
   }
 }
 function unmount(s){
