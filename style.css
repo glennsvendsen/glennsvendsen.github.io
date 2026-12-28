@@ -1079,6 +1079,7 @@ html:not(.js) .plate .clip { display: none; }
 /* The shutter in the camera sketch is a quiet way in to /thelight/: it gives a little under the pointer */
 .sketch .shutter rect { stroke: none; fill: none; }
 .shutter { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sketch .shutter, .sketch .shutter:focus, .sketch .shutter:focus-visible, .sketch .shutter rect { outline: none; } /* never reached by keyboard, so the ring would only give it away */
 .sketch-card--camera .accent { transition: translate .15s; }
 .sketch-card--camera .sketch:has(.shutter:hover) .accent { translate: 0 2.5px; }
 .sketch-card p .link-inline { font-size: 1.12em; color: var(--ink); }
