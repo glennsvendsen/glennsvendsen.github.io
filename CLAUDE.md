@@ -48,7 +48,7 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
   version, replace it and update both links, the version line (EN and NO), the `#news` text (the app links to it) and the sitemap date. Never commit an `-unchecked` image: Apple has not checked it.
 - `pulseiq/` — a page about PulseIQ, Glenn's private health and running app for Mac and iPhone. Self-contained (`page.css`, `page.js`), the app's own look (light grey, white cards, a dark card
   with the ring in teal and lime), not "quiet paper"; shares only `/fonts/` and `localStorage.lang`. English is the HTML, Norwegian sits in `data-no*` attributes, and the pictures switch between `img/en/` and `img/no/`.
-  The app is for Glenn alone: say so near the top, and never add a download, price, sign-up, link to its (private) repo or hint of a release. Pictures show the app's sample data only, never real health data.
+  The app is for Glenn alone: say so near the top, and never add a download, price, sign-up, link to its (private) repo or hint of a release. Pictures show the app's sample data only, never real health data. The drawn figures (`img/figures/`) are made from Glenn's own likeness: use them here only.
   Check claims about models and what is sent to Claude against the app's code. Bump `?v=` when its CSS or JS changes.
 - `privacy/` — the privacy page (GDPR notice), linked from both footers and the form. Same layout as `/work/`
   (`.case` rows + `.policy-text`), keys `p.*`. **Update it whenever the site starts sending data somewhere new**

@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="An app with one user, beside PulseIQ on a Mac, on an iPhone and in the menu bar">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="page.css?v=1">
+<link rel="stylesheet" href="page.css?v=2">
 <script type="module" src="page.js?v=1"></script>
 </head>
 <body>
@@ -49,17 +49,39 @@
 
   <section class="in show">
     <figure class="duo">
-      <img class="mac" src="img/en/mac.webp" width="1840" height="1311" alt="PulseIQ on the Mac: a dark card with a readiness of 78, an easy run of 8 km from the plan and the weekly goal, and a review of the night below" data-no-alt="PulseIQ på Mac: et mørkt kort med dagsform 78, en rolig løpetur på 8 km fra planen og ukesmålet, og en gjennomgang av natten under">
+      <img class="mac" src="img/en/mac.webp" width="1840" height="1311" alt="PulseIQ on the Mac: a dark card with a readiness of 78, an easy run of 8 km from the plan, a drawn runner giving a thumbs up and the weekly goal, and a question about how I feel below" data-no-alt="PulseIQ på Mac: et mørkt kort med dagsform 78, en rolig løpetur på 8 km fra planen, en tegnet løper med tommelen opp og ukesmålet, og et spørsmål om hvordan jeg føler meg under">
       <div class="phone"><img src="img/en/today.webp" width="640" height="1305" alt="The same day on the iPhone, with the readiness ring at the top" data-no-alt="Den samme dagen på iPhone, med dagsformringen øverst"></div>
       <figcaption data-no="Alle tall i bildene er oppdiktet. De viser eksempeldata, ikke helsen min.">Every figure in the pictures is invented. They show sample data, not my health.</figcaption>
     </figure>
   </section>
 
   <section class="in">
+    <div class="dark me">
+      <div>
+        <h2 data-no="En tegnet utgave av meg">A drawn version of me</h2>
+        <p data-no="På iPhone åpner appen med at jeg løper gjennom skogen mens tallene hentes. Lyset slår i takt med hvilepulsen min, og bladene følger fingeren.">On the iPhone, the app opens with me running through the forest while the figures are fetched. The light beats with my resting heart rate, and the leaves follow my finger.</p>
+        <p data-no="På I dag-siden viser figuren hva slags dag det er. Den sier det samme som tallene ved siden av, bare raskere.">On the Today screen, the figure shows what kind of day it is. It says the same as the numbers beside it, only faster.</p>
+      </div>
+      <div class="phone full"><img src="img/en/start.webp" width="640" height="1391" loading="lazy" decoding="async" alt="The start screen on the iPhone: a drawn runner in a blue cap on an autumn forest trail, with the PulseIQ logo and the words Good evening, easy run" data-no-alt="Startskjermen på iPhone: en tegnet løper med blå caps på en sti i høstskogen, med PulseIQ-logoen og teksten God kveld, rolig løpetur"></div>
+      <ul class="moods">
+        <li><img src="img/figures/ready.webp" width="192" height="439" loading="lazy" decoding="async" alt=""><span data-no="Klar for trening">Ready to train</span></li>
+        <li><img src="img/figures/strength.webp" width="255" height="440" loading="lazy" decoding="async" alt=""><span data-no="Styrke i dag">Strength today</span></li>
+        <li><img src="img/figures/climb.webp" width="275" height="439" loading="lazy" decoding="async" alt=""><span data-no="Klatredag">Climbing day</span></li>
+        <li><img src="img/figures/rest.webp" width="497" height="440" loading="lazy" decoding="async" alt=""><span data-no="Hvile">Rest</span></li>
+        <li><img src="img/figures/ill.webp" width="210" height="440" loading="lazy" decoding="async" alt=""><span data-no="Syk">Ill</span></li>
+        <li><img src="img/figures/cheer.webp" width="236" height="439" loading="lazy" decoding="async" alt=""><span data-no="Ukesmålet nådd">Weekly goal reached</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="in">
     <h2 data-no="Dagen på ett blikk">The day at a glance</h2>
     <dl class="rows">
       <div><dt data-no="Dagsform">Readiness</dt><dd data-no="Ett tall fra 0 til 100, regnet ut fra HRV, hvilepuls, søvn og trening den siste tiden. HRV og hvilepuls måles mot det som er vanlig for meg, og appen viser hva som trakk opp og ned.">One figure from 0 to 100, worked out from HRV, resting heart rate, sleep and recent training. HRV and resting heart rate are measured against what is usual for me, and the app shows what pulled it up or down.</dd></div>
-      <div><dt data-no="Natten">The night</dt><dd data-no="En kort gjennomgang hver morgen: hvordan natten var, og om den bør endre dagens trening. Er flere netter på rad unormale, sier appen fra.">A short review each morning: how the night went, and whether it should change today’s training. If several nights in a row are off, the app says so.</dd></div>
+      <div><dt data-no="Akkurat nå">Right now</dt><dd data-no="Dagsformen blir stående slik natten ga den. Under står Body Battery fra klokka, som endrer seg gjennom dagen.">Readiness stays as the night left it. Below it is Body Battery from the watch, which changes through the day.</dd></div>
+      <div><dt data-no="Slik jeg føler meg">How I feel</dt><dd data-no="Om morgenen spør appen om energi og bein. Er jeg helt tom eller veldig støl, går det foran en hard økt i planen.">In the morning, the app asks about my energy and legs. If I am empty or very sore, that comes before a hard session in the plan.</dd></div>
+      <div><dt data-no="Natten">The night</dt><dd data-no="En kort gjennomgang hver morgen: hvordan natten var, og om den bør endre dagens trening. Rådet for kvelden tar hensyn til helger og helligdager. Er flere netter på rad unormale, sier appen fra.">A short review each morning: how the night went, and whether it should change today’s training. The advice for the evening allows for weekends and public holidays. If several nights in a row are off, the app says so.</dd></div>
+      <div><dt data-no="Hva påvirker meg">What affects me</dt><dd data-no="Alkohol, sen kaffe, stress og harde dager holdes opp mot nettene som fulgte. Appen skiller mellom det den vet, det som kan være tilfeldig, og det den ennå har sett for få ganger.">Alcohol, late coffee, stress and hard days are held up against the nights that followed. The app separates what it knows, what may be chance, and what it has seen too few times.</dd></div>
       <div><dt data-no="Løpingen">Running</dt><dd data-no="Hver tur sammenlignes med tidligere turer av samme type. Belastning, løpsteknikk og anslåtte løpstider følges over tid.">Each run is compared with earlier ones of the same kind. Load, running form and estimated race times are followed over time.</dd></div>
       <div><dt data-no="Eksperimenter">Experiments</dt><dd data-no="Blir pulsen i søvne lavere uten sen middag? Tilfeldigheten bestemmer hvilke av 28 kvelder som får endringen, og svaret er skjult til alle er gjort.">Is my heart rate asleep lower without a late dinner? Chance decides which of 28 evenings get the change, and the answer stays hidden until they are done.</dd></div>
     </dl>
@@ -69,11 +91,11 @@
     <div>
       <h2 data-no="Alltid i menylinjen">Always in the menu bar</h2>
       <p data-no="På Mac står dagsformen øverst på skjermen hele dagen. Ett klikk viser dagens økt og hvor langt jeg har kommet i uka.">On the Mac, my readiness sits at the top of the screen all day. One click shows today’s session and how far I have come this week.</p>
-      <p data-no="Der kan jeg også notere det klokka ikke ser, som et glass vin, sykdom eller en stressende dag. Slik kan appen etter hvert vise hva det gjør med nettene mine.">It is also where I note what the watch cannot see, such as a glass of wine, an illness or a stressful day. Over time, the app can show what they do to my nights.</p>
+      <p data-no="Der kan jeg også notere det klokka ikke ser, som et glass vin, sen kaffe eller en stressende dag. Slik kan appen etter hvert vise hva det gjør med nettene mine.">It is also where I note what the watch cannot see, such as a glass of wine, a late coffee or a stressful day. Over time, the app can show what they do to my nights.</p>
     </div>
     <div class="desk">
       <div class="menubar" aria-hidden="true"><span class="now"><svg viewBox="0 0 24 16"><path d="M1 9h5l2-3 3 9 4-14 3 10 1-2h4"/></svg>78</span></div>
-      <img class="panel" src="img/en/menubar.webp" width="620" height="692" loading="lazy" decoding="async" alt="The menu bar panel: readiness 78, ready to train, 1 of 3 runs this week, an easy run of 8 km today, and buttons for noting alcohol, illness or stress yesterday" data-no-alt="Menylinjepanelet: dagsform 78, klar for trening, 1 av 3 løpeturer denne uka, en rolig løpetur på 8 km i dag, og knapper for å notere alkohol, sykdom eller stress i går">
+      <img class="panel" src="img/en/menubar.webp" width="620" height="804" loading="lazy" decoding="async" alt="The menu bar panel: readiness 78, ready to train, 1 of 3 runs this week, an easy run of 8 km today, and buttons for noting alcohol, illness, stress, caffeine or late food yesterday" data-no-alt="Menylinjepanelet: dagsform 78, klar for trening, 1 av 3 løpeturer denne uka, en rolig løpetur på 8 km i dag, og knapper for å notere alkohol, sykdom, stress, koffein eller sen mat i går">
     </div>
   </section>
 
