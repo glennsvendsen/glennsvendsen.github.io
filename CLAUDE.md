@@ -46,6 +46,10 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
   in nine weights behind the headline's slider (`fonts/DeputySans|TypeTown|LassoScript-*`), and `fonts/wall-*` for the poster, cut down to the letters the poster uses
   (changing its words means new files, and new `cqw` sizes, which are 100 / the line's ink width in em). The `.dmg` comes from `scripts/release.sh` in `~/Projects/Font-creator`: for a new
   version, replace it and update both links, the version line (EN and NO), the `#news` text (the app links to it) and the sitemap date. Never commit an `-unchecked` image: Apple has not checked it.
+- `pulseiq/` — a page about PulseIQ, Glenn's private health and running app for Mac and iPhone. Self-contained (`page.css`, `page.js`), the app's own look (light grey, white cards, a dark card
+  with the ring in teal and lime), not "quiet paper"; shares only `/fonts/` and `localStorage.lang`. English is the HTML, Norwegian sits in `data-no*` attributes, and the pictures switch between `img/en/` and `img/no/`.
+  The app is for Glenn alone: say so near the top, and never add a download, price, sign-up, link to its (private) repo or hint of a release. Pictures show the app's sample data only, never real health data.
+  Check claims about models and what is sent to Claude against the app's code. Bump `?v=` when its CSS or JS changes.
 - `privacy/` — the privacy page (GDPR notice), linked from both footers and the form. Same layout as `/work/`
   (`.case` rows + `.policy-text`), keys `p.*`. **Update it whenever the site starts sending data somewhere new**
   (a new service, a new stored key, a change to the form).
@@ -88,6 +92,8 @@ version (`style.css?v=10`, `main.js?v=10`, …, the same number everywhere). Bum
     pictures in `phosphor-draw/` (Node and ffmpeg)
   - `make_fontsheriff_pictures.mjs` — renders the Font Sheriff card (`clips/fontsheriff.mp4`, `fontsheriff-cover.jpg`), its `og-image.png` and the installer
     background, with fonts made by `../Font-creator` (Node, ffmpeg, Chrome)
+  - `make_pulseiq_pictures.mjs` — crops and packs the PulseIQ screens (`pulseiq/img/`), its `icon.png` and `og-image.png`, and the card's `pulseiq-cover.jpg`, from
+    a folder of the app's own sample-data drawings (Node, Chrome)
   - `make_clips.py` — renders `clips/*.mp4`, the short silent loops that play on the project cards
     (sources are in `~/Projects`; re-run only when a clip should change)
 
@@ -227,4 +233,4 @@ and a paper mat in CSS, dimmed in the dark theme):
 a still from the project's clip works well (`ffmpeg -ss <sec> -i clips/x.mp4 -frames:v 1 -q:v 3 x-cover.jpg`).
 The description is one factual sentence about what makes it interesting (`data-i18n="card.N"`, Norwegian in
 `i18n.js`). `.card-status` holds `.chip`s for where to get it: `status.appstore`, `status.browser` (both
-`.chip--go`, accent), `status.mac` (accent; Equity's menu-bar companion, a DMG download) or `status.prototype` (plain); add new `status.*` keys to `i18n.js` if needed.
+`.chip--go`, accent), `status.mac` (accent; Equity's menu-bar companion, a DMG download) `status.prototype` (plain) or `status.private` (plain; PulseIQ, not available to anyone else); add new `status.*` keys to `i18n.js` if needed.

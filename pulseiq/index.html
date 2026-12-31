@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>PulseIQ: an app with one user</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PulseIQ is Glenn Svendsen's own health and running app for Mac and iPhone. A private project, not available for download or for commercial use.">
+<meta name="theme-color" content="#f6f6f6">
+<link rel="canonical" href="https://www.glennsvendsen.com/pulseiq/">
+<link rel="icon" href="icon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.glennsvendsen.com/pulseiq/">
+<meta property="og:title" content="PulseIQ: an app with one user">
+<meta property="og:description" content="My own health and running app for Mac and iPhone. Private, and not for download.">
+<meta property="og:image" content="https://www.glennsvendsen.com/pulseiq/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An app with one user, beside PulseIQ on a Mac, on an iPhone and in the menu bar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css?v=1">
+<script type="module" src="page.js?v=1"></script>
+</head>
+<body>
+<header class="top in">
+  <p class="brand"><img src="icon.png" width="40" height="40" alt="">PulseIQ</p>
+  <a href="/" class="home">glennsvendsen.com</a>
+  <button type="button" id="lang" lang="nb" aria-label="Bytt til norsk" hidden>Norsk</button>
+</header>
+
+<main>
+  <section class="hero in">
+    <div class="dark">
+      <div class="pitch">
+        <h1 data-no="En app med én bruker.">An app with one user.</h1>
+        <p class="lead" data-no="PulseIQ samler søvn, restitusjon og løping fra Garmin-klokka mi, og hjelper meg å bestemme hva jeg skal gjøre i dag. Den går på Mac og iPhone.">PulseIQ gathers sleep, recovery and running from my Garmin watch, and helps me decide what to do today. It runs on Mac and iPhone.</p>
+        <p class="private" data-no="&lt;strong&gt;Dette er et privat prosjekt, laget til eget bruk.&lt;/strong&gt; Appen kan ikke lastes ned, er ikke til salgs og er ikke for kommersiell bruk."><strong>This is a private project, made for my own use.</strong> It is not available for download, not for sale and not for commercial use.</p>
+      </div>
+      <div class="ring" role="img" aria-label="A ring like the one in the app, with the number of users in the middle: 1" data-no-label="En ring som den i appen, med antall brukere i midten: 1">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><linearGradient id="neon" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d5c8"/><stop offset="1" stop-color="#b8ff2e"/></linearGradient></defs>
+          <circle class="track" cx="100" cy="100" r="88"/><circle class="arc" cx="100" cy="100" r="88" pathLength="100"/>
+        </svg>
+        <p aria-hidden="true"><b>1</b><span data-no="bruker">user</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="in show">
+    <figure class="duo">
+      <img class="mac" src="img/en/mac.webp" width="1840" height="1311" alt="PulseIQ on the Mac: a dark card with a readiness of 78, an easy run of 8 km from the plan and the weekly goal, and a review of the night below" data-no-alt="PulseIQ på Mac: et mørkt kort med dagsform 78, en rolig løpetur på 8 km fra planen og ukesmålet, og en gjennomgang av natten under">
+      <div class="phone"><img src="img/en/today.webp" width="640" height="1305" alt="The same day on the iPhone, with the readiness ring at the top" data-no-alt="Den samme dagen på iPhone, med dagsformringen øverst"></div>
+      <figcaption data-no="Alle tall i bildene er oppdiktet. De viser eksempeldata, ikke helsen min.">Every figure in the pictures is invented. They show sample data, not my health.</figcaption>
+    </figure>
+  </section>
+
+  <section class="in">
+    <h2 data-no="Dagen på ett blikk">The day at a glance</h2>
+    <dl class="rows">
+      <div><dt data-no="Dagsform">Readiness</dt><dd data-no="Ett tall fra 0 til 100, regnet ut fra HRV, hvilepuls, søvn og trening den siste tiden. HRV og hvilepuls måles mot det som er vanlig for meg, og appen viser hva som trakk opp og ned.">One figure from 0 to 100, worked out from HRV, resting heart rate, sleep and recent training. HRV and resting heart rate are measured against what is usual for me, and the app shows what pulled it up or down.</dd></div>
+      <div><dt data-no="Natten">The night</dt><dd data-no="En kort gjennomgang hver morgen: hvordan natten var, og om den bør endre dagens trening. Er flere netter på rad unormale, sier appen fra.">A short review each morning: how the night went, and whether it should change today’s training. If several nights in a row are off, the app says so.</dd></div>
+      <div><dt data-no="Løpingen">Running</dt><dd data-no="Hver tur sammenlignes med tidligere turer av samme type. Belastning, løpsteknikk og anslåtte løpstider følges over tid.">Each run is compared with earlier ones of the same kind. Load, running form and estimated race times are followed over time.</dd></div>
+      <div><dt data-no="Eksperimenter">Experiments</dt><dd data-no="Blir pulsen i søvne lavere uten sen middag? Tilfeldigheten bestemmer hvilke av 28 kvelder som får endringen, og svaret er skjult til alle er gjort.">Is my heart rate asleep lower without a late dinner? Chance decides which of 28 evenings get the change, and the answer stays hidden until they are done.</dd></div>
+    </dl>
+  </section>
+
+  <section class="in split">
+    <div>
+      <h2 data-no="Alltid i menylinjen">Always in the menu bar</h2>
+      <p data-no="På Mac står dagsformen øverst på skjermen hele dagen. Ett klikk viser dagens økt og hvor langt jeg har kommet i uka.">On the Mac, my readiness sits at the top of the screen all day. One click shows today’s session and how far I have come this week.</p>
+      <p data-no="Der kan jeg også notere det klokka ikke ser, som et glass vin, sykdom eller en stressende dag. Slik kan appen etter hvert vise hva det gjør med nettene mine.">It is also where I note what the watch cannot see, such as a glass of wine, an illness or a stressful day. Over time, the app can show what they do to my nights.</p>
+    </div>
+    <div class="desk">
+      <div class="menubar" aria-hidden="true"><span class="now"><svg viewBox="0 0 24 16"><path d="M1 9h5l2-3 3 9 4-14 3 10 1-2h4"/></svg>78</span></div>
+      <img class="panel" src="img/en/menubar.webp" width="620" height="692" loading="lazy" decoding="async" alt="The menu bar panel: readiness 78, ready to train, 1 of 3 runs this week, an easy run of 8 km today, and buttons for noting alcohol, illness or stress yesterday" data-no-alt="Menylinjepanelet: dagsform 78, klar for trening, 1 av 3 løpeturer denne uka, en rolig løpetur på 8 km i dag, og knapper for å notere alkohol, sykdom eller stress i går">
+    </div>
+  </section>
+
+  <section class="in">
+    <h2 data-no="Den lærer av min egen historikk">It learns from my own history</h2>
+    <p data-no="Tre små maskinlæringsmodeller regner på Mac-en og telefonen. De er med vilje enkle: regresjon på mine egne turer og netter, tilpasset på nytt når det kommer nye data.">Three small machine learning models run on the Mac and the phone. They are simple on purpose: regression on my own runs and nights, fitted again as new data comes in.</p>
+    <div class="models">
+      <figure><img src="img/en/heart.webp" width="738" height="790" loading="lazy" decoding="async" alt="A chart of heart rate against expected over six months. Most runs lie inside a grey band, a few above it in orange and a few below it in teal" data-no-alt="En graf over puls mot det ventede i seks måneder. De fleste turene ligger i et grått bånd, noen over i oransje og noen under i grønt">
+        <figcaption><strong data-no="Puls på tur">Heart rate on a run</strong> <span data-no="Hvilken puls er vanlig for meg i denne farten, med denne stigningen og lengden? En lavere puls enn ventet kan bety bedre form.">What heart rate is usual for me at this pace, climb and length? Lower than expected can mean better fitness.</span></figcaption></figure>
+      <figure><img src="img/en/forecast.webp" width="738" height="917" loading="lazy" decoding="async" alt="A forecast for twelve weeks ahead: VO2 max 50.9, probably between 49.2 and 52.7, drawn as a line with a widening band around it" data-no-alt="En prognose for tolv uker fram: VO2-maks 50,9, trolig mellom 49,2 og 52,7, tegnet som en linje med et bånd som blir bredere">
+        <figcaption><strong data-no="Formen om tolv uker">Fitness in twelve weeks</strong> <span data-no="Hvordan har VO₂-maks fulgt antall kilometer i uka før? Prognosen vises alltid med et slingringsmonn.">How has VO₂ max followed my weekly distance before? The forecast always comes with a margin.</span></figcaption></figure>
+      <div class="third">
+        <p><strong data-no="Puls i søvne">Heart rate asleep</strong> <span data-no="Hva pleier trening, leggetid og stress å gjøre med natten som følger?">What do training, bedtime and stress usually do to the night that follows?</span></p>
+        <p class="honest"><strong data-no="Må slå en enkel gjetning">Must beat a simple guess</strong> <span data-no="Hver modell prøves på tidligere turer, netter og uker, med bare det som var kjent da. Gjør den det ikke bedre enn en enkel gjetning, blir den ikke vist.">Each model is tried on earlier runs, nights and weeks, using only what was known at the time. If it does no better than a simple guess, it is not shown.</span></p>
+        <p><strong data-no="Ikke alt er maskinlæring">Not everything is machine learning</strong> <span data-no="Dagsformen og rådene for dagen følger enkle regler som jeg kan lese og etterprøve.">Readiness and the day’s advice follow simple rules that I can read and check.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="in plan">
+    <div class="phones">
+      <div class="phone"><img src="img/en/week.webp" width="640" height="1305" loading="lazy" decoding="async" alt="This week’s plan on the iPhone: an easy run today, legs and core on Friday, rest on Saturday, each with a reason" data-no-alt="Ukens plan på iPhone: rolig løpetur i dag, bein og kjerne på fredag, hvile på lørdag, hver med en begrunnelse"></div>
+      <div class="phone"><img src="img/en/progress.webp" width="640" height="1305" loading="lazy" decoding="async" alt="Development on the iPhone: small charts for VO2 max, 5 km time, running and training load, and a twelve-week forecast" data-no-alt="Utvikling på iPhone: små grafer for VO2-maks, 5 km-tid, løping og belastning, og en prognose for tolv uker"></div>
+    </div>
+    <div>
+      <h2 data-no="Claude skriver treningsplanen">Claude writes the training plan</h2>
+      <p data-no="Når jeg ber om en plan, eller lar appen lage en hver uke, sender den et sammendrag til Claude, AI-modellen fra Anthropic. Tilbake kommer uka dag for dag: løping, styrke og hvile, med en begrunnelse for hver økt.">When I ask for a plan, or let the app make one every week, it sends a summary to Claude, the AI model from Anthropic. Back comes the week day by day: running, strength and rest, with a reason for each session.</p>
+      <p data-no="Appen ber Claude la kroppen bestemme først. Tegn til sykdom betyr hvile, langturen skal ikke vokse for fort, og de fleste turene skal være rolige. Blir jeg syk midt i uka, går rådet om hvile foran planen.">The app tells Claude to let the body decide first. Signs of illness mean rest, the long run must not grow too fast, and most runs should be easy. If I fall ill midweek, the advice to rest comes before the plan.</p>
+      <p data-no="Jeg kan også spørre coachen, som er Claude med tilgang til å slå opp i treningstallene mine. En mindre Claude-modell skriver et par setninger om nye økter, og om natten når jeg vil ha det.">I can also ask the coach, which is Claude with access to look things up in my training figures. A smaller Claude model writes a couple of sentences about new workouts, and about the night when I want it to.</p>
+    </div>
+  </section>
+
+  <section class="in">
+    <h2 data-no="Hva som skjer hvor">What happens where</h2>
+    <div class="where">
+      <div>
+        <h3 data-no="På Mac-en og telefonen">On the Mac and the phone</h3>
+        <ul>
+          <li data-no="Historikken fra Garmin">The history from Garmin</li>
+          <li data-no="Dagsform, gjennomgang av natten og varsler">Readiness, the review of the night and notifications</li>
+          <li data-no="De tre modellene og prognosen">The three models and the forecast</li>
+          <li data-no="Eksperimentene">The experiments</li>
+          <li data-no="Egne notater og planer, som også kan synkroniseres via min private iCloud">My own notes and plans, which can also sync through my private iCloud</li>
+        </ul>
+      </div>
+      <div class="sent">
+        <h3 data-no="Sendes til Claude">Sent to Claude</h3>
+        <ul>
+          <li data-no="For en plan: mål og vaner, hvordan øktene føltes, helsetall for fem uker, økter for åtte uker og løpingen måned for måned">For a plan: goals and habits, how sessions felt, five weeks of health figures, eight weeks of workouts and running month by month</li>
+          <li data-no="For coachen: en status for dagen, og det den slår opp for å svare">For the coach: a status for the day, and what it looks up to answer</li>
+          <li data-no="For kommentarene: tallene om økten eller natten">For the comments: the figures about the workout or the night</li>
+          <li data-no="Aldri navn på økter eller steder">Never the names of workouts or places</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="in end">
+    <div class="dark">
+      <h2 data-no="Laget for meg, og bare meg">Made for me, and only me</h2>
+      <p data-no="Jeg viser den fram fordi den var gøy å lage. PulseIQ er et personlig hobbyprosjekt og kan ikke lastes ned, kjøpes eller brukes kommersielt.">I am showing it because it was fun to make. PulseIQ is a personal hobby project and cannot be downloaded, bought or used commercially.</p>
+      <p class="small" data-no="Tallene er anslag, ikke medisinske råd. PulseIQ er ikke laget, støttet eller godkjent av Garmin, Apple eller Anthropic.">The figures are estimates, not medical advice. PulseIQ is not made, supported or endorsed by Garmin, Apple or Anthropic.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="in"><p data-no="Laget i Oslo av &lt;a href=&quot;/&quot;&gt;Glenn Svendsen&lt;/a&gt;.">Made in Oslo by <a href="/">Glenn Svendsen</a>.</p></footer>
+</body>
+</html>
